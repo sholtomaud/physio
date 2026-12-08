@@ -1,5 +1,5 @@
 {
-  "$comment": "QRS detection floors on the MIT-BIH Arrhythmia Database (#16, MS-4). Sealed by the proof lock: change only to raise a floor, with the allow-harness-change label. The four paced records (102, 104, 107, 217) are left out: the hub has no pacing-spike handling.",
+  "$comment": "QRS detection floors on the MIT-BIH Arrhythmia Database (#16, MS-4). Sealed by the proof lock: change only to raise a floor, with the allow-harness-change label. The four paced records (102, 104, 107, 217) are left out: the hub has no pacing-spike handling. Ventricular flutter episodes (VFON to VFOFF) are left out of the comparison, since no beats are annotated in them. Set from the first CI measurement, rounded down.",
   "database": "mitdb/1.0.0",
   "lead": "MLII",
   "windowS": 0.15,
@@ -50,9 +50,9 @@
     "234"
   ],
   "floors": {
-    "sensitivity": 0.99,
-    "ppv": 0.99,
-    "recordSensitivity": 0.9,
-    "recordPpv": 0.9
+    "sensitivity": 0.995,
+    "ppv": 0.995,
+    "recordSensitivity": 0.95,
+    "recordPpv": 0.98
   }
 }

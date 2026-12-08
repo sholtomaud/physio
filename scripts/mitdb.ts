@@ -67,6 +67,32 @@ export function checkFloors(results: RecordResult[], floors: Floors): string[] {
   return out;
 }
 
+const VFON = 32;
+const VFOFF = 33;
+
+/**
+ * Ventricular flutter and fibrillation episodes, from VFON to VFOFF marks.
+ * The database annotates no beats inside them, so detections there have no
+ * reference to match; beat-by-beat comparison leaves them out, as the
+ * WFDB `bxb` tool does by default.
+ */
+export function flutterEpisodes(
+  annotations: { sample: number; code: number }[],
+  end: number
+): [number, number][] {
+  const out: [number, number][] = [];
+  let on: number | undefined;
+  for (const a of annotations) {
+    if (a.code === VFON && on === undefined) on = a.sample;
+    else if (a.code === VFOFF && on !== undefined) {
+      out.push([on, a.sample]);
+      on = undefined;
+    }
+  }
+  if (on !== undefined) out.push([on, end]);
+  return out;
+}
+
 export function scoreRecord(
   dir: string,
   record: string,
@@ -82,12 +108,16 @@ export function scoreRecord(
     new Uint8Array(fs.readFileSync(path.join(dir, header.signals[lead].file))),
     header.signals.length
   );
-  const reference = parseAnnotations(
+  const annotations = parseAnnotations(
     new Uint8Array(fs.readFileSync(path.join(dir, `${record}.atr`)))
-  )
+  );
+  const episodes = flutterEpisodes(annotations, signals[lead].length);
+  const outside = (t: number) => !episodes.some(([a, b]) => t >= a && t <= b);
+  const reference = annotations
     .filter((a) => isBeat(a.code))
-    .map((a) => a.sample);
-  const detected = panTompkins(signals[lead], header.fs);
+    .map((a) => a.sample)
+    .filter(outside);
+  const detected = panTompkins(signals[lead], header.fs).filter(outside);
   return {
     record,
     ...matchBeats(reference, detected, Math.round(config.windowS * header.fs)),

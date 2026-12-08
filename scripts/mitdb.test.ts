@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { checkFloors, type RecordResult } from './mitdb.ts';
+import { checkFloors, flutterEpisodes, type RecordResult } from './mitdb.ts';
 
 const config = JSON.parse(
   fs.readFileSync('validation/qrs-floors.json', 'utf8')
@@ -53,5 +53,19 @@ test('checkFloors reports a low total and a single bad record', () => {
   assert.deepEqual(failures, [
     'gross PPV 0.9302 is below the floor 0.99',
     'record 105: PPV 0.8696 is below the floor 0.9',
+  ]);
+});
+
+test('flutter episodes run from VFON to VFOFF, or to the end of the record', () => {
+  const annotations = [
+    { sample: 10, code: 1 },
+    { sample: 100, code: 32 },
+    { sample: 300, code: 33 },
+    { sample: 400, code: 1 },
+    { sample: 900, code: 32 },
+  ];
+  assert.deepEqual(flutterEpisodes(annotations, 1000), [
+    [100, 300],
+    [900, 1000],
   ]);
 });
