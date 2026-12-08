@@ -12,11 +12,14 @@ IEC 60601-1 [IEC60601]. Rules for the build guide:
 
 - Electrode modules run from the hub's battery, and the hub connects to the
   computer **over BLE**, or over USB **through a USB isolator** (ADuM3160- or
-  ADuM4160-based board, about $15), or to a laptop running on battery with
-  the charger unplugged.
-- The firmware refuses to stream ECG/EDA over USB unless the manifest
-  declares an isolator (a declaration, not a guarantee, so the build guide
-  says why).
+  ADuM4160-based board, about $15). A laptop on battery with the charger
+  unplugged is a sensible extra margin, but the app cannot see it, so it does
+  not replace the isolator.
+- The firmware refuses to stream ECG/EDA over USB unless it is built for an
+  isolator, and the app refuses electrode channels over USB unless the
+  manifest declares `isolated-usb`, and from any hub that declares `none`
+  (`src/core/safety/isolation.ts`). The declaration is not a guarantee, so
+  the build guide says why.
 - No stimulation of any kind (TENS, tDCS): out of scope.
 
 ## 1. Core kit (about $90–120)

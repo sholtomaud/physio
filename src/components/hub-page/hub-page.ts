@@ -95,6 +95,7 @@ export class HubPageComponent extends BaseComponent {
             .join(': ')
         : ''
     );
+    this.#el('[data-isolation-guard]').hidden = s.blocked.length === 0;
     this.#el('[data-problems]').replaceChildren(
       ...s.manifestProblems.map((p) => {
         const li = document.createElement('li');
@@ -116,6 +117,12 @@ export class HubPageComponent extends BaseComponent {
         cell('id', String(c.id));
         cell('sensor', `${c.sensor} (${c.quantity})`);
         cell('fs', `${c.fs} Hz`);
+        const refused = s.blocked.find((b) => b.channel === c.id);
+        if (refused) {
+          cell('blocks', 'refused');
+          cell('last', `Refused: ${refused.reason}.`);
+          return row;
+        }
         cell('blocks', String(live?.blocks ?? 0));
         const kg = live
           ? hubConnection.kg(c.id, live.last, Date.now())

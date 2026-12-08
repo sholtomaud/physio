@@ -49,6 +49,17 @@
         <dt class="font-semibold">Isolation (declared)</dt>
         <dd data-field="isolation"></dd>
       </dl>
+      <p
+        data-isolation-guard
+        hidden
+        role="alert"
+        class="rounded-md border border-red-500 bg-red-50 dark:bg-red-950/40 p-3 text-sm"
+      >
+        Electrode channels (ECG, EDA) on this hub are refused, and their data is
+        discarded. Over USB, connect the hub through a USB isolator and declare
+        it as "isolated-usb", or use Bluetooth with the hub on battery. The
+        hardware guide explains why.
+      </p>
       <ul
         data-problems
         class="list-disc pl-5 text-sm text-red-700 dark:text-red-400"

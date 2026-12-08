@@ -4,7 +4,18 @@
 //     [--duplicate 5] [--corrupt 6] > stream.bin
 //   node scripts/hub-sim.ts --segments 0:2,5:2 [--start-seq 40] \
 //     [--start-us 4000000] [--no-manifest] > more.bin
+//   node scripts/hub-sim.ts --ecg [--isolation battery|isolated-usb|none]
 import { simulateHub } from '../src/core/protocol/simulate.ts';
+import {
+  ISOLATION_KINDS,
+  type IsolationKind,
+} from '../src/core/protocol/manifest.ts';
+
+function isolation(kind: string | undefined): IsolationKind {
+  if (!(ISOLATION_KINDS as readonly (string | undefined)[]).includes(kind))
+    throw new Error(`--isolation must be one of ${ISOLATION_KINDS.join(', ')}`);
+  return kind as IsolationKind;
+}
 
 export function parseArgs(args: string[]) {
   const value = (name: string) => {
@@ -27,6 +38,11 @@ export function parseArgs(args: string[]) {
     startSeq: Number(value('start-seq') ?? 0),
     startUs: Number(value('start-us') ?? 0),
     manifest: !args.includes('--no-manifest'),
+    // Only when given, so the default options stay as they were.
+    ...(args.includes('--ecg') ? { ecg: true } : {}),
+    ...(value('isolation') === undefined
+      ? {}
+      : { isolation: isolation(value('isolation')) }),
   };
 }
 

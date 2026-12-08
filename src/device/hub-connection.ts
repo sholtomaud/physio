@@ -37,7 +37,7 @@ export class HubConnection extends EventTarget {
   }
 
   async connect(): Promise<void> {
-    this.session = emptySession();
+    this.session = emptySession('usb');
     this.calibrations.clear();
     try {
       await this.#hub.connect();
@@ -75,7 +75,12 @@ export class HubConnection extends EventTarget {
     this.session = applyEvents(this.session, events, Date.now());
     if (this.session.manifest) this.message = 'Connected.';
     if (this.session.manifest !== before) void this.#loadCalibrations();
-    this.dispatchEvent(new CustomEvent('events', { detail: events }));
+    // The isolation guard (DV-6): refused channels never reach a page.
+    const blocked = new Set(this.session.blocked.map((b) => b.channel));
+    const allowed = blocked.size
+      ? events.filter((e) => e.kind !== 'samples' || !blocked.has(e.channel))
+      : events;
+    this.dispatchEvent(new CustomEvent('events', { detail: allowed }));
     this.#changed();
   }
 
