@@ -37,6 +37,28 @@ npm test
 npx playwright test
 ```
 
+## Proof lock
+
+`proof-lock.json` seals the existing tests and the verification harness (the
+paths in `uplift.config.json`), and the **Proof Tamper Gate** workflow fails a
+pull request that changes them. It is part of
+[agentic-uplift](https://github.com/sholtomaud/agentic-uplift).
+
+- Adding a new test never needs a label.
+- To change or delete an existing test or a harness file, a maintainer applies
+  `allow-test-change` or `allow-harness-change`, and the pull request re-seals
+  the lock and records why:
+
+  ```sh
+  git clone --depth 1 https://github.com/sholtomaud/agentic-uplift ../agentic-uplift
+  node ../agentic-uplift/src/cli.ts proof lock --repo .
+  node ../agentic-uplift/src/cli.ts proof attest --repo . --summary "<why the change is safe>"
+  node ../agentic-uplift/src/cli.ts proof check --repo . --base origin/main
+  ```
+
+- Never re-seal to hide a weakened test. `PROOF_CHANGELOG.md` is append-only.
+- Red-flag rules and their tests join the harness when they land (#23).
+
 ## The evidence rules (non-negotiable)
 
 Read [docs/evidence-standard.md](docs/evidence-standard.md). In short:

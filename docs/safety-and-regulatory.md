@@ -19,11 +19,16 @@ says so on first run, on every report and in exports.
   values abnormal, prompt clinical action, claim "medical grade", or present
   unvalidated values that mimic clinical ones. A notification that a
   professional evaluation may help is allowed, without naming conditions.
-- **Australia.** The TGA regulates software that diagnoses or treats; some
-  consumer-health and wellness software is excluded [TGA-SaMD].
+- **Australia.** The TGA regulates software that diagnoses or treats.
+  Consumer general health and wellness software, behavioural-change software
+  and digital mental-health tools are excluded, but only if every function of
+  the product meets the exclusion [TGA-SaMD].
 - **European Union.** Under MDR Rule 11, software intended to provide
-  information for diagnostic or therapeutic decisions is at least class IIa
-  [EU-MDR].
+  information for diagnostic or therapeutic decisions is at least class IIa,
+  and software intended to monitor physiological processes is class IIa (IIb
+  for vital parameters whose variation could cause immediate danger)
+  [EU-MDR]. The intended purpose decides: physio must not be presented as
+  monitoring a person's physiology for medical purposes.
 
 These rules pull against the brief's word "diagnose". The design resolves it
 like this:
