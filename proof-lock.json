@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "c010f19daef2bf057f8e8d521c340ae0aedcc32277fbbb603b17c35e0f3c4d9a",
+  "rootSha256": "f3b2bd85f1003781df120183245d01f2c56fa70e936b100f7e16557347d176b9",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -89,6 +89,11 @@
       "sha256": "cc445c2b466de42abe6cf666c51f3f314961c5f80c41592ab1038213993af5f6"
     },
     {
+      "path": "scripts/evidence-retry.test.ts",
+      "zone": "tests",
+      "sha256": "663b9484c5cbbeba6b4c35812c81f66473a9bde400ecdee18448cce216021b24"
+    },
+    {
       "path": "scripts/evidence.test.ts",
       "zone": "tests",
       "sha256": "11f0f587c50e0a4bd61dab0d723e7bef0fad4a699936852a7063cbe3d6984ab5"
@@ -96,7 +101,7 @@
     {
       "path": "scripts/evidence.ts",
       "zone": "harness",
-      "sha256": "91c82754087ccd63f879b49766ed9e72b879e2420c3a72d2f3f5444d38f09b4e"
+      "sha256": "06f8a3bcc331dc33ab1ec523af908afcc46543a1353f5e386ae045e5b2b47f4c"
     },
     {
       "path": "src/boba/router/router.test.ts",

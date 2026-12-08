@@ -102,11 +102,20 @@ export interface DoiResult {
   problems: string[];
 }
 
-/** Looks up each DOI at Crossref, one at a time, and compares title and year. */
+const sleep = (ms: number) =>
+  ms ? new Promise((resolve) => setTimeout(resolve, ms)) : Promise.resolve();
+
+/**
+ * Looks up each DOI at Crossref, one at a time, and compares title and year.
+ * A rate-limited (429) or unavailable (503) lookup is retried with
+ * exponential backoff from `retryMs` before it is reported (#45).
+ */
 export async function checkDois(
   references: Reference[],
   fetchFn: Fetch,
-  delayMs = 100
+  delayMs = 100,
+  retries = 5,
+  retryMs = delayMs * 10
 ): Promise<DoiResult[]> {
   const results: DoiResult[] = [];
   for (const r of references) {
@@ -114,9 +123,19 @@ export async function checkDois(
     const url = `https://api.crossref.org/works/${encodeURIComponent(r.doi)}`;
     let problems: string[];
     try {
-      const res = await fetchFn(url, {
+      let res = await fetchFn(url, {
         headers: { 'User-Agent': 'physio-evidence-check/1.0' },
       });
+      for (
+        let attempt = 0;
+        attempt < retries && (res.status === 429 || res.status === 503);
+        attempt++
+      ) {
+        await sleep(retryMs * 2 ** attempt);
+        res = await fetchFn(url, {
+          headers: { 'User-Agent': 'physio-evidence-check/1.0' },
+        });
+      }
       if (res.status === 404) problems = ['DOI not found at Crossref'];
       else if (res.status !== 200)
         problems = [`Crossref answered HTTP ${res.status}`];
@@ -133,7 +152,7 @@ export async function checkDois(
       ok: problems.length === 0,
       problems,
     });
-    if (delayMs) await new Promise((resolve) => setTimeout(resolve, delayMs));
+    await sleep(delayMs);
   }
   return results;
 }
