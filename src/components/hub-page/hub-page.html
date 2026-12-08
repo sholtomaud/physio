@@ -1,0 +1,98 @@
+<div
+  class="min-h-[calc(100vh-8rem)] bg-[var(--boba-bg)] text-slate-900 dark:text-slate-100 py-16 px-4 sm:px-6"
+>
+  <div class="max-w-3xl mx-auto space-y-8">
+    <h1 class="text-3xl font-extrabold tracking-tight">Sensor hub</h1>
+
+    <p
+      data-unsupported
+      hidden
+      role="note"
+      aria-label="Web Serial"
+      class="rounded-md border border-amber-400 bg-amber-50 dark:bg-amber-950/40 p-4"
+    >
+      This browser cannot reach a USB hub. Web Serial works in desktop Chrome or
+      Edge. Bluetooth hubs are not supported yet.
+    </p>
+
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        data-connect
+        class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold disabled:opacity-50"
+      >
+        Connect a hub
+      </button>
+      <button
+        type="button"
+        data-disconnect
+        hidden
+        class="px-4 py-2 rounded-md border border-slate-400 font-semibold"
+      >
+        Disconnect
+      </button>
+      <span
+        data-state
+        class="text-sm text-slate-600 dark:text-slate-300"
+        aria-live="polite"
+        >Not connected.</span
+      >
+    </div>
+
+    <section aria-label="Hub" data-hub hidden class="space-y-3">
+      <h2 class="text-lg font-bold">Hub</h2>
+      <dl class="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
+        <dt class="font-semibold">Name</dt>
+        <dd data-field="hub"></dd>
+        <dt class="font-semibold">Firmware</dt>
+        <dd data-field="firmware"></dd>
+        <dt class="font-semibold">Isolation (declared)</dt>
+        <dd data-field="isolation"></dd>
+      </dl>
+      <ul
+        data-problems
+        class="list-disc pl-5 text-sm text-red-700 dark:text-red-400"
+      ></ul>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left">
+            <th>Channel</th>
+            <th>Sensor</th>
+            <th>Rate</th>
+            <th>Blocks</th>
+            <th>Latest raw value</th>
+          </tr>
+        </thead>
+        <tbody data-channels></tbody>
+      </table>
+      <p class="text-xs text-slate-500">
+        Raw ADC counts. Calibrate a channel before reading it in physical units.
+      </p>
+    </section>
+
+    <section
+      aria-label="Data quality"
+      data-quality-section
+      hidden
+      class="space-y-2"
+    >
+      <h2 class="text-lg font-bold">
+        Data quality: <span data-testid="quality-count">0</span> events
+      </h2>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        Lost or damaged data is listed here and is never filled in.
+      </p>
+      <ol data-quality class="text-sm font-mono space-y-0.5"></ol>
+    </section>
+
+    <template data-channel-row>
+      <tr>
+        <td data-col="id"></td>
+        <td data-col="sensor"></td>
+        <td data-col="fs"></td>
+        <td data-col="blocks"></td>
+        <td data-col="last"></td>
+      </tr>
+    </template>
+  </div>
+</div>
