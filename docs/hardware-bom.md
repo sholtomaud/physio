@@ -72,6 +72,8 @@ the data model):
 
 ## 5. Firmware protocol (outline)
 
+The full specification is [protocol.md](protocol.md).
+
 - On connect, the hub sends a **manifest**: firmware version, channels
   (`{id, sensor, unit, fs, adcBits}`), calibration IDs, isolation
   declaration.
