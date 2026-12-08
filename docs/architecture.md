@@ -95,7 +95,7 @@ reference data.
 | `calibration/loadcell` | Two- or multi-point calibration with known masses; linearity, creep and drift checks; temperature note | HX711 datasheet; test masses traceable to a kitchen scale check |
 | `measures/force` | Peak force, rate of force development, impulse; critical-force fit from a 4-min all-out test (mean of last 6 contractions) | [Giles2021, Balas2024] |
 | `measures/grip` | Best of 3 per hand, CV, asymmetry; norm lookup | [Roberts2011, Leong2015] |
-| `quality/*` | Signal-quality index per recording (SNR, clipping, flat-line, motion, beat plausibility); every measure carries `quality ∈ [0,1]` | Rules from the method references above |
+| `quality/sqi` | Signal-quality index per ECG or PPG recording (clipping, flat line, noise, baseline movement, beat plausibility); every measure carries `quality ∈ [0,1]`, and measures below 0.5 are withheld | The limits are physio's own, tuned on synthetic signals and listed in the file; no source in the evidence store yet. Validation against reference recordings is #42 |
 | `stats/sdc` | Smallest detectable change from SEM (E7) | Reliability papers per measure |
 | `stats/nof1` | A-B-A analysis, effect size with interval, autocorrelation-aware | [Kravitz2014] |
 | `questionnaires/*` | Scoring for WHO-5, PHQ-9, GAD-7, PSQI | Original instruments |
