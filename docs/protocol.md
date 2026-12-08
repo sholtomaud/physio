@@ -103,8 +103,9 @@ produce the same bytes.
 ```
 
 - `isolation.kind` is `battery`, `isolated-usb` or `none`. It is the hub's
-  **declaration**, not a guarantee. The app refuses electrode channels from a
-  hub that declares `none` (the isolation guard, #15).
+  **declaration**, not a guarantee. Electrode channels must never stream from
+  a hub that declares `none`; the isolation guard that enforces this arrives
+  with #15.
 - Samples are raw. Calibration to physical units happens in the app (#11), and
   `calibrationId` names the calibration record the user last made for that
   channel, or `null`.
