@@ -14,6 +14,7 @@ router.registerRoute({
   path: '/critical-force',
   component: 'critical-force-page',
 });
+router.registerRoute({ path: '/isometric', component: 'isometric-page' });
 router.start();
 
 // Offline support (production builds only, so it never caches dev modules).
