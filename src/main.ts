@@ -8,6 +8,7 @@ router.notFound = 'not-found-page';
 router.registerRoute({ path: '/', component: 'home-page' });
 router.registerRoute({ path: '/about', component: 'about-page' });
 router.registerRoute({ path: '/hub', component: 'hub-page' });
+router.registerRoute({ path: '/grip', component: 'grip-page' });
 router.start();
 
 // Offline support (production builds only, so it never caches dev modules).

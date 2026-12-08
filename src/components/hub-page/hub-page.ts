@@ -1,45 +1,20 @@
 import { BaseComponent } from '../../boba/base-component.ts';
-import {
-  applyEvents,
-  emptySession,
-  type SessionState,
-} from '../../core/protocol/session.ts';
-import { SerialHub, serialSupported } from '../../device/serial.ts';
-import {
-  isExpired,
-  toKg,
-  type LoadCellCalibration,
-} from '../../core/calibration/loadcell.ts';
-import { latestCalibration } from '../../storage/calibrations.ts';
+import type { DecodedEvent } from '../../core/protocol/codec.ts';
+import { hubConnection } from '../../device/hub-connection.ts';
 import type { CalibrationWizardComponent } from '../calibration-wizard/calibration-wizard.ts';
 import '../calibration-wizard/calibration-wizard.ts';
 import template from './hub-page.html?raw';
 import style from './hub-page.css?raw';
 
-/** Connects to a sensor hub and shows its manifest, data and data quality. */
 export class HubPageComponent extends BaseComponent {
   static tagName = 'hub-page';
 
-  #session: SessionState = emptySession();
-  #hub = new SerialHub(
-    (events) => {
-      const hadManifest = this.#session.manifest;
-      this.#session = applyEvents(this.#session, events, Date.now());
-      if (this.#session.manifest !== hadManifest) void this.#loadCalibrations();
-      this.#wizard.manifest = this.#session.manifest;
-      this.#wizard.feed(events);
-      this.#scheduleRender();
-    },
-    (error) => {
-      this.#setConnected(
-        false,
-        error ? `Disconnected: ${error.message}` : 'Disconnected.'
-      );
-    }
-  );
   #frame = 0;
-  /** Calibrations for this hub's channels, by channel id. */
-  #calibrations = new Map<number, LoadCellCalibration>();
+  #onChange = () => this.#scheduleRender();
+  #onEvents = (event: Event) => {
+    this.#wizard.manifest = hubConnection.session.manifest;
+    this.#wizard.feed((event as CustomEvent<DecodedEvent[]>).detail);
+  };
 
   constructor() {
     super(template, style);
@@ -49,65 +24,42 @@ export class HubPageComponent extends BaseComponent {
     return this.querySelector<T>(selector)!;
   }
 
-  init() {
-    if (!serialSupported()) {
-      this.#el('[data-unsupported]').hidden = false;
-      this.#el<HTMLButtonElement>('[data-connect]').disabled = true;
-    }
-    this.delegate('click', '[data-connect]', () => void this.#connect());
-    this.addEventListener('calibration', (event) => {
-      const cal = (event as CustomEvent<LoadCellCalibration>).detail;
-      this.#calibrations.set(cal.channel, cal);
-      this.#render();
-    });
-    this.delegate(
-      'click',
-      '[data-disconnect]',
-      () => void this.#hub.disconnect()
-    );
-  }
-
-  disconnectedCallback() {
-    void this.#hub.disconnect();
-    cancelAnimationFrame(this.#frame);
-  }
-
   get #wizard(): CalibrationWizardComponent {
     return this.#el<CalibrationWizardComponent>('[data-wizard]');
   }
 
-  async #loadCalibrations() {
-    const manifest = this.#session.manifest;
-    this.#calibrations.clear();
-    if (!manifest) return;
-    for (const c of manifest.channels) {
-      const cal = await latestCalibration(manifest.hub, c.id).catch(
-        () => undefined
-      );
-      if (cal) this.#calibrations.set(c.id, cal);
+  init() {
+    if (!hubConnection.supported) {
+      this.#el('[data-unsupported]').hidden = false;
+      this.#el<HTMLButtonElement>('[data-connect]').disabled = true;
     }
+    this.delegate(
+      'click',
+      '[data-connect]',
+      () => void hubConnection.connect()
+    );
+    this.delegate(
+      'click',
+      '[data-disconnect]',
+      () => void hubConnection.disconnect()
+    );
+    this.addEventListener('calibration', (event) =>
+      hubConnection.setCalibration((event as CustomEvent).detail)
+    );
+  }
+
+  connected() {
+    hubConnection.addEventListener('change', this.#onChange);
+    hubConnection.addEventListener('events', this.#onEvents);
+    this.#wizard.manifest = hubConnection.session.manifest;
     this.#render();
   }
 
-  async #connect() {
-    this.#session = emptySession();
-    this.#calibrations.clear();
-    this.#render();
-    try {
-      await this.#hub.connect();
-      this.#setConnected(true, 'Connected. Waiting for the hub’s manifest…');
-    } catch (error) {
-      this.#setConnected(
-        false,
-        `Could not connect: ${(error as Error).message}`
-      );
-    }
-  }
-
-  #setConnected(connected: boolean, message: string) {
-    this.#el('[data-connect]').hidden = connected;
-    this.#el('[data-disconnect]').hidden = !connected;
-    this.#el('[data-state]').textContent = message;
+  disconnectedCallback() {
+    hubConnection.removeEventListener('change', this.#onChange);
+    hubConnection.removeEventListener('events', this.#onEvents);
+    cancelAnimationFrame(this.#frame);
+    this.#frame = 0;
   }
 
   #scheduleRender() {
@@ -120,13 +72,15 @@ export class HubPageComponent extends BaseComponent {
 
   // Device data is untrusted: it only ever reaches the page as text.
   #render() {
-    const s = this.#session;
+    const s = hubConnection.session;
+    this.#el('[data-connect]').hidden = hubConnection.connected;
+    this.#el('[data-disconnect]').hidden = !hubConnection.connected;
+    this.#el('[data-state]').textContent = hubConnection.message;
     const hasManifest =
       s.manifest !== undefined || s.manifestProblems.length > 0;
     this.#el('[data-hub]').hidden = !hasManifest;
     this.#wizard.hidden = !s.manifest;
     this.#el('[data-quality-section]').hidden = s.qualityCount === 0;
-    if (s.manifest) this.#el('[data-state]').textContent = 'Connected.';
 
     const field = (name: string, value: string) => {
       this.#el(`[data-field="${name}"]`).textContent = value;
@@ -163,14 +117,17 @@ export class HubPageComponent extends BaseComponent {
         cell('sensor', `${c.sensor} (${c.quantity})`);
         cell('fs', `${c.fs} Hz`);
         cell('blocks', String(live?.blocks ?? 0));
-        const cal = this.#calibrations.get(c.id);
+        const kg = live
+          ? hubConnection.kg(c.id, live.last, Date.now())
+          : undefined;
+        const hasCal = hubConnection.calibrations.has(c.id);
         cell(
           'last',
           !live
             ? '—'
-            : cal && !isExpired(cal, Date.now())
-              ? `${toKg(cal, live.last).toFixed(2)} kg`
-              : `${live.last} counts${cal ? ' (calibration expired)' : ''}`
+            : kg !== undefined
+              ? `${kg.toFixed(2)} kg`
+              : `${live.last} counts${hasCal ? ' (calibration expired)' : ''}`
         );
         return row;
       })
