@@ -5,8 +5,21 @@
 import { encodeFrame, encodeSamples, FRAME_TYPE } from './codec.ts';
 import { PROTOCOL_VERSION, type Manifest } from './manifest.ts';
 
-export interface SimulatorOptions {
+export interface Segment {
+  kg: number;
   seconds: number;
+}
+
+export interface SimulatorOptions {
+  /** Length of the default signal: at rest, then `stepKg` from half-way. */
+  seconds?: number;
+  /** Instead of the default signal: constant loads, one after another. */
+  segments?: Segment[];
+  /** Continue an earlier stream: first block number and hub time. */
+  startSeq?: number;
+  startUs?: number;
+  /** Send the manifest first (default true). */
+  manifest?: boolean;
   /** Sample rate in Hz; an HX711 runs at 10 or 80. */
   fs?: number;
   blockSize?: number;
@@ -48,25 +61,42 @@ export function simulateHub(options: SimulatorOptions): Uint8Array {
   const offset = options.offset ?? 8000;
   const gain = options.gain ?? 22000;
   const stepKg = options.stepKg ?? 20;
-  const total = Math.round(options.seconds * fs);
-  const frames: Uint8Array[] = [
-    encodeFrame(
-      FRAME_TYPE.manifest,
-      new TextEncoder().encode(JSON.stringify(simulatedManifest(fs)))
-    ),
+  const seconds = options.seconds ?? 0;
+  const segments = options.segments ?? [
+    { kg: 0, seconds: seconds / 2 },
+    { kg: stepKg, seconds: seconds / 2 },
   ];
-  for (let seq = 0; seq * blockSize < total; seq++) {
-    const first = seq * blockSize;
+  // Sample i's load: the segment it falls in, by its start time.
+  const ends: number[] = [];
+  let t = 0;
+  for (const seg of segments) ends.push((t += seg.seconds));
+  const total = Math.round(t * fs);
+  const loadAt = (i: number) => {
+    const at = i / fs;
+    const k = ends.findIndex((end) => at < end - 1e-9);
+    return segments[k === -1 ? segments.length - 1 : k].kg;
+  };
+  const startSeq = options.startSeq ?? 0;
+  const startUs = options.startUs ?? 0;
+  const frames: Uint8Array[] = [];
+  if (options.manifest ?? true)
+    frames.push(
+      encodeFrame(
+        FRAME_TYPE.manifest,
+        new TextEncoder().encode(JSON.stringify(simulatedManifest(fs)))
+      )
+    );
+  for (let block = 0; block * blockSize < total; block++) {
+    const seq = startSeq + block;
+    const first = block * blockSize;
     const samples: number[] = [];
     for (let i = first; i < Math.min(first + blockSize, total); i++)
-      samples.push(
-        Math.round(offset + (i / fs >= options.seconds / 2 ? stepKg * gain : 0))
-      );
+      samples.push(Math.round(offset + loadAt(i) * gain));
     if (options.drop?.includes(seq)) continue;
     const frame = encodeSamples({
       channel: 0,
       seq,
-      t0Us: Math.round((first * 1e6) / fs),
+      t0Us: startUs + Math.round((first * 1e6) / fs),
       samples,
     });
     if (options.corrupt?.includes(seq)) frame[frame.length - 3] ^= 0xff;

@@ -60,7 +60,7 @@ test('connects to a hub over Web Serial and shows its manifest and data (DV-1, D
   await expect(manifest).toContainText('battery');
   await expect(
     page.getByRole('row', { name: /HX711/ }).getByRole('cell').last()
-  ).toHaveText('448000');
+  ).toHaveText('448000 counts');
   // The app asks the hub for its manifest on connect (docs/protocol.md §1).
   expect(await page.evaluate(() => window.__serialWritten)).toContain(0x4d);
 });

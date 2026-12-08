@@ -54,3 +54,34 @@ test('the simulator can drop, duplicate and corrupt blocks for tests (DV-3)', ()
     'samples',
   ]);
 });
+
+test('the simulator can play loads in segments and continue a stream', () => {
+  const first = simulateHub({
+    fs: 10,
+    blockSize: 10,
+    segments: [
+      { kg: 0, seconds: 1 },
+      { kg: 5, seconds: 1 },
+    ],
+  });
+  const next = simulateHub({
+    fs: 10,
+    blockSize: 10,
+    segments: [{ kg: 10, seconds: 1 }],
+    startSeq: 2,
+    startUs: 2_000_000,
+    manifest: false,
+  });
+  const decoder = createDecoder();
+  const events = [...decoder.push(first), ...decoder.push(next)];
+  const blocks = events.filter((e) => e.kind === 'samples');
+  assert.equal(events.length, 4); // manifest + 3 blocks, no gaps
+  assert.deepEqual(
+    blocks.map((b) => [b.seq, b.t0Us, b.samples[0]]),
+    [
+      [0, 0, 8000],
+      [1, 1_000_000, 118000],
+      [2, 2_000_000, 228000],
+    ]
+  );
+});

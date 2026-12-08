@@ -5,6 +5,14 @@ import {
   type SessionState,
 } from '../../core/protocol/session.ts';
 import { SerialHub, serialSupported } from '../../device/serial.ts';
+import {
+  isExpired,
+  toKg,
+  type LoadCellCalibration,
+} from '../../core/calibration/loadcell.ts';
+import { latestCalibration } from '../../storage/calibrations.ts';
+import type { CalibrationWizardComponent } from '../calibration-wizard/calibration-wizard.ts';
+import '../calibration-wizard/calibration-wizard.ts';
 import template from './hub-page.html?raw';
 import style from './hub-page.css?raw';
 
@@ -15,7 +23,11 @@ export class HubPageComponent extends BaseComponent {
   #session: SessionState = emptySession();
   #hub = new SerialHub(
     (events) => {
+      const hadManifest = this.#session.manifest;
       this.#session = applyEvents(this.#session, events, Date.now());
+      if (this.#session.manifest !== hadManifest) void this.#loadCalibrations();
+      this.#wizard.manifest = this.#session.manifest;
+      this.#wizard.feed(events);
       this.#scheduleRender();
     },
     (error) => {
@@ -26,6 +38,8 @@ export class HubPageComponent extends BaseComponent {
     }
   );
   #frame = 0;
+  /** Calibrations for this hub's channels, by channel id. */
+  #calibrations = new Map<number, LoadCellCalibration>();
 
   constructor() {
     super(template, style);
@@ -41,6 +55,11 @@ export class HubPageComponent extends BaseComponent {
       this.#el<HTMLButtonElement>('[data-connect]').disabled = true;
     }
     this.delegate('click', '[data-connect]', () => void this.#connect());
+    this.addEventListener('calibration', (event) => {
+      const cal = (event as CustomEvent<LoadCellCalibration>).detail;
+      this.#calibrations.set(cal.channel, cal);
+      this.#render();
+    });
     this.delegate(
       'click',
       '[data-disconnect]',
@@ -53,8 +72,26 @@ export class HubPageComponent extends BaseComponent {
     cancelAnimationFrame(this.#frame);
   }
 
+  get #wizard(): CalibrationWizardComponent {
+    return this.#el<CalibrationWizardComponent>('[data-wizard]');
+  }
+
+  async #loadCalibrations() {
+    const manifest = this.#session.manifest;
+    this.#calibrations.clear();
+    if (!manifest) return;
+    for (const c of manifest.channels) {
+      const cal = await latestCalibration(manifest.hub, c.id).catch(
+        () => undefined
+      );
+      if (cal) this.#calibrations.set(c.id, cal);
+    }
+    this.#render();
+  }
+
   async #connect() {
     this.#session = emptySession();
+    this.#calibrations.clear();
     this.#render();
     try {
       await this.#hub.connect();
@@ -87,6 +124,7 @@ export class HubPageComponent extends BaseComponent {
     const hasManifest =
       s.manifest !== undefined || s.manifestProblems.length > 0;
     this.#el('[data-hub]').hidden = !hasManifest;
+    this.#wizard.hidden = !s.manifest;
     this.#el('[data-quality-section]').hidden = s.qualityCount === 0;
     if (s.manifest) this.#el('[data-state]').textContent = 'Connected.';
 
@@ -125,7 +163,15 @@ export class HubPageComponent extends BaseComponent {
         cell('sensor', `${c.sensor} (${c.quantity})`);
         cell('fs', `${c.fs} Hz`);
         cell('blocks', String(live?.blocks ?? 0));
-        cell('last', live ? String(live.last) : '—');
+        const cal = this.#calibrations.get(c.id);
+        cell(
+          'last',
+          !live
+            ? '—'
+            : cal && !isExpired(cal, Date.now())
+              ? `${toKg(cal, live.last).toFixed(2)} kg`
+              : `${live.last} counts${cal ? ' (calibration expired)' : ''}`
+        );
         return row;
       })
     );

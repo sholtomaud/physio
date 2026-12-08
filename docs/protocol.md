@@ -132,6 +132,8 @@ where data was lost.
 ```sh
 node scripts/hub-sim.ts --seconds 5 --fs 80 > stream.bin
 node scripts/hub-sim.ts --seconds 2 --drop 3 --duplicate 5 --corrupt 7 > faults.bin
+# known loads, continuing an earlier stream (as the calibration e2e test does)
+node scripts/hub-sim.ts --segments 0:2,10:2 --start-seq 40 --start-us 4000000 --no-manifest > more.bin
 ```
 
 The simulated hub has one HX711 channel. Its signal is 8 000 counts at rest,

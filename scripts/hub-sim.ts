@@ -2,6 +2,8 @@
 //
 //   node scripts/hub-sim.ts [--seconds 5] [--fs 80] [--drop 3,4] \
 //     [--duplicate 5] [--corrupt 6] > stream.bin
+//   node scripts/hub-sim.ts --segments 0:2,5:2 [--start-seq 40] \
+//     [--start-us 4000000] [--no-manifest] > more.bin
 import { simulateHub } from '../src/core/protocol/simulate.ts';
 
 export function parseArgs(args: string[]) {
@@ -11,12 +13,20 @@ export function parseArgs(args: string[]) {
   };
   const list = (name: string) =>
     value(name)?.split(',').map(Number).filter(Number.isInteger);
+  const segments = value('segments')
+    ?.split(',')
+    .map((part) => part.split(':').map(Number))
+    .map(([kg, seconds]) => ({ kg, seconds }));
   return {
     seconds: Number(value('seconds') ?? 5),
     fs: Number(value('fs') ?? 80),
     drop: list('drop'),
     duplicate: list('duplicate'),
     corrupt: list('corrupt'),
+    segments,
+    startSeq: Number(value('start-seq') ?? 0),
+    startUs: Number(value('start-us') ?? 0),
+    manifest: !args.includes('--no-manifest'),
   };
 }
 

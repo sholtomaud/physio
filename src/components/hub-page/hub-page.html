@@ -60,15 +60,18 @@
             <th>Sensor</th>
             <th>Rate</th>
             <th>Blocks</th>
-            <th>Latest raw value</th>
+            <th>Latest value</th>
           </tr>
         </thead>
         <tbody data-channels></tbody>
       </table>
       <p class="text-xs text-slate-500">
-        Raw ADC counts. Calibrate a channel before reading it in physical units.
+        Uncalibrated channels show raw ADC counts. Calibrate a channel to read
+        it in kilograms.
       </p>
     </section>
+
+    <calibration-wizard data-wizard hidden></calibration-wizard>
 
     <section
       aria-label="Data quality"

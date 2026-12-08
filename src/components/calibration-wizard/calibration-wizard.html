@@ -1,0 +1,99 @@
+<section
+  aria-label="Calibrate"
+  class="space-y-4 rounded-md border border-slate-300 dark:border-slate-700 p-4"
+>
+  <h2 class="text-lg font-bold">Calibrate a load cell</h2>
+  <p class="text-sm text-slate-600 dark:text-slate-300">
+    Record the cell with nothing on it, then with at least two known masses
+    across its working range. Weigh each mass on a kitchen scale first. Then
+    hold the heaviest mass for 60 s to check for creep.
+  </p>
+
+  <div class="flex flex-wrap gap-4 text-sm">
+    <label class="flex flex-col"
+      >Channel
+      <select
+        data-channel
+        class="border rounded px-2 py-1 bg-transparent"
+      ></select
+    ></label>
+    <label class="flex flex-col"
+      >Full scale (kg)
+      <input
+        data-full-scale
+        type="number"
+        min="1"
+        step="any"
+        value="100"
+        class="border rounded px-2 py-1 w-28 bg-transparent"
+    /></label>
+    <label class="flex flex-col"
+      >Room temperature (°C, optional)
+      <input
+        data-temp
+        type="number"
+        step="any"
+        class="border rounded px-2 py-1 w-28 bg-transparent"
+    /></label>
+  </div>
+
+  <div class="flex flex-wrap items-end gap-3 text-sm">
+    <label class="flex flex-col"
+      >Known mass (kg)
+      <input
+        data-mass
+        type="number"
+        min="0"
+        step="any"
+        value="0"
+        class="border rounded px-2 py-1 w-28 bg-transparent"
+    /></label>
+    <button
+      type="button"
+      data-record
+      class="px-3 py-1.5 rounded-md border border-slate-400 font-semibold"
+    >
+      Record this mass
+    </button>
+    <button
+      type="button"
+      data-fit
+      class="px-3 py-1.5 rounded-md border border-slate-400 font-semibold"
+    >
+      Fit
+    </button>
+    <button
+      type="button"
+      data-reset
+      class="px-3 py-1.5 rounded-md text-slate-600 dark:text-slate-300"
+    >
+      Start again
+    </button>
+  </div>
+
+  <ol
+    data-points
+    aria-label="Recorded points"
+    class="text-sm font-mono list-decimal pl-6"
+  ></ol>
+  <p data-message class="text-sm" aria-live="polite"></p>
+
+  <div class="flex gap-3">
+    <button
+      type="button"
+      data-hold
+      hidden
+      class="px-3 py-1.5 rounded-md border border-slate-400 font-semibold"
+    >
+      Start 60 s hold
+    </button>
+    <button
+      type="button"
+      data-save
+      hidden
+      class="px-3 py-1.5 rounded-md bg-teal-700 text-white font-semibold"
+    >
+      Save calibration
+    </button>
+  </div>
+</section>
