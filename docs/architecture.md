@@ -120,8 +120,8 @@ The LLM works in three tiers, always in this order:
 
 1. **Tool use (deterministic).** It never computes a number itself. It calls
    tools: `list_sessions`, `get_measures`, `run_pipeline`, `run_playbook`,
-   `get_findings`, `search_evidence`, `get_reference`, `get_protocol`,
-   `plan_nof1`, `check_red_flags`.
+   `get_findings`, `diagnose`, `search_evidence`, `get_reference`,
+   `get_protocol`, `plan_nof1`, `check_red_flags`.
 2. **Playbook interpretation.** It explains the playbook's findings in plain
    language, can combine findings across playbooks, and keeps each finding's
    citations and certainty.
@@ -140,9 +140,11 @@ Guards, enforced in code rather than in the prompt:
 - **Red flags first:** the red-flag check runs before the LLM is called; its
   result is injected and shown verbatim, and the LLM's text is shown beneath
   it, never instead of it.
-- **Language rules:** no disease labels, no "normal/abnormal" verdicts on
-  hobby-grade sensors, no medication advice (see
-  [safety](safety-and-regulatory.md)).
+- **Diagnosis rules:** diagnoses are named, ranked and probability-weighted
+  by the deterministic engine (`diagnose` tool); a measure from unvalidated
+  hardware cannot move a probability; prescription treatments appear only as
+  options to discuss with a clinician; nothing advises against seeking care
+  (see [safety](safety-and-regulatory.md#4-how-physio-diagnoses-safely-without-certification)).
 
 What the LLM needs from the data, which is why the data model in §7 is shaped
 as it is: units, the measurement context (posture, time of day, fasting,

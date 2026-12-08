@@ -11,7 +11,7 @@ located and read. ◐ = not yet machine-checked. CI fails on any DOI that does
 not resolve or does not match (requirement EV-4), and a playbook may cite only
 ✓ entries.
 
-64 of 65 references are ✓.
+67 of 69 references are ✓.
 
 ## Open and low-cost medical hardware (prior art)
 
@@ -56,6 +56,7 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 | Roberts2011 | Roberts HC, et al. A review of the measurement of grip strength in clinical and epidemiological studies: towards a standardised approach. *Age Ageing* 2011;40(4):423–429. doi:10.1093/ageing/afr051 | ✓ |
 | Freeman2011 | Freeman R, et al. Consensus statement on the definition of orthostatic hypotension, neurally mediated syncope and the postural tachycardia syndrome. *Clin Auton Res* 2011;21(2):69–72. doi:10.1007/s10286-011-0119-5 | ✓ |
 | Sjoding2020 | Sjoding MW, Dickson RP, Iwashyna TJ, Gay SE, Valley TS. Racial bias in pulse oximetry measurement. *N Engl J Med* 2020;383:2477–2478. doi:10.1056/NEJMc2029240 | ✓ |
+| Deeks2004 | Deeks JJ, Altman DG. Diagnostic tests 4: likelihood ratios. *BMJ* 2004;329(7458):168–169. doi:10.1136/bmj.329.7458.168 | ◐ |
 
 ## Prognostic and diagnostic evidence for measures
 
@@ -131,4 +132,7 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 |---|---|---|
 | FDA2026 | US FDA. *General Wellness: Policy for Low Risk Devices* (revised final guidance, 6 Jan 2026). Summary: [Covington](https://cov.com/en/news-and-insights/insights/2026/01/fda-issues-revised-guidance-on-general-wellness-products) | ✓ |
 | TGA-SaMD | Therapeutic Goods Administration (Australia). *Excluded software* (guidance on the software exclusions in Schedule 1 of the Therapeutic Goods (Excluded Goods) Determination 2018, including consumer general health and wellness, behavioural change and digital mental health software). https://www.tga.gov.au/resources/resource/guidance/excluded-software | ✓ |
-| EU-MDR | Regulation (EU) 2017/745 of the European Parliament and of the Council on medical devices, Annex VIII, Rule 11 (software for diagnostic or therapeutic decisions is class IIa or higher; software to monitor physiological processes is class IIa, IIb for vital parameters where variations could cause immediate danger). https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng | ✓ |
+| EU-MDR | Regulation (EU) 2017/745 of the European Parliament and of the Council on medical devices. Article 2 (definitions: a medical device is defined by its intended purpose, including diagnosis, prevention, monitoring, prediction, prognosis or treatment of disease or injury; "making available on the market" is supply in the course of a commercial activity, whether in return for payment or free of charge) and Annex VIII, Rule 11 (software for diagnostic or therapeutic decisions is class IIa or higher; software to monitor physiological processes is class IIa, IIb for vital parameters where variations could cause immediate danger). https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng | ✓ |
+| Oliver2019 | Oliver N, Reddy M, Marriott C, Walker T, Heinemann L. Open source automated insulin delivery: addressing the challenge. *npj Digit Med* 2019;2:124. doi:10.1038/s41746-019-0202-1 (summarises a 2018 German legal review: building a DIY system for oneself is not a criminal offence; building systems for other patients can be prosecuted under medical device law and product liability) | ✓ |
+| FDA2019DIY | American Journal of Managed Care. FDA issues warning on do-it-yourself artificial pancreas (May 2019): FDA warned patients against unauthorised DIY systems after an insulin overdose linked to an unauthorised algorithm. https://www.ajmc.com/newsroom/fda-issues-warning-on-do-it-yourself-artificial-pancreas | ✓ (secondary report of the FDA safety communication) |
+| Johner-OSS | Johner Institute. Open-source software as a medical device? (regulatory blog): under the MDR, distributing software free of charge does not avoid manufacturer status where it is supplied in a commercial activity; the intended purpose decides whether software is a device. https://blog.johner-institute.com/regulatory-affairs/open-source-software-as-a-medical-device/ | ✓ (grey literature; regulatory consultancy, not a regulator) |

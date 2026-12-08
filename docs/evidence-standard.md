@@ -38,6 +38,12 @@ follow. It is the answer to "no fuzzy stuff".
   the title and year match the stored entry. LLM output may only cite keys
   that exist in the store; any other citation is stripped and flagged. This
   is a direct countermeasure to citation fabrication [Walters2023].
+- **E10. Diagnostic accuracy is measured, not assumed.** A test used to
+  diagnose cites its sensitivity and specificity or likelihood ratios
+  [Deeks2004], for the population it was studied in. A measure taken with
+  physio's own hardware inherits those numbers only once our sensor and
+  algorithm have been compared with a reference and the result recorded;
+  until then it can raise a hypothesis but not change a probability.
 
 ## 2. The evidence register
 

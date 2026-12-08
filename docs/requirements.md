@@ -67,8 +67,8 @@ demonstration). IDs are stable; retire rather than renumber.
 | ID | Requirement | Verify |
 |---|---|---|
 | SF-1 | Red-flag rules shall be deterministic, versioned, unit-tested and sealed by proof-lock. | T |
-| SF-2 | The wellness disclaimer shall appear on first run, every report and every export. | T |
-| SF-3 | Output shall not name diseases, label values "abnormal", or give medication advice. | T (output lint) |
+| SF-2 | A notice that physio is a self-built, uncertified diagnostic tool whose diagnoses are evidence-graded hypotheses shall appear on first run, on every page, every report and every export. | T |
+| SF-3 | Output shall never advise against seeking care or advise starting, stopping or dosing a prescription treatment; prescription and procedural treatments appear only as options to discuss with a clinician. | T (output lint) |
 | SF-4 | Exertion protocols shall be preceded by a pre-participation screen. | T |
 | SF-5 | Red-flag message text shall be reviewed by a clinician before release. | I |
 
@@ -81,6 +81,16 @@ demonstration). IDs are stable; retire rather than renumber.
 | DP-3 | Optional encryption at rest with a passphrase-derived key. | T |
 | DP-4 | Test fixtures shall use synthetic or public data only. | I |
 | DP-5 | A clinician export shall include raw data, algorithm versions, calibrations and references. | T |
+
+## Diagnosis (DX)
+
+| ID | Requirement | Verify |
+|---|---|---|
+| DX-1 | A diagnosis shall be a ranked differential; each entry carries a pre-test probability with its source, the findings for and against, a post-test probability, a certainty grade and the confirmatory test that would settle it. | T |
+| DX-2 | Post-test probabilities shall be computed deterministically from published sensitivity/specificity or likelihood ratios; the LLM shall not produce a probability itself. | T |
+| DX-3 | A measure from physio's own hardware shall move a probability only if its accuracy against a reference has been measured and recorded (E10); otherwise it may only raise a hypothesis or a red flag. | T |
+| DX-4 | Where the evidence cannot separate the candidates, the output shall say so and name the test that would. | T |
+| DX-5 | Every diagnosis shall show its uncertainty and the date and version of the evidence it used. | T |
 
 ## Interventions and n-of-1 (NF)
 
