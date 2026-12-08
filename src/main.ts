@@ -10,6 +10,10 @@ router.registerRoute({ path: '/about', component: 'about-page' });
 router.registerRoute({ path: '/hub', component: 'hub-page' });
 router.registerRoute({ path: '/grip', component: 'grip-page' });
 router.registerRoute({ path: '/screening', component: 'screening-page' });
+router.registerRoute({
+  path: '/critical-force',
+  component: 'critical-force-page',
+});
 router.start();
 
 // Offline support (production builds only, so it never caches dev modules).
