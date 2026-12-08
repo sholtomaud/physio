@@ -1,0 +1,68 @@
+<div
+  class="min-h-[calc(100vh-8rem)] bg-[var(--boba-bg)] text-slate-900 dark:text-slate-100 py-16 px-4 sm:px-6"
+>
+  <section aria-label="Grip strength" class="max-w-3xl mx-auto space-y-6">
+    <h1 class="text-3xl font-extrabold tracking-tight">Grip strength</h1>
+    <p class="text-slate-700 dark:text-slate-300">
+      Three trials with each hand, following a standardised protocol (Roberts et
+      al. 2011). Alternate hands. On each trial, squeeze the handle as hard as
+      you can until the capture ends (5 s).
+    </p>
+
+    <p
+      data-status
+      role="status"
+      class="rounded-md border border-slate-300 dark:border-slate-700 p-3 text-sm"
+    ></p>
+
+    <div class="flex flex-wrap items-end gap-3 text-sm">
+      <label class="flex flex-col"
+        >Channel
+        <select
+          data-channel
+          class="border rounded px-2 py-1 bg-transparent"
+        ></select
+      ></label>
+      <button
+        type="button"
+        data-start
+        disabled
+        class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold disabled:opacity-50"
+      >
+        Start trial
+      </button>
+      <button
+        type="button"
+        data-reset
+        class="px-3 py-2 rounded-md text-slate-600 dark:text-slate-300"
+      >
+        Start again
+      </button>
+    </div>
+    <progress data-progress hidden max="1" value="0" class="w-full"></progress>
+
+    <ol
+      data-trials
+      aria-label="Trials"
+      class="text-sm font-mono list-decimal pl-6"
+    ></ol>
+
+    <div data-results hidden class="space-y-2">
+      <table aria-label="Grip results" class="w-full text-sm">
+        <thead>
+          <tr class="text-left">
+            <th>Measure</th>
+            <th>Value</th>
+            <th>Quality</th>
+          </tr>
+        </thead>
+        <tbody data-rows></tbody>
+      </table>
+      <p data-rfd class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        No smallest detectable change is shown yet: the evidence store has no
+        reliability study for this rig. Compare results over time with care.
+      </p>
+    </div>
+  </section>
+</div>
