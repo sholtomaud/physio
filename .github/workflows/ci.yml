@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  get-playwright-version:
+    runs-on: ubuntu-26.04
+    outputs:
+      version: ${{ steps.get-version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: get-version
+        run: |
+          VERSION=$(node -p "require('./package.json').devDependencies['@playwright/test'].replace(/[\^~]/g, '')")
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+  test:
+    needs: get-playwright-version
+    runs-on: ubuntu-26.04
+    container: mcr.microsoft.com/playwright:v${{ needs.get-playwright-version.outputs.version }}-noble
+    env:
+      # Firefox will not start unless $HOME belongs to the user running it.
+      HOME: /root
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.x
+          cache: 'npm'
+
+      - run: npm ci
+      - name: Verify package signatures
+        run: npm audit signatures
+      - run: npm run typecheck
+      - run: npm run lint
+      - name: Architecture boundaries
+        run: npm run arch
+      - name: Evidence store
+        run: npm run evidence:check
+      - name: Unit tests
+        run: npm test
+      - name: E2E tests
+        run: npx playwright test

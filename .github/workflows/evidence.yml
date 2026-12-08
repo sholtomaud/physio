@@ -1,0 +1,35 @@
+name: Evidence DOIs
+
+# Resolves every DOI in evidence/references.json at Crossref and checks its
+# title and year (requirement EV-4, evidence rule E9). Runs when the store
+# changes and weekly, since a DOI's record can change.
+
+on:
+  pull_request:
+    paths:
+      - 'evidence/**'
+      - 'scripts/evidence.ts'
+      - 'src/core/evidence/**'
+  push:
+    branches: [main]
+    paths:
+      - 'evidence/**'
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-dois:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.x
+      - name: Resolve and compare every DOI
+        run: node scripts/evidence.ts check-dois
