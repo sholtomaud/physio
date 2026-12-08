@@ -11,7 +11,7 @@ located and read. ◐ = not yet machine-checked. CI fails on any DOI that does
 not resolve or does not match (requirement EV-4), and a playbook may cite only
 ✓ entries.
 
-58 of 65 references are ✓.
+64 of 65 references are ✓.
 
 ## Open and low-cost medical hardware (prior art)
 
@@ -37,15 +37,15 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 | Makowski2021 | Makowski D, et al. NeuroKit2: a Python toolbox for neurophysiological signal processing. *Behav Res Methods* 2021;53:1689–1696. doi:10.3758/s13428-020-01516-y | ✓ |
 | Goldberger2000 | Goldberger AL, et al. PhysioBank, PhysioToolkit, and PhysioNet. *Circulation* 2000;101(23):e215–e220. doi:10.1161/01.CIR.101.23.e215 | ✓ |
 | Moody2001 | Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. *IEEE Eng Med Biol Mag* 2001;20(3):45–50. doi:10.1109/51.932724 | ✓ |
-| Boucsein2012 | Boucsein W. *Electrodermal Activity*, 2nd ed. Springer, 2012. ISBN 978-1-4614-1126-0 | ◐ |
+| Boucsein2012 | Boucsein W. *Electrodermal Activity*, 2nd ed. New York: Springer, 2012. ISBN 978-1-4614-1126-0. doi:10.1007/978-1-4614-1126-0 | ✓ |
 
 ## Consumer sensors used as references
 
 | Key | Reference | Status |
 |---|---|---|
 | GilgenAmmann2019 | Gilgen-Ammann R, Schweizer T, Wyss T. RR interval signal quality of a heart rate monitor and an ECG Holter at rest and during exercise. *Eur J Appl Physiol* 2019;119(7):1525–1532. doi:10.1007/s00421-019-04142-5 (Polar H10) | ✓ |
-| STRIDEBP | STRIDE BP. International scientific non-profit list of validated blood pressure monitors. https://www.stridebp.org | ◐ |
-| IEC60601 | IEC 60601-1: Medical electrical equipment — general requirements for basic safety and essential performance (patient leakage current, isolation) | ◐ |
+| STRIDEBP | Stergiou GS, O'Brien E, Myers M, et al. STRIDE BP international initiative for accurate blood pressure measurement: systematic review of published validation studies of blood pressure measuring devices. *J Clin Hypertens* 2019;21(11):1616–1622. doi:10.1111/jch.13710. Device lists: https://www.stridebp.org | ✓ |
+| IEC60601 | International Electrotechnical Commission. *IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV. Medical electrical equipment — Part 1: General requirements for basic safety and essential performance.* Geneva: IEC, 2020. https://webstore.iec.ch/publication/67497 | ◐ (catalogue entry located; the standard is paywalled and its leakage-current clauses were not read) |
 
 ## Measurement standards
 
@@ -100,7 +100,7 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 | Laukkanen2015 | Laukkanen T, Khan H, Zaccardi F, Laukkanen JA. Association between sauna bathing and fatal cardiovascular and all-cause mortality events. *JAMA Intern Med* 2015;175(4):542–548. doi:10.1001/jamainternmed.2014.8187 | ✓ |
 | Estruch2018 | Estruch R, et al. Primary prevention of cardiovascular disease with a Mediterranean diet supplemented with extra-virgin olive oil or nuts (PREDIMED, republished). *N Engl J Med* 2018;378:e34. doi:10.1056/NEJMoa1800389 | ✓ |
 | SmithSpangler2012 | Smith-Spangler C, et al. Are organic foods safer or healthier than conventional alternatives? A systematic review. *Ann Intern Med* 2012;157(5):348–366. doi:10.7326/0003-4819-157-5-201209040-00007 | ✓ |
-| NHMRC2015 | National Health and Medical Research Council. *NHMRC Information Paper: Evidence on the effectiveness of homeopathy for treating health conditions.* Canberra, 2015 | ◐ |
+| NHMRC2015 | National Health and Medical Research Council. *NHMRC Information Paper: Evidence on the effectiveness of homeopathy for treating health conditions.* Canberra: NHMRC, 2015. https://apo.org.au/node/53563 (concludes "there are no health conditions for which there is reliable evidence that homeopathy is effective") | ✓ |
 | Hrobjartsson2010 | Hróbjartsson A, Gøtzsche PC. Placebo interventions for all clinical conditions. *Cochrane Database Syst Rev* 2010;(1):CD003974. doi:10.1002/14651858.CD003974.pub3 | ✓ |
 
 ## Reliability of traditional diagnostic methods
@@ -123,12 +123,12 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 | Key | Reference | Status |
 |---|---|---|
 | Guyatt2008 | Guyatt GH, et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. *BMJ* 2008;336(7650):924–926. doi:10.1136/bmj.39489.470347.AD | ✓ |
-| Kravitz2014 | Kravitz RL, Duan N, eds. *Design and Implementation of N-of-1 Trials: A User's Guide.* AHRQ Publication No. 13(14)-EHC122-EF, 2014 | ◐ |
+| Kravitz2014 | Kravitz RL, Duan N, eds. *Design and Implementation of N-of-1 Trials: A User's Guide.* AHRQ Publication No. 13(14)-EHC122-EF. Rockville, MD: Agency for Healthcare Research and Quality, February 2014. https://www.aafp.org/content/dam/AAFP/documents/patient_care/nrn/design-implementation-n1-trials.pdf | ✓ |
 
 ## Regulation
 
 | Key | Reference | Status |
 |---|---|---|
 | FDA2026 | US FDA. *General Wellness: Policy for Low Risk Devices* (revised final guidance, 6 Jan 2026). Summary: [Covington](https://cov.com/en/news-and-insights/insights/2026/01/fda-issues-revised-guidance-on-general-wellness-products) | ✓ |
-| TGA-SaMD | Therapeutic Goods Administration (Australia). Regulation of software based medical devices, incl. the excluded-software list (Therapeutic Goods (Excluded Goods) Determination 2018, 2021 amendments) | ◐ |
-| EU-MDR | Regulation (EU) 2017/745 on medical devices, Annex VIII Rule 11 (software) | ◐ |
+| TGA-SaMD | Therapeutic Goods Administration (Australia). *Excluded software* (guidance on the software exclusions in Schedule 1 of the Therapeutic Goods (Excluded Goods) Determination 2018, including consumer general health and wellness, behavioural change and digital mental health software). https://www.tga.gov.au/resources/resource/guidance/excluded-software | ✓ |
+| EU-MDR | Regulation (EU) 2017/745 of the European Parliament and of the Council on medical devices, Annex VIII, Rule 11 (software for diagnostic or therapeutic decisions is class IIa or higher; software to monitor physiological processes is class IIa, IIb for vital parameters where variations could cause immediate danger). https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng | ✓ |

@@ -159,8 +159,9 @@
       "title": "Electrodermal Activity",
       "year": 2012,
       "isbn": "978-1-4614-1126-0",
-      "citation": "Boucsein W. *Electrodermal Activity*, 2nd ed. Springer, 2012. ISBN 978-1-4614-1126-0",
-      "status": "unverified"
+      "citation": "Boucsein W. *Electrodermal Activity*, 2nd ed. New York: Springer, 2012. ISBN 978-1-4614-1126-0. doi:10.1007/978-1-4614-1126-0",
+      "status": "verified",
+      "doi": "10.1007/978-1-4614-1126-0"
     },
     {
       "key": "GilgenAmmann2019",
@@ -174,20 +175,25 @@
     },
     {
       "key": "STRIDEBP",
-      "kind": "web",
+      "kind": "article",
       "section": "Consumer sensors used as references",
-      "title": "STRIDE BP: validated blood pressure monitors",
+      "title": "STRIDE BP international initiative for accurate blood pressure measurement: systematic review of published validation studies of blood pressure measuring devices",
       "url": "https://www.stridebp.org",
-      "citation": "STRIDE BP. International scientific non-profit list of validated blood pressure monitors. https://www.stridebp.org",
-      "status": "unverified"
+      "citation": "Stergiou GS, O'Brien E, Myers M, et al. STRIDE BP international initiative for accurate blood pressure measurement: systematic review of published validation studies of blood pressure measuring devices. *J Clin Hypertens* 2019;21(11):1616–1622. doi:10.1111/jch.13710. Device lists: https://www.stridebp.org",
+      "status": "verified",
+      "year": 2019,
+      "doi": "10.1111/jch.13710"
     },
     {
       "key": "IEC60601",
       "kind": "standard",
       "section": "Consumer sensors used as references",
-      "title": "IEC 60601-1 Medical electrical equipment: general requirements for basic safety and essential performance",
-      "citation": "IEC 60601-1: Medical electrical equipment — general requirements for basic safety and essential performance (patient leakage current, isolation)",
-      "status": "unverified"
+      "title": "IEC 60601-1:2005+AMD1:2012+AMD2:2020 Medical electrical equipment, Part 1: General requirements for basic safety and essential performance",
+      "citation": "International Electrotechnical Commission. *IEC 60601-1:2005+AMD1:2012+AMD2:2020 CSV. Medical electrical equipment — Part 1: General requirements for basic safety and essential performance.* Geneva: IEC, 2020. https://webstore.iec.ch/publication/67497",
+      "status": "unverified",
+      "year": 2020,
+      "url": "https://webstore.iec.ch/publication/67497",
+      "statusNote": "catalogue entry located; the standard is paywalled and its leakage-current clauses were not read"
     },
     {
       "key": "Graham2019",
@@ -535,8 +541,9 @@
       "section": "Interventions across traditions",
       "title": "NHMRC Information Paper: Evidence on the effectiveness of homeopathy for treating health conditions",
       "year": 2015,
-      "citation": "National Health and Medical Research Council. *NHMRC Information Paper: Evidence on the effectiveness of homeopathy for treating health conditions.* Canberra, 2015",
-      "status": "unverified"
+      "citation": "National Health and Medical Research Council. *NHMRC Information Paper: Evidence on the effectiveness of homeopathy for treating health conditions.* Canberra: NHMRC, 2015. https://apo.org.au/node/53563 (concludes \"there are no health conditions for which there is reliable evidence that homeopathy is effective\")",
+      "status": "verified",
+      "url": "https://apo.org.au/node/53563"
     },
     {
       "key": "Hrobjartsson2010",
@@ -615,8 +622,9 @@
       "section": "Evidence grading",
       "title": "Design and Implementation of N-of-1 Trials: A User's Guide",
       "year": 2014,
-      "citation": "Kravitz RL, Duan N, eds. *Design and Implementation of N-of-1 Trials: A User's Guide.* AHRQ Publication No. 13(14)-EHC122-EF, 2014",
-      "status": "unverified"
+      "citation": "Kravitz RL, Duan N, eds. *Design and Implementation of N-of-1 Trials: A User's Guide.* AHRQ Publication No. 13(14)-EHC122-EF. Rockville, MD: Agency for Healthcare Research and Quality, February 2014. https://www.aafp.org/content/dam/AAFP/documents/patient_care/nrn/design-implementation-n1-trials.pdf",
+      "status": "verified",
+      "url": "https://www.aafp.org/content/dam/AAFP/documents/patient_care/nrn/design-implementation-n1-trials.pdf"
     },
     {
       "key": "FDA2026",
@@ -632,9 +640,10 @@
       "key": "TGA-SaMD",
       "kind": "guidance",
       "section": "Regulation",
-      "title": "Regulation of software based medical devices",
-      "citation": "Therapeutic Goods Administration (Australia). Regulation of software based medical devices, incl. the excluded-software list (Therapeutic Goods (Excluded Goods) Determination 2018, 2021 amendments)",
-      "status": "unverified"
+      "title": "Excluded software (guidance on software excluded from regulation)",
+      "citation": "Therapeutic Goods Administration (Australia). *Excluded software* (guidance on the software exclusions in Schedule 1 of the Therapeutic Goods (Excluded Goods) Determination 2018, including consumer general health and wellness, behavioural change and digital mental health software). https://www.tga.gov.au/resources/resource/guidance/excluded-software",
+      "status": "verified",
+      "url": "https://www.tga.gov.au/resources/resource/guidance/excluded-software"
     },
     {
       "key": "EU-MDR",
@@ -642,8 +651,9 @@
       "section": "Regulation",
       "title": "Regulation (EU) 2017/745 on medical devices",
       "year": 2017,
-      "citation": "Regulation (EU) 2017/745 on medical devices, Annex VIII Rule 11 (software)",
-      "status": "unverified"
+      "citation": "Regulation (EU) 2017/745 of the European Parliament and of the Council on medical devices, Annex VIII, Rule 11 (software for diagnostic or therapeutic decisions is class IIa or higher; software to monitor physiological processes is class IIa, IIb for vital parameters where variations could cause immediate danger). https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng",
+      "status": "verified",
+      "url": "https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng"
     }
   ]
 }
