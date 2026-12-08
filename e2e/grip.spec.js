@@ -60,7 +60,10 @@ async function seedCalibration(page) {
             expiresAt: now + 30 * 86_400_000,
             ambientTempC: null,
           });
-          tx.oncomplete = () => resolve();
+          tx.oncomplete = () => {
+            open.result.close(); // or it blocks the app's schema upgrade
+            resolve();
+          };
           tx.onerror = () => reject(tx.error);
         };
       })

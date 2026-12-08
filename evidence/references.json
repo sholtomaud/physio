@@ -695,6 +695,28 @@
       "doi": "10.1136/bmj.329.7458.168",
       "citation": "Deeks JJ, Altman DG. Diagnostic tests 4: likelihood ratios. *BMJ* 2004;329(7458):168–169. doi:10.1136/bmj.329.7458.168",
       "status": "verified"
+    },
+    {
+      "key": "Warburton2011",
+      "kind": "article",
+      "section": "Safety and screening",
+      "title": "The Physical Activity Readiness Questionnaire for Everyone (PAR-Q+) and Electronic Physical Activity Readiness Medical Examination (ePARmed-X+)",
+      "year": 2011,
+      "url": "https://hfjc.library.ubc.ca/index.php/HFJC/article/view/103",
+      "citation": "Warburton DER, Jamnik VK, Bredin SSD, Gledhill N. The Physical Activity Readiness Questionnaire for Everyone (PAR-Q+) and Electronic Physical Activity Readiness Medical Examination (ePARmed-X+). *Health Fit J Can* 2011;4(2):3–17. doi:10.14288/hfjc.v4i2.103",
+      "status": "verified",
+      "statusNote": "checked on the journal's page (UBC Library); the DOI is not a Crossref DOI, so it is kept in the citation, not checked by check-dois"
+    },
+    {
+      "key": "PARQplus2024",
+      "kind": "web",
+      "section": "Safety and screening",
+      "title": "The Physical Activity Readiness Questionnaire for Everyone (PAR-Q+), version 01-11-2024",
+      "year": 2024,
+      "url": "https://eparmedx.com",
+      "citation": "PAR-Q+ Collaboration. The Physical Activity Readiness Questionnaire for Everyone (PAR-Q+), version 01-11-2024. Clearance is valid for at most 12 months and ends if health changes; the entire questionnaire must be used with no changes. https://eparmedx.com",
+      "status": "verified",
+      "statusNote": "form text checked on a public copy of the 01-11-2024 version; the URL is the one the form itself gives"
     }
   ]
 }

@@ -1,0 +1,37 @@
+<div class="min-h-[calc(100vh-8rem)] bg-[var(--boba-bg)] text-slate-900 dark:text-slate-100 py-16 px-4 sm:px-6">
+  <div class="max-w-3xl mx-auto space-y-6">
+    <h1 class="text-3xl font-extrabold tracking-tight">Critical force</h1>
+    <p class="text-slate-700 dark:text-slate-300">
+      The 4-minute all-out test for the finger flexors (Giles et al. 2021): 24 maximal pulls on the 20 mm edge, 7 s on and 3 s off. Critical force is the mean of the last six pulls. Pull as hard as you can on every one, including the last.
+    </p>
+
+    <exertion-screen></exertion-screen>
+
+    <section aria-label="Critical force test" class="space-y-4">
+      <p data-cf-status role="status" class="rounded-md border border-slate-300 dark:border-slate-700 p-3 text-sm"></p>
+      <p class="text-sm font-semibold text-red-700 dark:text-red-400">
+        Stop at once if you feel chest pain or pressure, faint or dizzy, or sudden weakness or numbness, and get help.
+      </p>
+      <div class="flex flex-wrap items-end gap-3 text-sm">
+        <label class="flex flex-col">Channel <select data-channel class="border rounded px-2 py-1 bg-transparent"></select></label>
+        <button type="button" data-start disabled class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold disabled:opacity-50">Start the test</button>
+        <button type="button" data-stop hidden class="px-4 py-2 rounded-md bg-red-700 text-white font-semibold">Stop</button>
+      </div>
+
+      <div data-run hidden class="text-center space-y-2">
+        <p data-phase class="text-6xl font-extrabold tracking-tight" aria-live="assertive"></p>
+        <p data-count class="text-lg"></p>
+        <progress data-progress max="1" value="0" class="w-full"></progress>
+      </div>
+
+      <div data-results hidden class="space-y-2">
+        <table aria-label="Critical force results" class="w-full text-sm">
+          <thead><tr class="text-left"><th>Measure</th><th>Value</th><th>Quality</th></tr></thead>
+          <tbody data-rows></tbody>
+        </table>
+        <p data-sdc class="text-sm text-slate-600 dark:text-slate-300"></p>
+        <p class="text-sm font-mono" data-means></p>
+      </div>
+    </section>
+  </div>
+</div>

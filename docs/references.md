@@ -11,7 +11,7 @@ located and read. ◐ = not yet machine-checked. CI fails on any DOI that does
 not resolve or does not match (requirement EV-4), and a playbook may cite only
 ✓ entries.
 
-68 of 69 references are ✓.
+70 of 71 references are ✓.
 
 ## Open and low-cost medical hardware (prior art)
 
@@ -136,3 +136,10 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 | Oliver2019 | Oliver N, Reddy M, Marriott C, Walker T, Heinemann L. Open source automated insulin delivery: addressing the challenge. *npj Digit Med* 2019;2:124. doi:10.1038/s41746-019-0202-1 (summarises a 2018 German legal review: building a DIY system for oneself is not a criminal offence; building systems for other patients can be prosecuted under medical device law and product liability) | ✓ |
 | FDA2019DIY | American Journal of Managed Care. FDA issues warning on do-it-yourself artificial pancreas (May 2019): FDA warned patients against unauthorised DIY systems after an insulin overdose linked to an unauthorised algorithm. https://www.ajmc.com/newsroom/fda-issues-warning-on-do-it-yourself-artificial-pancreas | ✓ (secondary report of the FDA safety communication) |
 | Johner-OSS | Johner Institute. Open-source software as a medical device? (regulatory blog): under the MDR, distributing software free of charge does not avoid manufacturer status where it is supplied in a commercial activity; the intended purpose decides whether software is a device. https://blog.johner-institute.com/regulatory-affairs/open-source-software-as-a-medical-device/ | ✓ (grey literature; regulatory consultancy, not a regulator) |
+
+## Safety and screening
+
+| Key | Reference | Status |
+|---|---|---|
+| Warburton2011 | Warburton DER, Jamnik VK, Bredin SSD, Gledhill N. The Physical Activity Readiness Questionnaire for Everyone (PAR-Q+) and Electronic Physical Activity Readiness Medical Examination (ePARmed-X+). *Health Fit J Can* 2011;4(2):3–17. doi:10.14288/hfjc.v4i2.103 | ✓ (checked on the journal's page (UBC Library); the DOI is not a Crossref DOI, so it is kept in the citation, not checked by check-dois) |
+| PARQplus2024 | PAR-Q+ Collaboration. The Physical Activity Readiness Questionnaire for Everyone (PAR-Q+), version 01-11-2024. Clearance is valid for at most 12 months and ends if health changes; the entire questionnaire must be used with no changes. https://eparmedx.com | ✓ (form text checked on a public copy of the 01-11-2024 version; the URL is the one the form itself gives) |
