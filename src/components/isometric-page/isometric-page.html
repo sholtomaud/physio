@@ -1,0 +1,41 @@
+<div class="min-h-[calc(100vh-8rem)] bg-[var(--boba-bg)] text-slate-900 dark:text-slate-100 py-16 px-4 sm:px-6">
+  <div class="max-w-3xl mx-auto space-y-6">
+    <h1 class="text-3xl font-extrabold tracking-tight">Isometric strength</h1>
+    <p class="text-slate-700 dark:text-slate-300">
+      Three maximal efforts against a strap held at a fixed length, with the load cell in the strap. Set the strap perpendicular to the segment, measure the lever arm from the joint centre to the strap, and push or pull as hard as you can for each 5 s effort.
+    </p>
+
+    <exertion-screen></exertion-screen>
+
+    <section aria-label="Isometric strength test" class="space-y-4">
+      <p data-iso-status role="status" class="rounded-md border border-slate-300 dark:border-slate-700 p-3 text-sm"></p>
+      <p class="text-sm font-semibold text-red-700 dark:text-red-400">
+        Stop at once if you feel chest pain or pressure, faint or dizzy, sharp joint pain, or sudden weakness or numbness, and get help.
+      </p>
+      <div class="flex flex-wrap items-end gap-3 text-sm">
+        <label class="flex flex-col">Joint action <input data-joint type="text" placeholder="Knee extension, right" class="border rounded px-2 py-1 bg-transparent"></label>
+        <label class="flex flex-col">Lever arm (m) <input data-lever type="number" min="0.05" max="1.5" step="0.01" value="0.35" class="border rounded px-2 py-1 bg-transparent w-28"></label>
+        <label class="flex flex-col">Strap angle to the segment (°) <input data-angle type="number" min="0" max="180" step="1" value="90" class="border rounded px-2 py-1 bg-transparent w-28"></label>
+        <label class="flex flex-col">Channel <select data-channel class="border rounded px-2 py-1 bg-transparent"></select></label>
+      </div>
+      <div class="flex flex-wrap items-end gap-3 text-sm">
+        <button type="button" data-start disabled class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold disabled:opacity-50">Start effort 1 of 3</button>
+        <button type="button" data-reset hidden class="px-4 py-2 rounded-md border border-slate-400 font-semibold">Start again</button>
+      </div>
+      <progress data-progress hidden max="1" value="0" class="w-full"></progress>
+
+      <ol data-trials class="list-decimal pl-6 text-sm"></ol>
+
+      <div data-results hidden class="space-y-2">
+        <p data-joint-result class="font-semibold"></p>
+        <table aria-label="Isometric results" class="w-full text-sm">
+          <thead><tr class="text-left"><th>Measure</th><th>Value</th></tr></thead>
+          <tbody data-rows></tbody>
+        </table>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          The repeatability of your own rig for this joint action, from repeat sessions, is needed before a change between sessions can be called real. physio does not yet have a source for norms for strap dynamometry, so it shows none.
+        </p>
+      </div>
+    </section>
+  </div>
+</div>
