@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: sholtomaud/agentic-uplift@v1
+      - uses: sholtomaud/agentic-uplift@cd50dbde07f80ad81f470bad8843b75b4da52cfd # main, 2026-12-08: no v1 tag exists yet
         with:
           deploy-pages: 'false'
           out-dir: _site
