@@ -3,7 +3,11 @@
 // scripts/hub-sim.ts use it, so they all exercise the real decoder.
 
 import { encodeFrame, encodeSamples, FRAME_TYPE } from './codec.ts';
-import { PROTOCOL_VERSION, type Manifest } from './manifest.ts';
+import {
+  PROTOCOL_VERSION,
+  type IsolationKind,
+  type Manifest,
+} from './manifest.ts';
 
 export interface Segment {
   kg: number;
@@ -33,14 +37,33 @@ export interface SimulatorOptions {
   drop?: number[];
   duplicate?: number[];
   corrupt?: number[];
+  /** Also stream an AD8232 ECG channel (id 1, 250 Hz, 12-bit). */
+  ecg?: boolean;
+  /** The isolation the hub declares (default battery). */
+  isolation?: IsolationKind;
 }
 
-export function simulatedManifest(fs: number): Manifest {
+export const SIM_ECG = { id: 1, fs: 250, baseline: 2048, rPeak: 3000 };
+
+/** A synthetic ECG at 60 beats a minute: baseline, with a 20 ms R wave
+ * starting every second at 0.5 s. Enough to see the channel, not physiology. */
+export function simulatedEcg(i: number): number {
+  const t = (i / SIM_ECG.fs) % 1;
+  return t >= 0.5 && t < 0.52 ? SIM_ECG.rPeak : SIM_ECG.baseline;
+}
+
+export function simulatedManifest(
+  fs: number,
+  options: { ecg?: boolean; isolation?: IsolationKind } = {}
+): Manifest {
   return {
     protocol: PROTOCOL_VERSION,
     hub: 'simulator',
     firmware: '0.1.0-sim',
-    isolation: { kind: 'battery', note: 'Simulated; no hardware.' },
+    isolation: {
+      kind: options.isolation ?? 'battery',
+      note: 'Simulated; no hardware.',
+    },
     channels: [
       {
         id: 0,
@@ -51,6 +74,19 @@ export function simulatedManifest(fs: number): Manifest {
         adcBits: 24,
         calibrationId: null,
       },
+      ...(options.ecg
+        ? [
+            {
+              id: SIM_ECG.id,
+              sensor: 'AD8232',
+              quantity: 'ecg',
+              unit: 'count',
+              fs: SIM_ECG.fs,
+              adcBits: 12,
+              calibrationId: null,
+            },
+          ]
+        : []),
     ],
   };
 }
@@ -83,7 +119,7 @@ export function simulateHub(options: SimulatorOptions): Uint8Array {
     frames.push(
       encodeFrame(
         FRAME_TYPE.manifest,
-        new TextEncoder().encode(JSON.stringify(simulatedManifest(fs)))
+        new TextEncoder().encode(JSON.stringify(simulatedManifest(fs, options)))
       )
     );
   for (let block = 0; block * blockSize < total; block++) {
@@ -102,6 +138,26 @@ export function simulateHub(options: SimulatorOptions): Uint8Array {
     if (options.corrupt?.includes(seq)) frame[frame.length - 3] ^= 0xff;
     frames.push(frame);
     if (options.duplicate?.includes(seq)) frames.push(frame);
+  }
+  if (options.ecg) {
+    // ECG blocks follow the force blocks: the decoder tracks each channel's
+    // sequence on its own, so order between channels does not matter.
+    const n = Math.round(t * SIM_ECG.fs);
+    const ecgBlock = 25;
+    const first = Math.round((startUs * SIM_ECG.fs) / 1e6);
+    for (let b = 0; b * ecgBlock < n; b++) {
+      const samples: number[] = [];
+      for (let i = b * ecgBlock; i < Math.min((b + 1) * ecgBlock, n); i++)
+        samples.push(simulatedEcg(first + i));
+      frames.push(
+        encodeSamples({
+          channel: SIM_ECG.id,
+          seq: Math.round(first / ecgBlock) + b,
+          t0Us: startUs + Math.round((b * ecgBlock * 1e6) / SIM_ECG.fs),
+          samples,
+        })
+      );
+    }
   }
   const out = new Uint8Array(frames.reduce((n, f) => n + f.length, 0));
   let at = 0;

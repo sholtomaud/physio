@@ -1,9 +1,10 @@
-# Build guide: load-cell hub, grip handle and finger edge
+# Build guide: sensor hub (load cell, ECG, PPG), grip handle and finger edge
 
 This guide covers the core kit's force path: an S-type load cell read by an
 HX711 at 80 samples per second, an ESP32-S3 running
 [`firmware/hub/hub.ino`](../../firmware/hub/hub.ino), and two attachments, a
-grip handle and a 20 mm finger edge. Parts and prices are in the
+grip handle and a 20 mm finger edge. §2.3 and §2.4 add the AD8232 ECG and
+MAX30102 PPG front ends, and the isolation they need. Parts and prices are in the
 [hardware BOM](../../docs/hardware-bom.md). The protocol the hub speaks is in
 [protocol.md](../../docs/protocol.md).
 
@@ -18,7 +19,7 @@ grip handle and a 20 mm finger edge. Parts and prices are in the
 | ESP32-S3 DevKitC-1                             | Native USB. Flash it with "USB CDC On Boot: Enabled".                                                                                          |
 | HX711 breakout                                 | Must run at **80 SPS**: see §2.2.                                                                                                              |
 | S-type load cell, 100 kg or 200 kg             | With M12 (or matching) eyebolts. Pick a rated capacity above the largest pull you expect, and read the cell's datasheet for its safe overload. |
-| ADuM3160 USB isolator breakout                 | Between the computer and the hub, or run the hub from its battery. See §2.3.                                                                   |
+| ADuM3160 USB isolator breakout                 | Between the computer and the hub. Required for ECG over USB. See §2.3.                                                                         |
 | Grip handle                                    | A D-handle in line with the cell, span adjustable.                                                                                             |
 | Finger edge                                    | A 20 mm wooden edge on a sling, as in the critical-force papers [Giles2021, Balas2024].                                                        |
 | Rated sling, maillons or screw-gate carabiners | Each with a marked working load limit (§4).                                                                                                    |
@@ -59,20 +60,57 @@ times a second (8 samples each) at 80 SPS, and only 1.25 times a second at
 ### 2.3 Isolation
 
 The hub sends an `isolation` declaration in its manifest (protocol §4),
-and the app reads it. Make it true:
+and the app enforces it (requirement DV-6). It matters for the electrode
+channels (ECG, and EDA later), not for the load cell or the optical PPG.
 
-- **`isolated-usb`** (the firmware default): the hub is connected through the
-  ADuM3160. Choose a breakout with its own isolated DC–DC converter for the
-  hub side, or power the hub from its battery so that no wire crosses the
-  isolation barrier.
-- **`battery`**: the hub runs from its battery and is not plugged into
-  anything that connects to mains.
-- **`none`**: anything else. A force-only hub can still run like this.
-  Electrode channels (ECG) must never run from such a hub; the isolation
-  guard that enforces this arrives with
-  [#15](https://github.com/sholtomaud/physio/issues/15).
+**Why.** Gel electrodes make a low-resistance contact with the skin, and
+the AD8232's inputs and ground are the hub's ground. A USB cable joins the
+hub's ground to the computer's, and a computer on its charger has a path to
+mains through the charger. A fault or ordinary leakage there can then flow
+through the body between electrodes. Medical ECGs keep the patient side
+isolated from mains to the leakage limits of IEC 60601-1 [IEC60601]; hobby
+modules are not built or tested to it, so this kit breaks the path instead.
 
-Edit the `MANIFEST` string in the firmware if your build differs.
+The firmware's `HUB_ISOLATED_USB` sets the declaration:
+
+- **`isolated-usb`** (`HUB_ISOLATED_USB 1`, the default): the hub is
+  connected through an ADuM3160 or ADuM4160 USB isolator. Choose a breakout
+  with its own isolated DC–DC converter for the hub side, or power the hub
+  from its battery, so that no wire crosses the isolation barrier. This is
+  the only way the app accepts ECG over USB.
+- **`battery`**: the hub runs from its battery with no wired connection. A
+  battery hub on a plain USB cable is still wired to the computer, so the
+  app refuses its ECG over USB. It is for Bluetooth, which arrives with
+  [#19](https://github.com/sholtomaud/physio/issues/19).
+- **`none`** (`HUB_ISOLATED_USB 0`): anything else. The firmware then leaves
+  the ECG channel out of the manifest and never samples it, and the app
+  refuses electrode channels from such a hub on any connection. Force and
+  PPG still stream.
+
+The declaration is only as true as your wiring: the app cannot measure
+isolation. Running the laptop from its battery with the charger unplugged
+removes the mains path too, and is a sensible extra margin, but the app
+cannot see it, so it is not a substitute for the isolator.
+
+### 2.4 ECG and PPG
+
+| Module pin       | Connects to          | Notes                                                                                 |
+| ---------------- | -------------------- | ------------------------------------------------------------------------------------- |
+| AD8232 3.3V, GND | ESP32 3V3, GND       | Isolated side only (§2.3).                                                            |
+| AD8232 OUTPUT    | ESP32 **GPIO 1**     | `PIN_ECG`, ADC1. Sampled at 250 Hz, 12 bits.                                          |
+| AD8232 LO+, LO−  | ESP32 **GPIO 6, 7**  | Leads-off detection. While an electrode is off the hub sends a status and no samples. |
+| AD8232 SDN       | not connected        |                                                                                       |
+| MAX30102 VIN     | ESP32 3V3            | Use a module with 3.3 V I²C pull-ups.                                                 |
+| MAX30102 SDA/SCL | ESP32 **GPIO 8 / 9** | `PIN_SDA` / `PIN_SCL`. Red and IR at 100 Hz, 18 bits, as channels 2 and 3.            |
+
+Set `HAS_ECG` or `HAS_PPG` to 0 in the firmware if a module is not fitted;
+its channels then leave the manifest. The hub page lists every channel and
+marks any the isolation guard refuses.
+
+The ECG is a single lead from a hobby module: it is for heart rate and
+heart-rate variability, not for diagnosing rhythms. PPG oxygen saturation
+from the MAX30102 is uncalibrated and biased by skin tone [Sjoding2020], so
+physio uses it as a trend only (hardware BOM §1).
 
 ## 3. Assembly
 

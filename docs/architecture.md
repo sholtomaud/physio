@@ -101,6 +101,7 @@ reference data.
 | `stats/nof1` | A-B-A analysis, effect size with interval, autocorrelation-aware | [Kravitz2014] |
 | `questionnaires/*` | Scoring for WHO-5, PHQ-9, GAD-7, PSQI | Original instruments |
 | `redflags/*` | Fixed rules → fixed messages | Each rule cites its source and has tests |
+| `safety/isolation` | Refuses electrode channels (ECG, EDA) over USB unless the hub declares a USB isolator, and from any hub declaring no isolation (DV-6) | Patient isolation as in IEC 60601-1 [IEC60601]; build guide §2.3 |
 
 ## 5. Playbooks
 

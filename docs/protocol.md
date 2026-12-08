@@ -10,7 +10,7 @@ The reference implementations are:
 - `src/core/protocol/codec.ts`: the encoder and the decoder (pure).
 - `src/core/protocol/manifest.ts`: manifest validation (DV-2).
 - `src/core/protocol/simulate.ts` and `scripts/hub-sim.ts`: a simulated hub.
-- `firmware/hub/hub.ino`: the ESP32-S3 + HX711 hub.
+- `firmware/hub/hub.ino`: the ESP32-S3 hub: HX711 force, AD8232 ECG, MAX30102 PPG.
 
 If this document and the code disagree, the code's tests decide, and this
 document is fixed in the same change.
@@ -103,9 +103,14 @@ produce the same bytes.
 ```
 
 - `isolation.kind` is `battery`, `isolated-usb` or `none`. It is the hub's
-  **declaration**, not a guarantee. Electrode channels must never stream from
-  a hub that declares `none`; the isolation guard that enforces this arrives
-  with #15.
+  **declaration**, not a guarantee. The isolation guard
+  (`src/core/safety/isolation.ts`, DV-6) refuses electrode channels
+  (`quantity` `ecg` or `eda`) over USB unless the hub declares
+  `isolated-usb`, and on any connection from a hub that declares `none`.
+  The session drops their samples, records one `isolation` quality event per
+  channel, and no page receives them.
+- Channel quantities so far: `force` (HX711), `ecg` (AD8232), and `ppg-red`
+  and `ppg-ir` (MAX30102).
 - Samples are raw. Calibration to physical units happens in the app (#11), and
   `calibrationId` names the calibration record the user last made for that
   channel, or `null`.
@@ -124,6 +129,7 @@ produce the same bytes.
 | `malformed`    | a payload that does not match its type      |
 | `gap`          | blocks missing on a channel, with how many  |
 | `duplicate`    | a repeated or out-of-order block, dropped   |
+| `isolation`    | an electrode channel's samples refused (§4) |
 
 The app stores these events with the recording, so every analysis can see
 where data was lost.
@@ -135,8 +141,11 @@ node scripts/hub-sim.ts --seconds 5 --fs 80 > stream.bin
 node scripts/hub-sim.ts --seconds 2 --drop 3 --duplicate 5 --corrupt 7 > faults.bin
 # known loads, continuing an earlier stream (as the calibration e2e test does)
 node scripts/hub-sim.ts --segments 0:2,10:2 --start-seq 40 --start-us 4000000 --no-manifest > more.bin
+node scripts/hub-sim.ts --seconds 2 --ecg --isolation none > ecg-refused.bin
 ```
 
-The simulated hub has one HX711 channel. Its signal is 8 000 counts at rest,
+The simulated hub has one HX711 channel, and with `--ecg` an AD8232 ECG
+channel (id 1, 250 Hz) carrying a plain 60-a-minute spike train for tests;
+`--isolation` sets its declaration. The HX711's signal is 8 000 counts at rest,
 then a 20 kg pull at 22 000 counts per kilogram from half-way through. These
 numbers are only test values, not a calibration.
