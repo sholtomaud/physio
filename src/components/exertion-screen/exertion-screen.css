@@ -1,0 +1,10 @@
+:host {
+  display: block;
+}
+
+:host [role='alert'] {
+  border: 2px solid #b91c1c;
+  border-radius: 0.375rem;
+  padding: 0.75rem;
+  font-weight: 600;
+}

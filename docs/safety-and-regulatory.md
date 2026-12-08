@@ -115,8 +115,18 @@ relied on.
 | Exercise test stop criteria (chest pain, dizziness) | Stop the protocol |
 
 Before any exertion protocol (critical force, fitness test), a
-pre-participation screen runs (questions modelled on PAR-Q+; reference to be
-added to the register before M3).
+pre-participation screen runs (#27). It has two parts:
+
+- **The PAR-Q+** [Warburton2011, PARQplus2024], completed on the official
+  form, with its outcome recorded in the app. Its terms require the entire
+  questionnaire with no changes, so physio links to it instead of
+  reproducing or adapting it. A clearance lasts at most 12 months and ends if
+  health changes; a YES without follow-up clearance blocks exertion tests.
+- **A check before each session**, physio's own fixed questions: the
+  red-flag symptoms in §5 (stop, with emergency advice), a temporary illness
+  (wait until better) and a change in health since the PAR-Q+ (screen
+  again). Its wording is to be reviewed by a clinician like the other red
+  flags.
 
 ## 6. Ethics
 

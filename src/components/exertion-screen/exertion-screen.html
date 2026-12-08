@@ -1,0 +1,44 @@
+<section aria-label="Pre-participation screen" class="space-y-4 rounded-md border border-slate-300 dark:border-slate-700 p-4">
+  <h2 class="text-lg font-bold">Before any exertion test</h2>
+  <p data-status role="status" class="text-sm"></p>
+
+  <form data-parq class="space-y-3 text-sm" hidden>
+    <p>
+      Complete the <a href="https://eparmedx.com" target="_blank" rel="noopener" class="underline">official PAR-Q+ form</a> yourself, then record its result here. physio doesn't copy the questionnaire: its terms say it must be used whole and unchanged.
+    </p>
+    <fieldset class="space-y-1">
+      <legend class="font-semibold">Your PAR-Q+ result</legend>
+      <label class="block"><input type="radio" name="outcome" value="all-no" required /> NO to every question</label>
+      <label class="block"><input type="radio" name="outcome" value="cleared-after-follow-up" /> YES to one or more, then cleared by the follow-up</label>
+      <label class="block"><input type="radio" name="outcome" value="not-cleared" /> YES to one or more, not cleared yet</label>
+    </fieldset>
+    <label class="flex flex-col w-64">Cleared by (if you answered YES)
+      <select name="clearedBy" class="border rounded px-2 py-1 bg-transparent">
+        <option value="eparmedx">The ePARmed-X+</option>
+        <option value="professional">A qualified exercise professional</option>
+        <option value="physician">My doctor</option>
+      </select>
+    </label>
+    <label class="flex flex-col w-64">Form version (printed on the form)
+      <input name="formVersion" value="01-11-2024" class="border rounded px-2 py-1 bg-transparent" />
+    </label>
+    <button type="submit" class="px-3 py-1.5 rounded-md border border-slate-400 font-semibold">Save PAR-Q+ result</button>
+  </form>
+
+  <form data-session class="space-y-3 text-sm" hidden>
+    <p class="font-semibold">Today, before this session:</p>
+    <div data-questions class="space-y-2"></div>
+    <button type="submit" class="px-3 py-1.5 rounded-md border border-slate-400 font-semibold">Check</button>
+    <button type="button" data-redo class="px-3 py-1.5 rounded-md text-slate-600 dark:text-slate-300">Record a new PAR-Q+</button>
+  </form>
+
+  <p data-result class="text-sm" aria-live="polite"></p>
+
+  <template data-question>
+    <fieldset class="space-y-1">
+      <legend></legend>
+      <label class="mr-4"><input type="radio" required /> Yes</label>
+      <label><input type="radio" /> No</label>
+    </fieldset>
+  </template>
+</section>
