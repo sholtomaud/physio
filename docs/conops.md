@@ -10,20 +10,27 @@ Status: proposal, 8 Dec 2026. Companion documents: [requirements](requirements.m
 **physio** is an offline-first, maker-built personal health lab. A person
 measures their own body with cheap, open hardware (Arduino/ESP32-class sensors),
 answers validated questionnaires, and hands the results to an LLM that
-interprets them **only through cited, empirical evidence**. The LLM recommends
+interprets them **only through cited, empirical evidence**. Its purpose is to
+**diagnose, treat and prevent disease and injury, and to improve fitness and
+well-being**. The LLM proposes diagnoses with their probabilities, recommends
 what to measure next and what to change, and escalates to a clinician when a
 red flag appears.
 
 It is built for the person who wants to learn how their body works, to own
 their data, and not to be locked into Apple, Garmin or a medical-device vendor.
 
-It is **not a medical device** and does not diagnose disease (see
-[safety](safety-and-regulatory.md)). The word "diagnosis" in the brief is
-read here as *a structured, evidence-graded assessment of health status*:
-"your grip strength is in the lowest age-and-sex tertile, which in large
-cohorts is associated with higher all-cause mortality [Leong2015,
-CelisMorales2018]; here is what is known to improve it", never "you have
-sarcopenia".
+It is a **self-built, uncertified diagnostic tool** for use by the maker on
+themselves; it is not cleared, approved or CE-marked (see
+[safety and regulation](safety-and-regulatory.md) for what that means and
+what changes if it is ever supplied to others). A diagnosis in physio is a
+**ranked differential with probabilities and their evidence**, for example:
+"your grip strength is in the lowest age-and-sex tertile; in large cohorts
+that is associated with higher all-cause mortality [Leong2015,
+CelisMorales2018]. Together with your chair-stand result it raises the
+probability of sarcopenia by the EWGSOP2 criteria [CruzJentoft2019]; muscle
+mass has not been measured, so this is *probable*, not confirmed. A DXA or
+BIA scan would settle it. Here is what is known to improve strength." What
+the LLM needs to do this well is set out in [LLM needs](llm-needs.md).
 
 ## 2. Why now: what changes when the LLM comes first
 

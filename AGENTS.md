@@ -7,8 +7,11 @@ canonical guide; `CLAUDE.md` imports it.
 
 An offline-first, maker-built personal health lab: open sensors, a
 deterministic processing core, evidence-cited playbooks, and an LLM that
-interprets under strict rules. It is a general-wellness and learning tool,
-**not a medical device**. Start with [docs/conops.md](docs/conops.md).
+interprets under strict rules. Its purpose is to diagnose, treat and prevent
+disease and injury and to improve fitness, for the maker using it on
+themselves; it is a **self-built, uncertified** diagnostic tool. Start with
+[docs/conops.md](docs/conops.md) and
+[docs/safety-and-regulatory.md](docs/safety-and-regulatory.md).
 
 The docs in `docs/` are the spec. Work is tracked as GitHub issues in
 milestones M0–M6 ([delivery plan](docs/architecture.md#11-delivery-plan)).
@@ -74,9 +77,15 @@ Read [docs/evidence-standard.md](docs/evidence-standard.md). In short:
 
 ## Safety rules
 
-- Never weaken a red-flag rule, its tests, or the disclaimer to get CI green.
-- No disease labels, no "abnormal" verdicts on hobby sensors, no medication
-  advice, in code, playbooks or prompts.
+- Never weaken a red-flag rule, its tests, or the uncertified-tool notice to
+  get CI green.
+- Diagnoses are ranked differentials with probabilities computed by code from
+  cited accuracy data (DX-1 to DX-3, E10); never let the LLM invent a
+  probability, and never let an unvalidated sensor move one.
+- Never advise against seeking care, or starting, stopping or dosing a
+  prescription treatment; those are options to discuss with a clinician.
+- Supplying physio to others (kits, hosted apps, ready-to-use releases) is a
+  regulatory decision for the maintainer; see the safety doc §3.
 - Never put personal health data in issues, fixtures or logs; use synthetic
   or PhysioNet data.
 

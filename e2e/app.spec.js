@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-const DISCLAIMER = /not a medical device/i;
+const DISCLAIMER = /self-built.*uncertified/i;
 
 test('has title', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/physio/);
 });
 
-test('home page states what physio is and shows the wellness disclaimer', async ({
+test('home page states what physio is and shows the uncertified-tool notice', async ({
   page,
 }) => {
   await page.goto('/');
@@ -17,7 +17,9 @@ test('home page states what physio is and shows the wellness disclaimer', async 
   );
 });
 
-test('every page shows the wellness disclaimer (SF-2)', async ({ page }) => {
+test('every page shows the uncertified-tool notice (SF-2)', async ({
+  page,
+}) => {
   for (const path of ['/', '/about', '/no/such/page']) {
     await page.goto(path);
     await expect(page.locator('app-footer')).toContainText(DISCLAIMER);

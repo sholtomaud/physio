@@ -7,8 +7,8 @@
       <ol class="list-decimal pl-5 space-y-1 text-slate-700 dark:text-slate-300">
         <li><strong>Sensors</strong> on an open hub (load cells, ECG, PPG, temperature) stream samples over USB or Bluetooth.</li>
         <li><strong>Deterministic scripts</strong> calibrate, filter and compute measures, each with its quality and provenance.</li>
-        <li><strong>Playbooks</strong> turn measures into findings, each citing its evidence and grading its certainty.</li>
-        <li><strong>The LLM</strong> explains the findings and reasons about what no playbook covers, labelled as exploratory.</li>
+        <li><strong>Playbooks</strong> turn measures and history into findings and a ranked list of possible diagnoses, each citing its evidence, with probabilities computed from published test accuracy.</li>
+        <li><strong>The LLM</strong> takes the history, explains the diagnoses and treatment options, and reasons about what no playbook covers, labelled as exploratory. Red flags send you to a clinician.</li>
       </ol>
     </section>
 

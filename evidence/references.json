@@ -651,9 +651,50 @@
       "section": "Regulation",
       "title": "Regulation (EU) 2017/745 on medical devices",
       "year": 2017,
-      "citation": "Regulation (EU) 2017/745 of the European Parliament and of the Council on medical devices, Annex VIII, Rule 11 (software for diagnostic or therapeutic decisions is class IIa or higher; software to monitor physiological processes is class IIa, IIb for vital parameters where variations could cause immediate danger). https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng",
+      "citation": "Regulation (EU) 2017/745 of the European Parliament and of the Council on medical devices. Article 2 (definitions: a medical device is defined by its intended purpose, including diagnosis, prevention, monitoring, prediction, prognosis or treatment of disease or injury; \"making available on the market\" is supply in the course of a commercial activity, whether in return for payment or free of charge) and Annex VIII, Rule 11 (software for diagnostic or therapeutic decisions is class IIa or higher; software to monitor physiological processes is class IIa, IIb for vital parameters where variations could cause immediate danger). https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng",
       "status": "verified",
       "url": "https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng"
+    },
+    {
+      "key": "Oliver2019",
+      "kind": "article",
+      "section": "Regulation",
+      "title": "Open source automated insulin delivery: addressing the challenge",
+      "year": 2019,
+      "doi": "10.1038/s41746-019-0202-1",
+      "citation": "Oliver N, Reddy M, Marriott C, Walker T, Heinemann L. Open source automated insulin delivery: addressing the challenge. *npj Digit Med* 2019;2:124. doi:10.1038/s41746-019-0202-1 (summarises a 2018 German legal review: building a DIY system for oneself is not a criminal offence; building systems for other patients can be prosecuted under medical device law and product liability)",
+      "status": "verified"
+    },
+    {
+      "key": "FDA2019DIY",
+      "kind": "web",
+      "section": "Regulation",
+      "title": "FDA issues warning on do-it-yourself artificial pancreas",
+      "year": 2019,
+      "url": "https://www.ajmc.com/newsroom/fda-issues-warning-on-do-it-yourself-artificial-pancreas",
+      "citation": "American Journal of Managed Care. FDA issues warning on do-it-yourself artificial pancreas (May 2019): FDA warned patients against unauthorised DIY systems after an insulin overdose linked to an unauthorised algorithm. https://www.ajmc.com/newsroom/fda-issues-warning-on-do-it-yourself-artificial-pancreas",
+      "status": "verified",
+      "statusNote": "secondary report of the FDA safety communication"
+    },
+    {
+      "key": "Johner-OSS",
+      "kind": "web",
+      "section": "Regulation",
+      "title": "Open-source software as a medical device?",
+      "url": "https://blog.johner-institute.com/regulatory-affairs/open-source-software-as-a-medical-device/",
+      "citation": "Johner Institute. Open-source software as a medical device? (regulatory blog): under the MDR, distributing software free of charge does not avoid manufacturer status where it is supplied in a commercial activity; the intended purpose decides whether software is a device. https://blog.johner-institute.com/regulatory-affairs/open-source-software-as-a-medical-device/",
+      "status": "verified",
+      "statusNote": "grey literature; regulatory consultancy, not a regulator"
+    },
+    {
+      "key": "Deeks2004",
+      "kind": "article",
+      "section": "Measurement standards",
+      "title": "Diagnostic tests 4: likelihood ratios",
+      "year": 2004,
+      "doi": "10.1136/bmj.329.7458.168",
+      "citation": "Deeks JJ, Altman DG. Diagnostic tests 4: likelihood ratios. *BMJ* 2004;329(7458):168–169. doi:10.1136/bmj.329.7458.168",
+      "status": "verified"
     }
   ]
 }

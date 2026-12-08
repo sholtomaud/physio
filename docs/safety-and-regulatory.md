@@ -1,55 +1,107 @@
 # Safety, ethics and regulatory position
 
-*This is a design position, not legal advice. Before any public release, get
-regulatory advice for each jurisdiction where it will be distributed.*
+*This is a design position, not legal advice. Before physio is given, sold
+or published as a working diagnostic tool, get regulatory advice for each
+jurisdiction it will reach.*
 
 ## 1. Position
 
-physio is a **personal, educational, general-wellness tool for makers**. It
-is not a medical device, does not diagnose, treat or prevent disease, and
-says so on first run, on every report and in exports.
+physio's purpose is to **diagnose, treat and prevent disease and injury, and
+to improve fitness and well-being**, for the person who builds it and uses it
+on themselves. That is a medical purpose, and the design says so rather than
+hiding behind a wellness label.
 
-## 2. Why this matters for the design
+Regulation follows from that purpose, so the position has two parts:
 
-- **United States.** FDA's revised *General Wellness: Policy for Low Risk
-  Devices* (6 Jan 2026) [FDA2026] lets non-invasive products that estimate
-  physiological parameters (now including blood pressure) stay outside device
-  regulation if their intended use is wellness only. Products fall outside the
-  policy if they name diseases, conditions or diagnostic thresholds, call
-  values abnormal, prompt clinical action, claim "medical grade", or present
-  unvalidated values that mimic clinical ones. A notification that a
-  professional evaluation may help is allowed, without naming conditions.
-- **Australia.** The TGA regulates software that diagnoses or treats.
-  Consumer general health and wellness software, behavioural-change software
-  and digital mental-health tools are excluded, but only if every function of
-  the product meets the exclusion [TGA-SaMD].
-- **European Union.** Under MDR Rule 11, software intended to provide
-  information for diagnostic or therapeutic decisions is at least class IIa,
-  and software intended to monitor physiological processes is class IIa (IIb
-  for vital parameters whose variation could cause immediate danger)
-  [EU-MDR]. The intended purpose decides: physio must not be presented as
-  monitoring a person's physiology for medical purposes.
+1. **Personal use (the default).** A maker builds physio from the open
+   designs and uses it on themselves. physio is then a **self-built,
+   uncertified diagnostic tool**: not cleared, approved or CE-marked, and it
+   says so plainly. Its safety comes from the engineering in this repository
+   (evidence grading, measured accuracy, deterministic red flags, sealed
+   tests) and from routing anything serious to a clinician, not from a
+   regulator's review.
+2. **Supply to others** (selling it, handing a built kit or a hosted app to
+   other people, or publishing a ready-to-use release whose stated purpose is
+   diagnosis). Then physio is very likely a regulated medical device and the
+   publisher its manufacturer. This is a separate decision with its own
+   obligations (§3), not something to drift into.
 
-These rules pull against the brief's word "diagnose". The design resolves it
-like this:
+## 2. What the rules say
 
-| Brief says | physio does |
+All three regimes define a medical device by its **intended purpose**, and
+diagnosis, prevention, monitoring and treatment of disease or injury are
+medical purposes, so physio meets the definition. What differs is when the
+obligations apply.
+
+- **European Union.** A device is regulated when it is *made available on
+  the market*: supplied "in the course of a commercial activity, whether in
+  return for payment or free of charge" [EU-MDR]. Under Annex VIII Rule 11,
+  software that informs diagnostic or therapeutic decisions is class IIa or
+  higher, and software that monitors physiological processes is class IIa
+  (IIb for vital parameters whose variation could cause immediate danger)
+  [EU-MDR]. Free distribution does not by itself avoid manufacturer status
+  [Johner-OSS].
+- **Self-built systems in practice.** The closest precedent is open-source
+  automated insulin delivery (OpenAPS, AndroidAPS, Loop): people build and
+  run uncertified systems on themselves from openly published code. A German
+  legal review found building such a system for oneself is not a criminal
+  offence, while building systems for *other* patients can be prosecuted
+  under medical device law and product liability law [Oliver2019]. The US
+  FDA has warned patients against unauthorised DIY systems after an adverse
+  event [FDA2019DIY]. We found no regulator statement that explicitly
+  permits or prohibits personal, non-commercial use of a self-built
+  diagnostic tool; treat that as an open question, not a safe harbour.
+- **United States.** FDA's general-wellness policy [FDA2026] covers products
+  whose intended use is wellness only and that do not name diseases or
+  diagnostic thresholds. physio's intended use is diagnostic, so that policy
+  does **not** apply to it. It matters in one case only: a deliberately
+  wellness-only build for distribution (§3, option B).
+- **Australia.** The TGA regulates software that diagnoses or treats; the
+  exclusions for consumer health and wellness software apply only if every
+  function meets them [TGA-SaMD], which a diagnostic physio would not.
+
+## 3. If physio is ever supplied to others
+
+The repository is public. Publishing source code and build guides for others
+to build and use on themselves is the OpenAPS model; making a ready-to-use
+release, a hosted app or a kit available to others is supply. Before any of
+the latter, choose one:
+
+| Option | What it means |
 |---|---|
-| Diagnose health status | Gives evidence-graded **assessments** of fitness, strength, recovery, well-being and their known associations, with citations |
-| Detect problems | Runs deterministic **red-flag** rules that say "see a clinician" with urgency guidance, without naming a disease |
-| Recommend remediation | Recommends **wellness interventions** from the evidence register (exercise, sleep, breathing, diet patterns) and n-of-1 trials; never medication, dosing or stopping treatment |
-| Use medical sensors | Uses hobby sensors as **learning and trend instruments**; a validated cuff for BP; no "medical grade" claims |
+| A. Regulated device | Manufacturer obligations: quality system (ISO 13485), risk management (ISO 14971), software life cycle (IEC 62304), clinical evaluation, technical documentation, and conformity assessment or FDA/TGA clearance in each market. |
+| B. Wellness-only distribution | A separate build with the diagnostic functions removed, meeting the general-wellness and excluded-software conditions [FDA2026, TGA-SaMD]. |
+| C. Source and designs only | No builds, kits or hosted service; the README, the app and every export state that physio is an uncertified, self-built tool and that each builder is responsible for their own use. Get advice on whether this suffices where you are. |
 
-If a future version is to make clinical claims, that is a different product
-with a quality system (ISO 13485), risk management (ISO 14971), software life
-cycle (IEC 62304) and clinical validation. The architecture keeps that door
-open (provenance, versioned algorithms, sealed tests) but this proposal does
-not walk through it.
+The architecture keeps option A open: provenance on every number, versioned
+algorithms, sealed tests and a measured-accuracy record per test are the raw
+material of a technical file.
 
-## 3. Red flags (initial set, to be reviewed by a clinician)
+## 4. How physio diagnoses safely without certification
+
+| Goal | physio does |
+|---|---|
+| Diagnose | Gives a **ranked differential**: named conditions with a pre-test probability from the literature, the evidence for and against from the person's own data, and a post-test probability computed deterministically from published sensitivity, specificity or likelihood ratios [Deeks2004]. Each diagnosis carries its certainty and says which confirmatory test (usually clinical) would settle it. |
+| Use our sensors for diagnosis | Only where the accuracy of **our** hardware and algorithm has been measured against a reference (a public dataset, a validated device, or a published validation of the same design). Until then a measure can raise a hypothesis or a red flag but cannot move a probability (E5, E10). |
+| Detect danger | Deterministic **red flags** (§5) fire before and independently of the LLM, name the concern, and say how urgently to get care. They are never softened by the LLM. |
+| Treat | Recommends evidence-graded treatments. Self-administered ones (exercise, sleep, breathing, diet, load management, rehabilitation protocols) are planned and measured with n-of-1 trials. Treatments that need a prescription or a procedure are presented with their evidence as **options to discuss with a clinician**, never started, stopped or dosed by the app. |
+| Prevent | Tracks prognostic markers (fitness, strength, resting HR, waist-to-height ratio) and the interventions with the best evidence for changing them, honest about association versus causation (E4). |
+| Fitness and injury | Training-load, recovery and strength-asymmetry tracking with protocol-specific measurement error (e.g. critical force [Balas2024]); injury suspicions are triaged like any other diagnosis, with red flags for urgent ones. |
+
+What stays true however capable the system becomes:
+
+- It never tells someone not to seek care, and never tells them to stop or
+  change a prescribed treatment.
+- Every diagnosis states its uncertainty; "not enough evidence to say" is a
+  valid and frequent answer.
+- A clinician can check everything: the export carries raw data, algorithm
+  versions, calibrations, accuracy records and references.
+
+## 5. Red flags (initial set, to be reviewed by a clinician)
 
 Each rule is deterministic, versioned, tested and sealed by proof-lock. The
-message wording is fixed text, reviewed by a clinician before release.
+message wording is fixed text, reviewed by a clinician before the rule is
+relied on.
 
 | Trigger | Action |
 |---|---|
@@ -57,7 +109,7 @@ message wording is fixed text, reviewed by a clinician before release.
 | PHQ-9 item 9 > 0 (thoughts of self-harm) | Show crisis resources immediately, before anything else [Kroenke2001] |
 | Resting HR persistently < 40 or > 120 bpm with good signal quality on repeat | Advise prompt clinical review |
 | SpO₂ < 92% on repeat with good signal (knowing the sensor's bias [Sjoding2020]) | Advise clinical review; never use a normal SpO₂ to reassure |
-| Irregular rhythm detected on good-quality ECG | Advise clinical review; no rhythm label [Perez2019] |
+| Irregular rhythm detected on good-quality ECG | Advise prompt clinical review with an ECG; name the possibility (e.g. atrial fibrillation) with its uncertainty, since screening tools give false positives [Perez2019] |
 | BP from a validated cuff in a crisis range per the current guideline | Advise urgent care per that guideline |
 | New marked one-sided weakness compared with the last session | Advise urgent assessment |
 | Exercise test stop criteria (chest pain, dizziness) | Stop the protocol |
@@ -66,7 +118,7 @@ Before any exertion protocol (critical force, fitness test), a
 pre-participation screen runs (questions modelled on PAR-Q+; reference to be
 added to the register before M3).
 
-## 4. Ethics
+## 6. Ethics
 
 - The user owns the data; nothing leaves the device without consent.
 - The app shows the strength of evidence, including "no evidence", so it
