@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "rootSha256": "ae47d77b7ed2c3fb9a52d646b5d3b3e7106d7c766cf06e88344a9c0a31501f6f",
+  "metricFloors": {
+    "minUnitTests": 0,
+    "minPropertyTests": 0,
+    "minArchRules": 9,
+    "maxSkippedTests": 0
+  },
+  "files": [
+    {
+      "path": ".github/CODEOWNERS",
+      "zone": "harness",
+      "sha256": "3ffd48da8682350e578a148b24be86a06dfad87c0ad5e6c5515064f3fa0ebe23"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "zone": "harness",
+      "sha256": "dba117449ec110932e292fdf44c20707ffa4607a051ce4eb0b36a60f78fe12ea"
+    },
+    {
+      "path": ".github/workflows/evidence.yml",
+      "zone": "harness",
+      "sha256": "0c5670a5c22c0cdf2929e7da188c36bf8436800d4ad402a06e0a03079deb8753"
+    },
+    {
+      "path": ".github/workflows/proof-gate.yml",
+      "zone": "harness",
+      "sha256": "52d0e540661aad5a111f88977114017a455216630d961d3c0b1407e2110b1b46"
+    },
+    {
+      "path": ".oxlintrc.json",
+      "zone": "harness",
+      "sha256": "002cc1ce5d6adcc2c42c6a3794d659787fb43226c51c23ef06641512d41572b9"
+    },
+    {
+      "path": "e2e/app.spec.js",
+      "zone": "tests",
+      "sha256": "400523bebdaeeb6b6db5ed057027128d416969b333935e06b6700132534d40cf"
+    },
+    {
+      "path": "e2e/base-component.spec.js",
+      "zone": "tests",
+      "sha256": "a220c1fa9d2a6041722c8ed725f5f7b13d80cd0571199ac2712d063af9f4dd02"
+    },
+    {
+      "path": "e2e/script-load.spec.js",
+      "zone": "tests",
+      "sha256": "a480b6928dcaa426663f1f3c82ff1a0db68bd9a05a00bc7137b5bdb454bba2fe"
+    },
+    {
+      "path": "e2e/subpath.spec.js",
+      "zone": "tests",
+      "sha256": "6dbced5a9a1a6615fce5429902195186b1d3135a9e191c45ca1767d4c1ad8436"
+    },
+    {
+      "path": "evidence/schemas/references.schema.json",
+      "zone": "harness",
+      "sha256": "350e571318779ac2e11d9a11c47e962a982aea491f9eff15ebb8bd7a7ad26893"
+    },
+    {
+      "path": "evidence/schemas/register.schema.json",
+      "zone": "harness",
+      "sha256": "ff29cbe9152a30565c7f9539e8c49c37956188eb22358e404c2392a987c535bb"
+    },
+    {
+      "path": "package.json#scripts",
+      "zone": "harness",
+      "sha256": "8d31d6344e4fa7b9a3d78e1b7bf5841c8297bac0cf85ae5b0fc05cd09aaa84e4"
+    },
+    {
+      "path": "playwright.config.js",
+      "zone": "harness",
+      "sha256": "7a23bbf5f5ecd91839d08792d70b1af8977784546bdc5e1a76df381476339ae5"
+    },
+    {
+      "path": "scripts/arch-check.test.ts",
+      "zone": "tests",
+      "sha256": "0e0c1783ab907722f9dcb6a0a98ec5b8b8270f071db1e46d52553d40791e85f2"
+    },
+    {
+      "path": "scripts/arch-check.ts",
+      "zone": "harness",
+      "sha256": "8a91606807e8c5c7f2d00f91c58e0ad4a201e040e202ec1a92e7b8bd60b981d6"
+    },
+    {
+      "path": "scripts/boba.test.ts",
+      "zone": "tests",
+      "sha256": "cc445c2b466de42abe6cf666c51f3f314961c5f80c41592ab1038213993af5f6"
+    },
+    {
+      "path": "scripts/evidence.test.ts",
+      "zone": "tests",
+      "sha256": "11f0f587c50e0a4bd61dab0d723e7bef0fad4a699936852a7063cbe3d6984ab5"
+    },
+    {
+      "path": "scripts/evidence.ts",
+      "zone": "harness",
+      "sha256": "91c82754087ccd63f879b49766ed9e72b879e2420c3a72d2f3f5444d38f09b4e"
+    },
+    {
+      "path": "src/boba/router/router.test.ts",
+      "zone": "tests",
+      "sha256": "ef262983faebae775239cc47b11dd7f167214c94894bf51ad8a61b239ff11cb4"
+    },
+    {
+      "path": "src/boba/store.test.ts",
+      "zone": "tests",
+      "sha256": "1e58ea34b082570fd53d3de2cb7026061c31245b28fbedfa0e478c7dbe8565d1"
+    },
+    {
+      "path": "src/core/evidence/integrity.test.ts",
+      "zone": "tests",
+      "sha256": "d9140f82624bf6dd0a6cbc51895d0b22c3580ddaec2473b7a1df2ebb77096e0b"
+    },
+    {
+      "path": "src/core/evidence/integrity.ts",
+      "zone": "harness",
+      "sha256": "e4d6df4df6d258317498c192078b733e9adf3ce3fe1d78aac6d334c387d36e7f"
+    },
+    {
+      "path": "src/core/evidence/match.test.ts",
+      "zone": "tests",
+      "sha256": "d29653ac8718f5abc5f6f1ccf5f44077de8925979e01c9f9a7dbce2b1b7f8e66"
+    },
+    {
+      "path": "src/core/evidence/match.ts",
+      "zone": "harness",
+      "sha256": "35252928a5f092d08384dd79f4fa51b8307906a7ffd1c162c17dbb4cdc308992"
+    },
+    {
+      "path": "src/core/evidence/render.test.ts",
+      "zone": "tests",
+      "sha256": "55ac4c6407aed745589edb3169ae35d438e0ff7805682f679d9de272b41ed27e"
+    },
+    {
+      "path": "src/core/evidence/schema.test.ts",
+      "zone": "tests",
+      "sha256": "96b4195d7502ca34252f13fdaea260f65d251d69301b8db4b4ed3b5d59378d80"
+    },
+    {
+      "path": "src/core/evidence/schema.ts",
+      "zone": "harness",
+      "sha256": "c1a75c48e048a85a9eeea4eacc5fbbff77e5d5a83f9bee01965d7f3bba5cbdad"
+    },
+    {
+      "path": "tsconfig.json",
+      "zone": "harness",
+      "sha256": "8456d14006791d7427626907ca43a6e1ca45aab55600ac77cc5e82a5e720b5e3"
+    },
+    {
+      "path": "uplift.config.json",
+      "zone": "harness",
+      "sha256": "018763447ebad3ff04b61798adbed9d2d126e7cc471f1c5f29b8fea8ce890eeb"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "projectName": "physio",
+  "proofLock": {
+    "harnessPaths": [
+      ".github/CODEOWNERS",
+      ".github/workflows/ci.yml",
+      ".github/workflows/evidence.yml",
+      ".github/workflows/proof-gate.yml",
+      ".oxlintrc.json",
+      "package.json#scripts",
+      "tsconfig.json",
+      "playwright.config.js",
+      "uplift.config.json",
+      "scripts/arch-check.ts",
+      "scripts/evidence.ts",
+      "src/core/evidence/integrity.ts",
+      "src/core/evidence/match.ts",
+      "src/core/evidence/schema.ts",
+      "evidence/schemas/references.schema.json",
+      "evidence/schemas/register.schema.json"
+    ],
+    "testRoots": ["src", "scripts", "e2e"],
+    "testFilePatterns": [".test.ts", ".spec.js"]
+  },
+  "limits": {
+    "securityDays": 7,
+    "bugDays": 30,
+    "featureDays": 180
+  },
+  "gate": {
+    "maxOpenAgentPrs": 2,
+    "requireProofSeal": true
+  }
+}
