@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "physio evidence register",
+  "description": "Measures and interventions with their evidence and certainty (docs/evidence-standard.md).",
+  "type": "object",
+  "required": ["measures", "interventions"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "measures": { "type": "array", "items": { "$ref": "#/definitions/measure" } },
+    "interventions": { "type": "array", "items": { "$ref": "#/definitions/intervention" } }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "keys": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "certainty": {
+      "enum": ["high", "moderate-high", "moderate", "low-moderate", "low", "very-low", "screening", "none"]
+    },
+    "measure": {
+      "type": "object",
+      "required": [
+        "id", "name", "method", "methodCite", "interpretation", "interpretationCite",
+        "hardware", "certainty", "certaintyNote", "gaps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "method": { "type": "string" },
+        "methodCite": { "$ref": "#/definitions/keys" },
+        "interpretation": { "type": "string" },
+        "interpretationCite": { "$ref": "#/definitions/keys" },
+        "hardware": { "type": "string" },
+        "certainty": { "$ref": "#/definitions/certainty" },
+        "certaintyNote": { "type": "string" },
+        "gaps": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "intervention": {
+      "type": "object",
+      "required": ["id", "name", "tradition", "evidence", "cite", "certainty", "certaintyNote", "status", "statusNote"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "tradition": { "type": "string" },
+        "evidence": { "type": "string" },
+        "cite": { "$ref": "#/definitions/keys" },
+        "certainty": { "$ref": "#/definitions/certainty" },
+        "certaintyNote": { "type": "string" },
+        "status": {
+          "enum": [
+            "recommended", "recommended-nof1", "recommended-for-indication", "refer", "optional",
+            "evaluated-not-prioritised", "evaluated-not-supported", "not-used-for-assessment"
+          ]
+        },
+        "statusNote": { "type": "string" },
+        "searchNote": { "type": "string" }
+      }
+    }
+  }
+}

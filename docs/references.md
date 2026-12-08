@@ -1,15 +1,17 @@
 # References
 
-Every claim in these documents cites a key below, such as `[Leong2015]`.
-The app will hold the same entries as structured data (`evidence/references.json`,
-see [architecture](architecture.md#evidence-store)) and CI will resolve every DOI
-against Crossref (requirement EV-4).
+<!-- Generated from evidence/*.json by `npm run evidence:docs`. Do not edit by hand. -->
 
-**Status column.** ✓ = located at the publisher, PubMed/PMC or an indexed
-repository while writing this proposal (8 Dec 2026). ◐ = cited from the author's
-knowledge of the literature; the DOI has not yet been machine-checked because the
-drafting environment could not reach Crossref. EV-4 turns every ◐ into ✓ or
-removes it before any playbook uses it.
+Every claim in these documents cites a key below, such as `[Leong2015]`. The
+source of truth is [`evidence/references.json`](../evidence/references.json).
+
+**Status.** ✓ = the DOI resolves at Crossref and its title and year match
+(`npm run evidence:check-dois`), or, for sources without a DOI, the source was
+located and read. ◐ = not yet machine-checked. CI fails on any DOI that does
+not resolve or does not match (requirement EV-4), and a playbook may cite only
+✓ entries.
+
+19 of 65 references are ✓.
 
 ## Open and low-cost medical hardware (prior art)
 
@@ -80,9 +82,9 @@ removes it before any playbook uses it.
 
 | Key | Reference | Status |
 |---|---|---|
-| Kroenke2001 | Kroenke K, Spitzer RL, Williams JB. The PHQ-9. *J Gen Intern Med* 2001;16(9):606–613. doi:10.1046/j.1525-1497.2001.016009606.x | ◐ |
+| Kroenke2001 | Kroenke K, Spitzer RL, Williams JB. The PHQ-9: validity of a brief depression severity measure. *J Gen Intern Med* 2001;16(9):606–613. doi:10.1046/j.1525-1497.2001.016009606.x | ◐ |
 | Spitzer2006 | Spitzer RL, et al. A brief measure for assessing generalized anxiety disorder: the GAD-7. *Arch Intern Med* 2006;166(10):1092–1097. doi:10.1001/archinte.166.10.1092 | ◐ |
-| Buysse1989 | Buysse DJ, et al. The Pittsburgh Sleep Quality Index. *Psychiatry Res* 1989;28(2):193–213. doi:10.1016/0165-1781(89)90047-4 | ◐ |
+| Buysse1989 | Buysse DJ, Reynolds CF, Monk TH, Berman SR, Kupfer DJ. The Pittsburgh Sleep Quality Index: a new instrument for psychiatric practice and research. *Psychiatry Res* 1989;28(2):193–213. doi:10.1016/0165-1781(89)90047-4 | ◐ |
 | Topp2015 | Topp CW, Østergaard SD, Søndergaard S, Bech P. The WHO-5 Well-Being Index: a systematic review of the literature. *Psychother Psychosom* 2015;84(3):167–176. doi:10.1159/000376585 | ◐ |
 
 ## Interventions across traditions
@@ -106,7 +108,7 @@ removes it before any playbook uses it.
 | Key | Reference | Status |
 |---|---|---|
 | Jacobson2019 | Jacobson E, Conboy L, Tsering D, et al. Experimental studies of inter-rater agreement in traditional Chinese medicine: a systematic review. *J Altern Complement Med* 2019;25(11):1085–1096. doi:10.1089/acm.2019.0197 (21 studies; mean κ = 0.34) | ✓ |
-| Kurande2013 | Kurande VH, Waagepetersen R, Toft E, Prasad R. Interrater reliability of diagnostic methods in traditional Indian Ayurvedic medicine. *Evid Based Complement Alternat Med* 2013:658275. [PMC3803118](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3803118/) | ✓ |
+| Kurande2013 | Kurande VH, Waagepetersen R, Toft E, Prasad R. Interrater reliability of diagnostic methods in traditional Indian Ayurvedic medicine. *Evid Based Complement Alternat Med* 2013;2013:658275. doi:10.1155/2013/658275. [PMC3803118](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3803118/) | ✓ |
 
 ## LLMs in clinical reasoning
 

@@ -51,6 +51,8 @@ jobs:
       - run: npm run lint
       - name: Architecture boundaries
         run: npm run arch
+      - name: Evidence store
+        run: npm run evidence:check
       - name: Unit tests
         run: npm test
       - name: E2E tests

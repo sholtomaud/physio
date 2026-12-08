@@ -19,7 +19,7 @@ PWA) and its checks. Requires Node.js 26+.
 npm install
 npm run dev          # app on http://localhost:5173
 npm test             # unit tests (node --test, no build)
-npm run typecheck && npm run lint && npm run arch
+npm run typecheck && npm run lint && npm run arch && npm run evidence:check
 npx playwright test  # end-to-end, dev and production builds
 ```
 

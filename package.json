@@ -17,7 +17,10 @@
     "lint": "oxlint && prettier --check \"{src,scripts,e2e}/**/*.{ts,js}\"",
     "format": "prettier --write \"{src,scripts,e2e}/**/*.{ts,js}\"",
     "e2e": "playwright test",
-    "arch": "node scripts/arch-check.ts"
+    "arch": "node scripts/arch-check.ts",
+    "evidence:check": "node scripts/evidence.ts check",
+    "evidence:docs": "node scripts/evidence.ts docs",
+    "evidence:check-dois": "node scripts/evidence.ts check-dois"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

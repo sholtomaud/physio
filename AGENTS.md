@@ -32,7 +32,7 @@ Requires Node.js 26+.
 
 ```bash
 npm ci
-npm run typecheck && npm run lint && npm run arch
+npm run typecheck && npm run lint && npm run arch && npm run evidence:check
 npm test
 npx playwright test
 ```
@@ -41,8 +41,10 @@ npx playwright test
 
 Read [docs/evidence-standard.md](docs/evidence-standard.md). In short:
 
-1. No claim without a citation key from `evidence/` (today:
-   [docs/references.md](docs/references.md)).
+1. No claim without a citation key from
+   [`evidence/references.json`](evidence/references.json). Edit the JSON, then
+   run `npm run evidence:docs`; never edit `docs/references.md` or
+   `docs/evidence-register.md` by hand.
 2. Never invent, guess or "fill in" a reference, DOI, page number or
    threshold. If you cannot find the source, say so and leave the claim out.
 3. Grade certainty; association is not causation; show null findings.

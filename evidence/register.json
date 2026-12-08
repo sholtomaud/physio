@@ -1,0 +1,458 @@
+{
+  "$schema": "./schemas/register.schema.json",
+  "measures": [
+    {
+      "id": "grip-strength",
+      "name": "Grip strength",
+      "method": "Standardised protocol, 3 trials per hand",
+      "methodCite": [
+        "Roberts2011"
+      ],
+      "interpretation": "Lower grip → higher all-cause and CVD mortality, multi-country and UK Biobank; sarcopenia cut-offs; review",
+      "interpretationCite": [
+        "Leong2015",
+        "CelisMorales2018",
+        "CruzJentoft2019",
+        "Bohannon2015"
+      ],
+      "hardware": "Load cell + HX711 grip handle",
+      "certainty": "moderate",
+      "certaintyNote": "Moderate (cohort)",
+      "gaps": []
+    },
+    {
+      "id": "finger-force-climbing",
+      "name": "Finger max force and critical force (climbers)",
+      "method": "4-min all-out test; ICC 0.96; SEM ≈ 2.2 kg",
+      "methodCite": [
+        "Giles2021",
+        "Balas2024"
+      ],
+      "interpretation": "Performance marker in climbers, not a health outcome",
+      "interpretationCite": [],
+      "hardware": "Load cell + HX711 hangboard/pull rig",
+      "certainty": "low-moderate",
+      "certaintyNote": "Low–moderate (performance)",
+      "gaps": [
+        "Interpretation: validity citation to add (E2)."
+      ]
+    },
+    {
+      "id": "resting-heart-rate",
+      "name": "Resting heart rate",
+      "method": "ECG R-R or PPG",
+      "methodCite": [],
+      "interpretation": "Higher RHR associated with mortality, dose-response",
+      "interpretationCite": [
+        "Zhang2016"
+      ],
+      "hardware": "AD8232 ECG, MAX30102 PPG",
+      "certainty": "moderate",
+      "certaintyNote": "Moderate (cohort meta-analysis)",
+      "gaps": [
+        "Method reliability: no citation yet for our measurement method (E2)."
+      ]
+    },
+    {
+      "id": "hrv",
+      "name": "HRV (RMSSD, SDNN, HF)",
+      "method": "Standards for recording length and artefacts; norms",
+      "methodCite": [
+        "TaskForce1996",
+        "Shaffer2017"
+      ],
+      "interpretation": "Within-person trends for training load; population thresholds weak",
+      "interpretationCite": [
+        "Plews2013"
+      ],
+      "hardware": "AD8232 ECG (preferred) or PPG",
+      "certainty": "low",
+      "certaintyNote": "Low for single values; moderate for personal trends",
+      "gaps": []
+    },
+    {
+      "id": "rhythm-screen",
+      "name": "Rhythm screen (irregular rhythm)",
+      "method": "Single-lead ECG or PPG",
+      "methodCite": [],
+      "interpretation": "PPG smartwatch notification PPV for AF",
+      "interpretationCite": [
+        "Perez2019"
+      ],
+      "hardware": "AD8232",
+      "certainty": "screening",
+      "certaintyNote": "Screening only: always escalate, never reassure",
+      "gaps": [
+        "Method reliability: no citation yet for our measurement method (E2)."
+      ]
+    },
+    {
+      "id": "spo2",
+      "name": "SpO₂",
+      "method": "Reflectance PPG",
+      "methodCite": [],
+      "interpretation": "Overestimates in darker skin; hobby sensors uncalibrated",
+      "interpretationCite": [
+        "Sjoding2020"
+      ],
+      "hardware": "MAX30102",
+      "certainty": "very-low",
+      "certaintyNote": "Very low on our hardware: trend and red-flag only, with repeat",
+      "gaps": [
+        "Method reliability: no citation yet for our measurement method (E2)."
+      ]
+    },
+    {
+      "id": "blood-pressure",
+      "name": "Blood pressure",
+      "method": "Validated cuff per AAMI/ESH/ISO",
+      "methodCite": [
+        "Stergiou2018"
+      ],
+      "interpretation": "Guideline thresholds (cite the guideline in force)",
+      "interpretationCite": [],
+      "hardware": "**Buy a validated cuff**; do not build one",
+      "certainty": "high",
+      "certaintyNote": "High (with a validated cuff)",
+      "gaps": [
+        "Interpretation: validity citation to add (E2)."
+      ]
+    },
+    {
+      "id": "orthostatic-response",
+      "name": "Orthostatic response",
+      "method": "Active stand, HR/BP at 1–3 min",
+      "methodCite": [],
+      "interpretation": "Consensus definitions",
+      "interpretationCite": [
+        "Freeman2011"
+      ],
+      "hardware": "ECG + validated cuff",
+      "certainty": "moderate",
+      "certaintyNote": "Moderate (consensus)",
+      "gaps": [
+        "Method reliability: no citation yet for our measurement method (E2)."
+      ]
+    },
+    {
+      "id": "spirometry",
+      "name": "Spirometry (FEV₁, FVC)",
+      "method": "ATS/ERS 2019 acceptability and repeatability",
+      "methodCite": [
+        "Graham2019"
+      ],
+      "interpretation": "Reference equations per standard",
+      "interpretationCite": [],
+      "hardware": "Open pneumotach designs exist [Farre2022]; ours would need validation",
+      "certainty": "very-low",
+      "certaintyNote": "Very low until validated: learning only",
+      "gaps": [
+        "Interpretation: validity citation to add (E2)."
+      ]
+    },
+    {
+      "id": "cardiorespiratory-fitness",
+      "name": "Cardiorespiratory fitness",
+      "method": "Treadmill or validated field/step test",
+      "methodCite": [],
+      "interpretation": "Fitness strongly predicts mortality",
+      "interpretationCite": [
+        "Kodama2009",
+        "Mandsager2018"
+      ],
+      "hardware": "HR strap/ECG + protocol",
+      "certainty": "moderate",
+      "certaintyNote": "Moderate (cohort)",
+      "gaps": [
+        "Method reliability: no citation yet for our measurement method (E2)."
+      ]
+    },
+    {
+      "id": "chair-stand-30-s",
+      "name": "Chair stand (30 s)",
+      "method": "30-second chair-stand protocol; test-retest reliability reported",
+      "methodCite": [
+        "Jones1999"
+      ],
+      "interpretation": "Lower-body strength in community-dwelling older adults",
+      "interpretationCite": [
+        "Jones1999"
+      ],
+      "hardware": "None (timer)",
+      "certainty": "moderate",
+      "certaintyNote": "Moderate",
+      "gaps": []
+    },
+    {
+      "id": "one-leg-stance-10-s",
+      "name": "One-leg stance 10 s",
+      "method": "10-second unsupported one-legged stance",
+      "methodCite": [],
+      "interpretation": "Inability associated with higher all-cause mortality, ages 51–75",
+      "interpretationCite": [
+        "Araujo2022"
+      ],
+      "hardware": "Optional IMU",
+      "certainty": "low-moderate",
+      "certaintyNote": "Low–moderate (one cohort)",
+      "gaps": [
+        "Method reliability: no citation yet for our measurement method (E2)."
+      ]
+    },
+    {
+      "id": "sit-to-rise",
+      "name": "Sit-to-rise",
+      "method": "Sitting-rising test, scored 0–10",
+      "methodCite": [],
+      "interpretation": "Lower scores associated with all-cause mortality",
+      "interpretationCite": [
+        "Brito2014"
+      ],
+      "hardware": "None",
+      "certainty": "low-moderate",
+      "certaintyNote": "Low–moderate (one cohort)",
+      "gaps": [
+        "Method reliability: no citation yet for our measurement method (E2)."
+      ]
+    },
+    {
+      "id": "waist-to-height-ratio",
+      "name": "Waist-to-height ratio",
+      "method": "Tape measure",
+      "methodCite": [],
+      "interpretation": "Cardiometabolic risk screen",
+      "interpretationCite": [
+        "Ashwell2012"
+      ],
+      "hardware": "None",
+      "certainty": "moderate",
+      "certaintyNote": "Moderate",
+      "gaps": [
+        "Method reliability: no citation yet for our measurement method (E2)."
+      ]
+    },
+    {
+      "id": "body-temperature",
+      "name": "Body temperature",
+      "method": "Contact sensor (DS18B20/MAX30205)",
+      "methodCite": [],
+      "interpretation": "Population \"normal\" has drifted: use personal baseline",
+      "interpretationCite": [
+        "Protsiv2020"
+      ],
+      "hardware": "DS18B20 or MAX30205",
+      "certainty": "low",
+      "certaintyNote": "Low (trend use only)",
+      "gaps": [
+        "Method reliability: no citation yet for our measurement method (E2)."
+      ]
+    },
+    {
+      "id": "electrodermal-activity",
+      "name": "Electrodermal activity",
+      "method": "Skin conductance",
+      "methodCite": [
+        "Boucsein2012"
+      ],
+      "interpretation": "Sympathetic arousal marker; no diagnostic thresholds",
+      "interpretationCite": [],
+      "hardware": "GSR module",
+      "certainty": "very-low",
+      "certaintyNote": "Very low (learning and biofeedback only)",
+      "gaps": [
+        "Interpretation: validity citation to add (E2)."
+      ]
+    },
+    {
+      "id": "questionnaires",
+      "name": "Well-being, depression, anxiety, sleep",
+      "method": "WHO-5, PHQ-9, GAD-7, PSQI",
+      "methodCite": [
+        "Topp2015",
+        "Kroenke2001",
+        "Spitzer2006",
+        "Buysse1989"
+      ],
+      "interpretation": "Validated screening cut-offs",
+      "interpretationCite": [],
+      "hardware": "None (questionnaire)",
+      "certainty": "moderate-high",
+      "certaintyNote": "Moderate–high (screening, not diagnosis)",
+      "gaps": [
+        "Interpretation: validity citation to add (E2)."
+      ]
+    }
+  ],
+  "interventions": [
+    {
+      "id": "aerobic-and-resistance-exercise",
+      "name": "Aerobic and resistance exercise",
+      "tradition": "Exercise physiology",
+      "evidence": "Fitness and strength associations plus trial literature (to add per outcome)",
+      "cite": [
+        "Kodama2009",
+        "Leong2015"
+      ],
+      "status": "recommended",
+      "certainty": "moderate-high",
+      "certaintyNote": "Moderate–high",
+      "statusNote": "Recommended (playbook)"
+    },
+    {
+      "id": "mediterranean-diet",
+      "name": "Mediterranean diet",
+      "tradition": "Nutrition",
+      "evidence": "RCT, CVD events",
+      "cite": [
+        "Estruch2018"
+      ],
+      "status": "recommended",
+      "certainty": "moderate",
+      "certaintyNote": "Moderate",
+      "statusNote": "Recommended"
+    },
+    {
+      "id": "hrv-biofeedback-resonance-breathing",
+      "name": "HRV biofeedback / resonance breathing",
+      "tradition": "Psychophysiology",
+      "evidence": "Meta-analysis, small-moderate effects on anxiety, stress, etc.",
+      "cite": [
+        "Lehrer2020"
+      ],
+      "status": "recommended-nof1",
+      "certainty": "low-moderate",
+      "certaintyNote": "Low–moderate",
+      "statusNote": "Recommended (n-of-1)"
+    },
+    {
+      "id": "slow-breathing",
+      "name": "Slow breathing",
+      "tradition": "Yogic / pranayama roots",
+      "evidence": "Systematic review",
+      "cite": [
+        "Zaccaro2018"
+      ],
+      "status": "recommended-nof1",
+      "certainty": "low",
+      "certaintyNote": "Low",
+      "statusNote": "Recommended (n-of-1)"
+    },
+    {
+      "id": "mindfulness-meditation",
+      "name": "Mindfulness meditation",
+      "tradition": "Buddhist roots",
+      "evidence": "Meta-analysis, moderate for anxiety, depression, pain",
+      "cite": [
+        "Goyal2014"
+      ],
+      "status": "recommended",
+      "certainty": "moderate",
+      "certaintyNote": "Moderate",
+      "statusNote": "Recommended"
+    },
+    {
+      "id": "yoga-for-chronic-low-back-pain",
+      "name": "Yoga for chronic low back pain",
+      "tradition": "Indian",
+      "evidence": "Cochrane review",
+      "cite": [
+        "Wieland2022"
+      ],
+      "status": "recommended-for-indication",
+      "certainty": "low-moderate",
+      "certaintyNote": "Low–moderate",
+      "statusNote": "Recommended for that indication"
+    },
+    {
+      "id": "tai-chi-for-fibromyalgia",
+      "name": "Tai chi for fibromyalgia",
+      "tradition": "Chinese",
+      "evidence": "RCT vs aerobic exercise",
+      "cite": [
+        "Wang2018"
+      ],
+      "status": "recommended-for-indication",
+      "certainty": "moderate",
+      "certaintyNote": "Moderate",
+      "statusNote": "Recommended for that indication"
+    },
+    {
+      "id": "acupuncture-for-chronic-pain",
+      "name": "Acupuncture for chronic pain",
+      "tradition": "Chinese",
+      "evidence": "IPD meta-analysis, effect beyond sham but modest",
+      "cite": [
+        "Vickers2018"
+      ],
+      "status": "refer",
+      "certainty": "moderate",
+      "certaintyNote": "Moderate",
+      "statusNote": "Refer to a practitioner; not self-administered"
+    },
+    {
+      "id": "sauna-bathing",
+      "name": "Sauna bathing",
+      "tradition": "Finnish",
+      "evidence": "Observational cohort",
+      "cite": [
+        "Laukkanen2015"
+      ],
+      "status": "optional",
+      "certainty": "low",
+      "certaintyNote": "Low (confounding)",
+      "statusNote": "Optional, with contraindications"
+    },
+    {
+      "id": "organic-food",
+      "name": "Organic food",
+      "tradition": "Organic movement",
+      "evidence": "No strong evidence of greater nutrition",
+      "cite": [
+        "SmithSpangler2012"
+      ],
+      "status": "evaluated-not-prioritised",
+      "certainty": "low",
+      "certaintyNote": "Low",
+      "statusNote": "Evaluated, not prioritised"
+    },
+    {
+      "id": "homeopathy",
+      "name": "Homeopathy",
+      "tradition": "Homeopathic",
+      "evidence": "No reliable evidence of effect for any condition",
+      "cite": [
+        "NHMRC2015"
+      ],
+      "status": "evaluated-not-supported",
+      "certainty": "none",
+      "certaintyNote": "—",
+      "statusNote": "Evaluated, not supported"
+    },
+    {
+      "id": "biodynamic-practices",
+      "name": "Biodynamic practices",
+      "tradition": "Anthroposophic",
+      "evidence": "No human-health outcome trials found",
+      "cite": [],
+      "status": "evaluated-not-supported",
+      "certainty": "none",
+      "certaintyNote": "—",
+      "statusNote": "Evaluated, not supported (revisit if evidence appears)",
+      "searchNote": "No human-health outcome trials found while drafting (Dec 2026); re-search before relying on this."
+    },
+    {
+      "id": "traditional-diagnosis",
+      "name": "TCM pulse/tongue, Ayurvedic prakriti diagnosis",
+      "tradition": "Chinese, Indian",
+      "evidence": "Low inter-rater agreement",
+      "cite": [
+        "Jacobson2019",
+        "Kurande2013"
+      ],
+      "status": "not-used-for-assessment",
+      "certainty": "none",
+      "certaintyNote": "—",
+      "statusNote": "Not used for assessment"
+    }
+  ]
+}
