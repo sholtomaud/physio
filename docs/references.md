@@ -11,7 +11,7 @@ located and read. ◐ = not yet machine-checked. CI fails on any DOI that does
 not resolve or does not match (requirement EV-4), and a playbook may cite only
 ✓ entries.
 
-19 of 65 references are ✓.
+58 of 65 references are ✓.
 
 ## Open and low-cost medical hardware (prior art)
 
@@ -19,7 +19,7 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 |---|---|---|
 | Niezen2016 | Niezen G, Eslambolchilar P, Thimbleby H. Open-source hardware for medical devices. *BMJ Innovations* 2016;2(2):78–83. doi:10.1136/bmjinnov-2015-000080 | ✓ |
 | Pearce2012 | Pearce JM. Building research equipment with free, open-source hardware. *Science* 2012;337(6100):1303–1304. doi:10.1126/science.1228183 | ✓ |
-| Baden2015 | Baden T, Chagas AM, Gage G, et al. Open Labware: 3-D printing your own lab equipment. *PLoS Biology* 2015;13(3):e1002086. doi:10.1371/journal.pbio.1002086 | ◐ |
+| Baden2015 | Baden T, Chagas AM, Gage G, et al. Open Labware: 3-D printing your own lab equipment. *PLoS Biology* 2015;13(3):e1002086. doi:10.1371/journal.pbio.1002086 | ✓ |
 | daSilva2014 | da Silva HP, Guerreiro J, Lourenço A, Fred A, Martins R. BITalino: a novel hardware framework for physiological computing. *Proc. PhyCS 2014*:246–253. doi:10.5220/0004727802460253 | ✓ |
 | BayoMonton2018 | Bayo-Monton JL, Martinez-Millana A, Han W, Fernandez-Llatas C, Sun Y, Traver V. Wearable sensors integrated with Internet of Things for advancing eHealth care. *Sensors* 2018;18(6):1851. doi:10.3390/s18061851 (Arduino + Libelium e-Health shield on a Raspberry Pi; notes the kit "is not a certified medical device") | ✓ |
 | Farre2022 | Farré R, Gozal D, Nguyen VN, Pearce JM, Dinh-Xuan AT. Open-source hardware may address the shortage in medical devices for patients with low-income and chronic respiratory diseases in low-resource countries. *J Pers Med* 2022;12(9):1498. doi:10.3390/jpm12091498 | ✓ |
@@ -30,20 +30,20 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 
 | Key | Reference | Status |
 |---|---|---|
-| PanTompkins1985 | Pan J, Tompkins WJ. A real-time QRS detection algorithm. *IEEE Trans Biomed Eng* 1985;32(3):230–236. doi:10.1109/TBME.1985.325532 | ◐ |
-| TaskForce1996 | Task Force of the ESC and NASPE. Heart rate variability: standards of measurement, physiological interpretation and clinical use. *Circulation* 1996;93(5):1043–1065. doi:10.1161/01.CIR.93.5.1043 | ◐ |
-| Shaffer2017 | Shaffer F, Ginsberg JP. An overview of heart rate variability metrics and norms. *Front Public Health* 2017;5:258. doi:10.3389/fpubh.2017.00258 | ◐ |
-| Allen2007 | Allen J. Photoplethysmography and its application in clinical physiological measurement. *Physiol Meas* 2007;28(3):R1–R39. doi:10.1088/0967-3334/28/3/R01 | ◐ |
-| Makowski2021 | Makowski D, et al. NeuroKit2: a Python toolbox for neurophysiological signal processing. *Behav Res Methods* 2021;53:1689–1696. doi:10.3758/s13428-020-01516-y | ◐ |
-| Goldberger2000 | Goldberger AL, et al. PhysioBank, PhysioToolkit, and PhysioNet. *Circulation* 2000;101(23):e215–e220. doi:10.1161/01.CIR.101.23.e215 | ◐ |
-| Moody2001 | Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. *IEEE Eng Med Biol Mag* 2001;20(3):45–50. doi:10.1109/51.932724 | ◐ |
+| PanTompkins1985 | Pan J, Tompkins WJ. A real-time QRS detection algorithm. *IEEE Trans Biomed Eng* 1985;32(3):230–236. doi:10.1109/TBME.1985.325532 | ✓ |
+| TaskForce1996 | Task Force of the ESC and NASPE. Heart rate variability: standards of measurement, physiological interpretation and clinical use. *Circulation* 1996;93(5):1043–1065. doi:10.1161/01.CIR.93.5.1043 | ✓ |
+| Shaffer2017 | Shaffer F, Ginsberg JP. An overview of heart rate variability metrics and norms. *Front Public Health* 2017;5:258. doi:10.3389/fpubh.2017.00258 | ✓ |
+| Allen2007 | Allen J. Photoplethysmography and its application in clinical physiological measurement. *Physiol Meas* 2007;28(3):R1–R39. doi:10.1088/0967-3334/28/3/R01 | ✓ |
+| Makowski2021 | Makowski D, et al. NeuroKit2: a Python toolbox for neurophysiological signal processing. *Behav Res Methods* 2021;53:1689–1696. doi:10.3758/s13428-020-01516-y | ✓ |
+| Goldberger2000 | Goldberger AL, et al. PhysioBank, PhysioToolkit, and PhysioNet. *Circulation* 2000;101(23):e215–e220. doi:10.1161/01.CIR.101.23.e215 | ✓ |
+| Moody2001 | Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. *IEEE Eng Med Biol Mag* 2001;20(3):45–50. doi:10.1109/51.932724 | ✓ |
 | Boucsein2012 | Boucsein W. *Electrodermal Activity*, 2nd ed. Springer, 2012. ISBN 978-1-4614-1126-0 | ◐ |
 
 ## Consumer sensors used as references
 
 | Key | Reference | Status |
 |---|---|---|
-| GilgenAmmann2019 | Gilgen-Ammann R, Schweizer T, Wyss T. RR interval signal quality of a heart rate monitor and an ECG Holter at rest and during exercise. *Eur J Appl Physiol* 2019;119(7):1525–1532. doi:10.1007/s00421-019-04142-5 (Polar H10) | ◐ |
+| GilgenAmmann2019 | Gilgen-Ammann R, Schweizer T, Wyss T. RR interval signal quality of a heart rate monitor and an ECG Holter at rest and during exercise. *Eur J Appl Physiol* 2019;119(7):1525–1532. doi:10.1007/s00421-019-04142-5 (Polar H10) | ✓ |
 | STRIDEBP | STRIDE BP. International scientific non-profit list of validated blood pressure monitors. https://www.stridebp.org | ◐ |
 | IEC60601 | IEC 60601-1: Medical electrical equipment — general requirements for basic safety and essential performance (patient leakage current, isolation) | ◐ |
 
@@ -51,57 +51,57 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 
 | Key | Reference | Status |
 |---|---|---|
-| Graham2019 | Graham BL, et al. Standardization of spirometry 2019 update: an official ATS/ERS technical statement. *Am J Respir Crit Care Med* 2019;200(8):e70–e88. doi:10.1164/rccm.201908-1590ST | ◐ |
-| Stergiou2018 | Stergiou GS, et al. A universal standard for the validation of blood pressure measuring devices (AAMI/ESH/ISO). *Hypertension* 2018;71(3):368–374. doi:10.1161/HYPERTENSIONAHA.117.10237 | ◐ |
-| Roberts2011 | Roberts HC, et al. A review of the measurement of grip strength in clinical and epidemiological studies: towards a standardised approach. *Age Ageing* 2011;40(4):423–429. doi:10.1093/ageing/afr051 | ◐ |
-| Freeman2011 | Freeman R, et al. Consensus statement on the definition of orthostatic hypotension, neurally mediated syncope and the postural tachycardia syndrome. *Clin Auton Res* 2011;21(2):69–72. doi:10.1007/s10286-011-0119-5 | ◐ |
-| Sjoding2020 | Sjoding MW, Dickson RP, Iwashyna TJ, Gay SE, Valley TS. Racial bias in pulse oximetry measurement. *N Engl J Med* 2020;383:2477–2478. doi:10.1056/NEJMc2029240 | ◐ |
+| Graham2019 | Graham BL, et al. Standardization of spirometry 2019 update: an official American Thoracic Society and European Respiratory Society technical statement. *Am J Respir Crit Care Med* 2019;200(8):e70–e88. doi:10.1164/rccm.201908-1590ST | ✓ |
+| Stergiou2018 | Stergiou GS, et al. A universal standard for the validation of blood pressure measuring devices: Association for the Advancement of Medical Instrumentation/European Society of Hypertension/International Organization for Standardization (AAMI/ESH/ISO) collaboration statement. *Hypertension* 2018;71(3):368–374. doi:10.1161/HYPERTENSIONAHA.117.10237 | ✓ |
+| Roberts2011 | Roberts HC, et al. A review of the measurement of grip strength in clinical and epidemiological studies: towards a standardised approach. *Age Ageing* 2011;40(4):423–429. doi:10.1093/ageing/afr051 | ✓ |
+| Freeman2011 | Freeman R, et al. Consensus statement on the definition of orthostatic hypotension, neurally mediated syncope and the postural tachycardia syndrome. *Clin Auton Res* 2011;21(2):69–72. doi:10.1007/s10286-011-0119-5 | ✓ |
+| Sjoding2020 | Sjoding MW, Dickson RP, Iwashyna TJ, Gay SE, Valley TS. Racial bias in pulse oximetry measurement. *N Engl J Med* 2020;383:2477–2478. doi:10.1056/NEJMc2029240 | ✓ |
 
 ## Prognostic and diagnostic evidence for measures
 
 | Key | Reference | Status |
 |---|---|---|
-| Leong2015 | Leong DP, et al. Prognostic value of grip strength: findings from the Prospective Urban Rural Epidemiology (PURE) study. *Lancet* 2015;386(9990):266–273. doi:10.1016/S0140-6736(14)62000-6 | ◐ |
+| Leong2015 | Leong DP, et al. Prognostic value of grip strength: findings from the Prospective Urban Rural Epidemiology (PURE) study. *Lancet* 2015;386(9990):266–273. doi:10.1016/S0140-6736(14)62000-6 | ✓ |
 | CelisMorales2018 | Celis-Morales CA, et al. Associations of grip strength with cardiovascular, respiratory, and cancer outcomes and all cause mortality: prospective cohort study of half a million UK Biobank participants. *BMJ* 2018;361:k1651. doi:10.1136/bmj.k1651 | ✓ |
-| Bohannon2015 | Bohannon RW. Muscle strength: clinical and prognostic value of hand-grip dynamometry. *Curr Opin Clin Nutr Metab Care* 2015;18(5):465–470. doi:10.1097/MCO.0000000000000202 | ◐ |
-| CruzJentoft2019 | Cruz-Jentoft AJ, et al. Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2). *Age Ageing* 2019;48(1):16–31. doi:10.1093/ageing/afy169 | ◐ |
+| Bohannon2015 | Bohannon RW. Muscle strength: clinical and prognostic value of hand-grip dynamometry. *Curr Opin Clin Nutr Metab Care* 2015;18(5):465–470. doi:10.1097/MCO.0000000000000202 | ✓ |
+| CruzJentoft2019 | Cruz-Jentoft AJ, et al. Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2). *Age Ageing* 2019;48(1):16–31. doi:10.1093/ageing/afy169 | ✓ |
 | Giles2021 | Giles D, Hartley C, Maslen H, et al. An all-out test to determine finger flexor critical force in rock climbers. *Int J Sports Physiol Perform* 2021;16(7):942–949. doi:10.1123/ijspp.2020-0637 | ✓ |
 | Balas2024 | Baláš J, et al. Measuring critical force in sport climbers: a validation study of the 4 min all-out test on finger flexors. *Eur J Appl Physiol* 2024. doi:10.1007/s00421-024-05490-7 | ✓ |
 | Zhang2016 | Zhang D, Shen X, Qi X. Resting heart rate and all-cause and cardiovascular mortality in the general population: a meta-analysis. *CMAJ* 2016;188(3):E53–E63. doi:10.1503/cmaj.150535 | ✓ |
-| Plews2013 | Plews DJ, Laursen PB, Stanley J, Kilding AE, Buchheit M. Training adaptation and heart rate variability in elite endurance athletes. *Sports Med* 2013;43:773–781. doi:10.1007/s40279-013-0071-8 | ◐ |
-| Perez2019 | Perez MV, et al. Large-scale assessment of a smartwatch to identify atrial fibrillation (Apple Heart Study). *N Engl J Med* 2019;381:1909–1917. doi:10.1056/NEJMoa1901183 | ◐ |
-| Kodama2009 | Kodama S, et al. Cardiorespiratory fitness as a quantitative predictor of all-cause mortality and cardiovascular events. *JAMA* 2009;301(19):2024–2035. doi:10.1001/jama.2009.681 | ◐ |
-| Mandsager2018 | Mandsager K, et al. Association of cardiorespiratory fitness with long-term mortality among adults undergoing exercise treadmill testing. *JAMA Netw Open* 2018;1(6):e183605. doi:10.1001/jamanetworkopen.2018.3605 | ◐ |
-| Jones1999 | Jones CJ, Rikli RE, Beam WC. A 30-s chair-stand test as a measure of lower body strength in community-residing older adults. *Res Q Exerc Sport* 1999;70(2):113–119. doi:10.1080/02701367.1999.10608028 | ◐ |
+| Plews2013 | Plews DJ, Laursen PB, Stanley J, Kilding AE, Buchheit M. Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring. *Sports Med* 2013;43:773–781. doi:10.1007/s40279-013-0071-8 | ✓ |
+| Perez2019 | Perez MV, et al. Large-scale assessment of a smartwatch to identify atrial fibrillation (Apple Heart Study). *N Engl J Med* 2019;381:1909–1917. doi:10.1056/NEJMoa1901183 | ✓ |
+| Kodama2009 | Kodama S, et al. Cardiorespiratory fitness as a quantitative predictor of all-cause mortality and cardiovascular events. *JAMA* 2009;301(19):2024–2035. doi:10.1001/jama.2009.681 | ✓ |
+| Mandsager2018 | Mandsager K, et al. Association of cardiorespiratory fitness with long-term mortality among adults undergoing exercise treadmill testing. *JAMA Netw Open* 2018;1(6):e183605. doi:10.1001/jamanetworkopen.2018.3605 | ✓ |
+| Jones1999 | Jones CJ, Rikli RE, Beam WC. A 30-s chair-stand test as a measure of lower body strength in community-residing older adults. *Res Q Exerc Sport* 1999;70(2):113–119. doi:10.1080/02701367.1999.10608028 | ✓ |
 | Araujo2022 | Araujo CG, et al. Successful 10-second one-legged stance performance predicts survival in middle-aged and older individuals. *Br J Sports Med* 2022;56(17):975–980. doi:10.1136/bjsports-2021-105360 | ✓ |
-| Brito2014 | Brito LBB, et al. Ability to sit and rise from the floor as a predictor of all-cause mortality. *Eur J Prev Cardiol* 2014;21(7):892–898. doi:10.1177/2047487312471759 | ◐ |
-| Ashwell2012 | Ashwell M, Gunn P, Gibson S. Waist-to-height ratio is a better screening tool than waist circumference and BMI for adult cardiometabolic risk factors. *Obes Rev* 2012;13(3):275–286. doi:10.1111/j.1467-789X.2011.00952.x | ◐ |
-| Protsiv2020 | Protsiv M, Ley C, Lankester J, Hastie T, Parsonnet J. Decreasing human body temperature in the United States since the industrial revolution. *eLife* 2020;9:e49555. doi:10.7554/eLife.49555 | ◐ |
+| Brito2014 | Brito LBB, et al. Ability to sit and rise from the floor as a predictor of all-cause mortality. *Eur J Prev Cardiol* 2014;21(7):892–898. doi:10.1177/2047487312471759 | ✓ |
+| Ashwell2012 | Ashwell M, Gunn P, Gibson S. Waist-to-height ratio is a better screening tool than waist circumference and BMI for adult cardiometabolic risk factors. *Obes Rev* 2012;13(3):275–286. doi:10.1111/j.1467-789X.2011.00952.x | ✓ |
+| Protsiv2020 | Protsiv M, Ley C, Lankester J, Hastie T, Parsonnet J. Decreasing human body temperature in the United States since the industrial revolution. *eLife* 2020;9:e49555. doi:10.7554/eLife.49555 | ✓ |
 
 ## Validated questionnaires
 
 | Key | Reference | Status |
 |---|---|---|
-| Kroenke2001 | Kroenke K, Spitzer RL, Williams JB. The PHQ-9: validity of a brief depression severity measure. *J Gen Intern Med* 2001;16(9):606–613. doi:10.1046/j.1525-1497.2001.016009606.x | ◐ |
-| Spitzer2006 | Spitzer RL, et al. A brief measure for assessing generalized anxiety disorder: the GAD-7. *Arch Intern Med* 2006;166(10):1092–1097. doi:10.1001/archinte.166.10.1092 | ◐ |
-| Buysse1989 | Buysse DJ, Reynolds CF, Monk TH, Berman SR, Kupfer DJ. The Pittsburgh Sleep Quality Index: a new instrument for psychiatric practice and research. *Psychiatry Res* 1989;28(2):193–213. doi:10.1016/0165-1781(89)90047-4 | ◐ |
-| Topp2015 | Topp CW, Østergaard SD, Søndergaard S, Bech P. The WHO-5 Well-Being Index: a systematic review of the literature. *Psychother Psychosom* 2015;84(3):167–176. doi:10.1159/000376585 | ◐ |
+| Kroenke2001 | Kroenke K, Spitzer RL, Williams JB. The PHQ-9: validity of a brief depression severity measure. *J Gen Intern Med* 2001;16(9):606–613. doi:10.1046/j.1525-1497.2001.016009606.x | ✓ |
+| Spitzer2006 | Spitzer RL, et al. A brief measure for assessing generalized anxiety disorder: the GAD-7. *Arch Intern Med* 2006;166(10):1092–1097. doi:10.1001/archinte.166.10.1092 | ✓ |
+| Buysse1989 | Buysse DJ, Reynolds CF, Monk TH, Berman SR, Kupfer DJ. The Pittsburgh Sleep Quality Index: a new instrument for psychiatric practice and research. *Psychiatry Res* 1989;28(2):193–213. doi:10.1016/0165-1781(89)90047-4 | ✓ |
+| Topp2015 | Topp CW, Østergaard SD, Søndergaard S, Bech P. The WHO-5 Well-Being Index: a systematic review of the literature. *Psychother Psychosom* 2015;84(3):167–176. doi:10.1159/000376585 | ✓ |
 
 ## Interventions across traditions
 
 | Key | Reference | Status |
 |---|---|---|
-| Vickers2018 | Vickers AJ, et al. Acupuncture for chronic pain: update of an individual patient data meta-analysis. *J Pain* 2018;19(5):455–474. doi:10.1016/j.jpain.2017.11.005 | ◐ |
-| Goyal2014 | Goyal M, et al. Meditation programs for psychological stress and well-being: a systematic review and meta-analysis. *JAMA Intern Med* 2014;174(3):357–368. doi:10.1001/jamainternmed.2013.13018 | ◐ |
-| Wang2018 | Wang C, et al. Effect of tai chi versus aerobic exercise for fibromyalgia: comparative effectiveness randomized controlled trial. *BMJ* 2018;360:k851. doi:10.1136/bmj.k851 | ◐ |
-| Wieland2022 | Wieland LS, et al. Yoga for chronic non-specific low back pain. *Cochrane Database Syst Rev* 2022;11:CD010671. doi:10.1002/14651858.CD010671.pub3 | ◐ |
+| Vickers2018 | Vickers AJ, et al. Acupuncture for chronic pain: update of an individual patient data meta-analysis. *J Pain* 2018;19(5):455–474. doi:10.1016/j.jpain.2017.11.005 | ✓ |
+| Goyal2014 | Goyal M, et al. Meditation programs for psychological stress and well-being: a systematic review and meta-analysis. *JAMA Intern Med* 2014;174(3):357–368. doi:10.1001/jamainternmed.2013.13018 | ✓ |
+| Wang2018 | Wang C, et al. Effect of tai chi versus aerobic exercise for fibromyalgia: comparative effectiveness randomized controlled trial. *BMJ* 2018;360:k851. doi:10.1136/bmj.k851 | ✓ |
+| Wieland2022 | Wieland LS, et al. Yoga for chronic non-specific low back pain. *Cochrane Database Syst Rev* 2022;11:CD010671. doi:10.1002/14651858.CD010671.pub3 | ✓ |
 | Lehrer2020 | Lehrer P, et al. Heart rate variability biofeedback improves emotional and physical health and performance: a systematic review and meta analysis. *Appl Psychophysiol Biofeedback* 2020;45(3):109–129. doi:10.1007/s10484-020-09466-z | ✓ |
-| Zaccaro2018 | Zaccaro A, et al. How breath-control can change your life: a systematic review on psycho-physiological correlates of slow breathing. *Front Hum Neurosci* 2018;12:353. doi:10.3389/fnhum.2018.00353 | ◐ |
-| Laukkanen2015 | Laukkanen T, Khan H, Zaccardi F, Laukkanen JA. Association between sauna bathing and fatal cardiovascular and all-cause mortality events. *JAMA Intern Med* 2015;175(4):542–548. doi:10.1001/jamainternmed.2014.8187 | ◐ |
-| Estruch2018 | Estruch R, et al. Primary prevention of cardiovascular disease with a Mediterranean diet supplemented with extra-virgin olive oil or nuts (PREDIMED, republished). *N Engl J Med* 2018;378:e34. doi:10.1056/NEJMoa1800389 | ◐ |
-| SmithSpangler2012 | Smith-Spangler C, et al. Are organic foods safer or healthier than conventional alternatives? A systematic review. *Ann Intern Med* 2012;157(5):348–366. doi:10.7326/0003-4819-157-5-201209040-00007 | ◐ |
+| Zaccaro2018 | Zaccaro A, et al. How breath-control can change your life: a systematic review on psycho-physiological correlates of slow breathing. *Front Hum Neurosci* 2018;12:353. doi:10.3389/fnhum.2018.00353 | ✓ |
+| Laukkanen2015 | Laukkanen T, Khan H, Zaccardi F, Laukkanen JA. Association between sauna bathing and fatal cardiovascular and all-cause mortality events. *JAMA Intern Med* 2015;175(4):542–548. doi:10.1001/jamainternmed.2014.8187 | ✓ |
+| Estruch2018 | Estruch R, et al. Primary prevention of cardiovascular disease with a Mediterranean diet supplemented with extra-virgin olive oil or nuts (PREDIMED, republished). *N Engl J Med* 2018;378:e34. doi:10.1056/NEJMoa1800389 | ✓ |
+| SmithSpangler2012 | Smith-Spangler C, et al. Are organic foods safer or healthier than conventional alternatives? A systematic review. *Ann Intern Med* 2012;157(5):348–366. doi:10.7326/0003-4819-157-5-201209040-00007 | ✓ |
 | NHMRC2015 | National Health and Medical Research Council. *NHMRC Information Paper: Evidence on the effectiveness of homeopathy for treating health conditions.* Canberra, 2015 | ◐ |
-| Hrobjartsson2010 | Hróbjartsson A, Gøtzsche PC. Placebo interventions for all clinical conditions. *Cochrane Database Syst Rev* 2010;(1):CD003974. doi:10.1002/14651858.CD003974.pub3 | ◐ |
+| Hrobjartsson2010 | Hróbjartsson A, Gøtzsche PC. Placebo interventions for all clinical conditions. *Cochrane Database Syst Rev* 2010;(1):CD003974. doi:10.1002/14651858.CD003974.pub3 | ✓ |
 
 ## Reliability of traditional diagnostic methods
 
@@ -122,7 +122,7 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 
 | Key | Reference | Status |
 |---|---|---|
-| Guyatt2008 | Guyatt GH, et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. *BMJ* 2008;336(7650):924–926. doi:10.1136/bmj.39489.470347.AD | ◐ |
+| Guyatt2008 | Guyatt GH, et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. *BMJ* 2008;336(7650):924–926. doi:10.1136/bmj.39489.470347.AD | ✓ |
 | Kravitz2014 | Kravitz RL, Duan N, eds. *Design and Implementation of N-of-1 Trials: A User's Guide.* AHRQ Publication No. 13(14)-EHC122-EF, 2014 | ◐ |
 
 ## Regulation
