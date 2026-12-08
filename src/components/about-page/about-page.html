@@ -1,0 +1,32 @@
+<div class="min-h-[calc(100vh-8rem)] bg-[var(--boba-bg)] text-slate-900 dark:text-slate-100 py-16 px-4 sm:px-6">
+  <div class="max-w-2xl mx-auto space-y-8">
+    <h1 class="text-3xl font-extrabold tracking-tight">How physio works</h1>
+
+    <section>
+      <h2 class="text-lg font-bold mb-2">Four layers</h2>
+      <ol class="list-decimal pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+        <li><strong>Sensors</strong> on an open hub (load cells, ECG, PPG, temperature) stream samples over USB or Bluetooth.</li>
+        <li><strong>Deterministic scripts</strong> calibrate, filter and compute measures, each with its quality and provenance.</li>
+        <li><strong>Playbooks</strong> turn measures into findings, each citing its evidence and grading its certainty.</li>
+        <li><strong>The LLM</strong> explains the findings and reasons about what no playbook covers, labelled as exploratory.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="text-lg font-bold mb-2">The evidence rules</h2>
+      <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+        <li>No claim without a citation.</li>
+        <li>Measures before meaning: a method needs published reliability, an interpretation published validity.</li>
+        <li>Every claim carries a certainty grade; association is not causation.</li>
+        <li>A practice is in scope by its evidence, not its tradition.</li>
+        <li>Changes smaller than the measurement error are reported as no detectable change.</li>
+        <li>Citations are checked by machine; unknown ones are removed.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="text-lg font-bold mb-2">Your data</h2>
+      <p class="text-slate-700 dark:text-slate-300">Everything stays on this device. Nothing is sent anywhere unless you choose an online model and allow it.</p>
+    </section>
+  </div>
+</div>

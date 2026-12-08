@@ -10,8 +10,32 @@ deterministic processing core, evidence-cited playbooks, and an LLM that
 interprets under strict rules. It is a general-wellness and learning tool,
 **not a medical device**. Start with [docs/conops.md](docs/conops.md).
 
-The repo is at the proposal stage: the docs in `docs/` are the spec. Code
-arrives from milestone M0 in [docs/architecture.md](docs/architecture.md#11-delivery-plan).
+The docs in `docs/` are the spec. Work is tracked as GitHub issues in
+milestones M0–M6 ([delivery plan](docs/architecture.md#11-delivery-plan)).
+
+## Layout
+
+- `src/boba/`: vendored Boba core (router, store, base component). Fix bugs
+  upstream in `sholtomaud/boba` where practical.
+- `src/core/`: the pure physio core (DSP, calibration, measures, stats,
+  playbooks, evidence). No DOM, network, clock or randomness.
+- `src/device/`, `src/storage/`, `src/assistant/`: the only layers allowed to
+  touch hardware, storage and LLM providers respectively.
+- `src/components/`: light-DOM custom elements, one folder each.
+- `scripts/`: Node CLI scripts, run without a build.
+
+`npm run arch` enforces these boundaries.
+
+## Before pushing
+
+Requires Node.js 26+.
+
+```bash
+npm ci
+npm run typecheck && npm run lint && npm run arch
+npm test
+npx playwright test
+```
 
 ## The evidence rules (non-negotiable)
 
