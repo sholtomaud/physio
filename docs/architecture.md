@@ -94,6 +94,7 @@ reference data.
 | `measures/hrv` | RMSSD, SDNN, pNN50, frequency domain | [TaskForce1996, Shaffer2017]; ectopic/artefact correction rules |
 | `calibration/loadcell` | Two- or multi-point calibration with known masses; linearity, creep and drift checks; temperature note | HX711 datasheet; test masses traceable to a kitchen scale check |
 | `measures/force` | Peak force, rate of force development, impulse; critical-force fit from a 4-min all-out test (mean of last 6 contractions) | [Giles2021, Balas2024] |
+| `rig/statics` | Strap rig: whole-body centre of mass from support reactions, segment mass from the shift when a segment moves, passive stiffness from torque against angle; first-order error budget | Reaction-board method [Pataky2003] |
 | `measures/grip` | Best of 3 per hand, CV, asymmetry; norm lookup | [Roberts2011, Leong2015] |
 | `quality/*` | Signal-quality index per recording (SNR, clipping, flat-line, motion, beat plausibility); every measure carries `quality ∈ [0,1]` | Rules from the method references above |
 | `stats/sdc` | Smallest detectable change from SEM (E7) | Reliability papers per measure |

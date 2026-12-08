@@ -11,7 +11,7 @@ located and read. ◐ = not yet machine-checked. CI fails on any DOI that does
 not resolve or does not match (requirement EV-4), and a playbook may cite only
 ✓ entries.
 
-70 of 71 references are ✓.
+70 of 72 references are ✓.
 
 ## Open and low-cost medical hardware (prior art)
 
@@ -143,3 +143,9 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 |---|---|---|
 | Warburton2011 | Warburton DER, Jamnik VK, Bredin SSD, Gledhill N. The Physical Activity Readiness Questionnaire for Everyone (PAR-Q+) and Electronic Physical Activity Readiness Medical Examination (ePARmed-X+). *Health Fit J Can* 2011;4(2):3–17. doi:10.14288/hfjc.v4i2.103 | ✓ (checked on the journal's page (UBC Library); the DOI is not a Crossref DOI, so it is kept in the citation, not checked by check-dois) |
 | PARQplus2024 | PAR-Q+ Collaboration. The Physical Activity Readiness Questionnaire for Everyone (PAR-Q+), version 01-11-2024. Clearance is valid for at most 12 months and ends if health changes; the entire questionnaire must be used with no changes. https://eparmedx.com | ✓ (form text checked on a public copy of the 01-11-2024 version; the URL is the one the form itself gives) |
+
+## Biomechanics
+
+| Key | Reference | Status |
+|---|---|---|
+| Pataky2003 | Pataky TC, Zatsiorsky VM, Challis JH. A simple method to determine body segment masses in vivo: reliability, accuracy and sensitivity analysis. *Clin Biomech* 2003;18(4):364–368. doi:10.1016/S0268-0033(03)00015-9 | ◐ (title, authors and DOI from the Penn State research portal; awaiting check-dois) |
