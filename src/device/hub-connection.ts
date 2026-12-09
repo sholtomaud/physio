@@ -15,6 +15,8 @@ import {
 } from '../core/calibration/loadcell.ts';
 import { latestCalibration } from '../storage/calibrations.ts';
 import { SerialHub, serialSupported } from './serial.ts';
+import { BleHub, bluetoothSupported } from './ble.ts';
+import type { Transport } from '../core/safety/isolation.ts';
 
 export class HubConnection extends EventTarget {
   session: SessionState = emptySession();
@@ -23,24 +25,32 @@ export class HubConnection extends EventTarget {
   /** Latest calibration per channel of the connected hub. */
   calibrations = new Map<number, LoadCellCalibration>();
 
-  #hub = new SerialHub(
-    (events) => this.#receive(events),
-    (error) => {
-      this.connected = false;
-      this.message = error ? `Disconnected: ${error.message}` : 'Disconnected.';
-      this.#changed();
-    }
-  );
+  #onClose = (error?: Error) => {
+    this.connected = false;
+    this.message = error ? `Disconnected: ${error.message}` : 'Disconnected.';
+    this.#changed();
+  };
+  #transports = {
+    usb: new SerialHub((events) => this.#receive(events), this.#onClose),
+    ble: new BleHub((events) => this.#receive(events), this.#onClose),
+  };
+  #active: Transport = 'usb';
 
+  /** USB (Web Serial) is available. */
   get supported(): boolean {
     return serialSupported();
   }
 
-  async connect(): Promise<void> {
-    this.session = emptySession('usb');
+  get bluetoothSupported(): boolean {
+    return bluetoothSupported();
+  }
+
+  async connect(transport: Transport = 'usb'): Promise<void> {
+    this.session = emptySession(transport);
     this.calibrations.clear();
+    this.#active = transport;
     try {
-      await this.#hub.connect();
+      await this.#transports[transport].connect();
       this.connected = true;
       this.message = 'Connected. Waiting for the hub’s manifest…';
     } catch (error) {
@@ -50,7 +60,7 @@ export class HubConnection extends EventTarget {
   }
 
   disconnect(): Promise<void> {
-    return this.#hub.disconnect();
+    return this.#transports[this.#active].disconnect();
   }
 
   setCalibration(cal: LoadCellCalibration) {
