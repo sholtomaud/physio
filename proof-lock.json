@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "d898dbaf7419be7c6f88c0c224116b22c56feada6153fafbb113c91013ffeef1",
+  "rootSha256": "b3399e79909850eae32fcb72d5fd9d742ee38f22a015db0d5530e3d049461653",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -49,9 +49,19 @@
       "sha256": "a220c1fa9d2a6041722c8ed725f5f7b13d80cd0571199ac2712d063af9f4dd02"
     },
     {
+      "path": "e2e/bluetooth.spec.js",
+      "zone": "tests",
+      "sha256": "845da438ff4997521666a697beaa2d077363d4066e3375a467c9fbfd5983dc1b"
+    },
+    {
       "path": "e2e/calibration.spec.js",
       "zone": "tests",
       "sha256": "5ec33e23e26cb3b8b439733e6c19044a8edf81de7ae31a31d13de7b50de7ed21"
+    },
+    {
+      "path": "e2e/checkin.spec.js",
+      "zone": "tests",
+      "sha256": "a096af3e27a85d140cd105cf7ec4f3aacd2680f0b4001efe0c814a94abf5fd1a"
     },
     {
       "path": "e2e/critical-force.spec.js",
@@ -67,6 +77,16 @@
       "path": "e2e/hub.spec.js",
       "zone": "tests",
       "sha256": "bcfbd36f2279974d8f398269d32d5f73d7d87871169e05f4e05e6e303c08f743"
+    },
+    {
+      "path": "e2e/isolation.spec.js",
+      "zone": "tests",
+      "sha256": "0a08aaca04dc280e7d672f3a5b7b0b65363888830e0b6c3be15ce832c2031ec4"
+    },
+    {
+      "path": "e2e/isometric.spec.js",
+      "zone": "tests",
+      "sha256": "897935aaf6b23a23e5e2ca6bc70098e88e618ec241fb31efc988371d41db4c19"
     },
     {
       "path": "e2e/screening.spec.js",
@@ -119,9 +139,14 @@
       "sha256": "cc445c2b466de42abe6cf666c51f3f314961c5f80c41592ab1038213993af5f6"
     },
     {
+      "path": "scripts/build-guide-ecg.test.ts",
+      "zone": "tests",
+      "sha256": "3265ac28be49139d01ce49769275c67ae674c2d38758a76d0b1c74ef784a73a5"
+    },
+    {
       "path": "scripts/build-guide.test.ts",
       "zone": "tests",
-      "sha256": "1fe2d4c3beb52840e90ca8bf3de7431c107224a86852b42f0b92aae765bf7535"
+      "sha256": "adda1a8ab7fc43c20a9469770d7b19623a927c04bdea8fc9d30aa8aa8930b230"
     },
     {
       "path": "scripts/evidence-retry.test.ts",
@@ -137,6 +162,16 @@
       "path": "scripts/evidence.ts",
       "zone": "harness",
       "sha256": "06f8a3bcc331dc33ab1ec523af908afcc46543a1353f5e386ae045e5b2b47f4c"
+    },
+    {
+      "path": "scripts/firmware.test.ts",
+      "zone": "tests",
+      "sha256": "029ea02da2ab275f5dd160632f3cf4f02325fca5ac09581a592c9cf3cb8624f7"
+    },
+    {
+      "path": "scripts/hub-sim-ecg.test.ts",
+      "zone": "tests",
+      "sha256": "dcb9665d0449e2e0b9768a5c5cfcc308323340a5750c650768640bb972e7657e"
     },
     {
       "path": "scripts/hub-sim.test.ts",
@@ -156,7 +191,7 @@
     {
       "path": "scripts/protocol-doc.test.ts",
       "zone": "tests",
-      "sha256": "6cd32839e391551ae0ba56717d512cf81b552229f79284ba6a4508aebfcf7cc4"
+      "sha256": "3181b2dcb09f6d58a679a6c05602ed73fb55981294a5300777e2f65a037efb43"
     },
     {
       "path": "src/boba/router/router.test.ts",
@@ -172,6 +207,11 @@
       "path": "src/core/calibration/loadcell.test.ts",
       "zone": "tests",
       "sha256": "ddadc522441da62041341868f07c559b0de4f65560388f62a4aad710e310182c"
+    },
+    {
+      "path": "src/core/checkin/checkin.test.ts",
+      "zone": "tests",
+      "sha256": "b3ef2d43f5c22ec5f8243b767443306ed8770cbc818f517633239fc16e537cfb"
     },
     {
       "path": "src/core/dsp/filters.test.ts",
@@ -244,6 +284,16 @@
       "sha256": "c5c06b7af2117297d57911150bcc59e86805e6a3b40640ea58e90f664d82ec51"
     },
     {
+      "path": "src/core/measures/hrv.test.ts",
+      "zone": "tests",
+      "sha256": "656f2188e551548c98605264da4ae7cddffa606052dd7e6f214704ed2101112e"
+    },
+    {
+      "path": "src/core/measures/isometric.test.ts",
+      "zone": "tests",
+      "sha256": "433eb6f005ecd68f3c19b3f2816f2e5d0bebb65371601f1dc899826ddd68c148"
+    },
+    {
       "path": "src/core/protocol/codec.test.ts",
       "zone": "tests",
       "sha256": "461e41d40d4e5d4a2818bb90087d755c8560310399f7c17aaca8cbaddf8fc9c1"
@@ -254,9 +304,19 @@
       "sha256": "55fcc8ebf8ab8a545ea00cac1427cae9ad2244695a45b2fd443601720b68a26d"
     },
     {
+      "path": "src/core/protocol/heart-rate.test.ts",
+      "zone": "tests",
+      "sha256": "98aa0b6b304fcef3cedc6bfbb2910e4e03182503334bf1911376321d7f291b41"
+    },
+    {
       "path": "src/core/protocol/manifest.test.ts",
       "zone": "tests",
       "sha256": "797709c388e50e5799b5e868afc4de772e21824eea3ee6160817648e99254e8d"
+    },
+    {
+      "path": "src/core/protocol/session-isolation.test.ts",
+      "zone": "tests",
+      "sha256": "8ad5e16128c0e17257a9d60191dda37c62186e5b343961a6d1d3958e78669f70"
     },
     {
       "path": "src/core/protocol/session.test.ts",
@@ -267,6 +327,21 @@
       "path": "src/core/protocol/simulate.test.ts",
       "zone": "tests",
       "sha256": "c4ffe796a7fab81bb12488120ef4c1203b47cd54e4d06c78a5cd2b7a6c78bd4d"
+    },
+    {
+      "path": "src/core/quality/sqi.test.ts",
+      "zone": "tests",
+      "sha256": "b81e86230b3c583f72e468913dfe2dbe588359dd965e9a6e97f917b663242905"
+    },
+    {
+      "path": "src/core/rig/statics.test.ts",
+      "zone": "tests",
+      "sha256": "c9712328a236322f54deb94bf8b5cb58b0bc1d52529f556f7e22f8362be20ac2"
+    },
+    {
+      "path": "src/core/safety/isolation.test.ts",
+      "zone": "tests",
+      "sha256": "2ca7d6e4d0a6a268b8a8e6f430814671f2031d7ad66febd96c2778f4070c49cf"
     },
     {
       "path": "src/core/safety/screening.test.ts",

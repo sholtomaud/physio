@@ -3,7 +3,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const guide = fs.readFileSync('hardware/load-cell-hub/README.md', 'utf8');
-const firmware = fs.readFileSync('firmware/hub/hub.ino', 'utf8');
+// The hub firmware's sources (ESP-IDF, firmware/hub/main), as one string.
+const firmwareSource = () =>
+  fs
+    .readdirSync('firmware/hub/main')
+    .filter((f) => /\.[ch]$/.test(f))
+    .sort()
+    .map((f) => fs.readFileSync(`firmware/hub/main/${f}`, 'utf8'))
+    .join('\n');
+const firmware = firmwareSource();
 
 test('the build guide names the GPIO pins the firmware uses (#14)', () => {
   const pin = (name: string) =>

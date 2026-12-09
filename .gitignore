@@ -17,3 +17,10 @@ test-results/
 Thumbs.db
 *.log
 .cache/
+
+# Firmware build output (make firmware)
+firmware/hub/build/
+firmware/hub/build-host/
+firmware/hub/sdkconfig
+firmware/hub/sdkconfig.old
+firmware/hub/managed_components/

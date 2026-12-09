@@ -1,0 +1,14 @@
+# physio hub: ESP32-S3 DevKitC-1 (4 MB flash or more; two 1.9 MB app slots for OTA, #69).
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+# The same source gives the same bytes: no build paths, dates or git state.
+CONFIG_APP_REPRODUCIBLE_BUILD=y
+CONFIG_APP_COMPILE_TIME_DATE=n
+# Data goes out on the native USB (USB Serial/JTAG); logs on UART0, the
+# DevKit's other USB port, so they never mix with frames.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+# 1 ms ticks for the sampling loop.
+CONFIG_FREERTOS_HZ=1000
