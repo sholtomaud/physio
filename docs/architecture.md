@@ -107,12 +107,24 @@ reference data.
 
 ## 5. Playbooks
 
-A playbook (YAML or JSON, schema-validated) maps measures to statements. It
+A playbook maps measures to statements. It
 is the LLM's "script" for interpretation (example in
 [evidence standard §3](evidence-standard.md#3-how-a-playbook-uses-it)). The
 engine is deterministic: given measures and a playbook version, it returns
 the same **findings**, each with `{ statement, cite[], certainty, kind:
 association|causal|screening, caveats[] }`.
+
+Playbooks are JSON files in [`playbooks/`](../playbooks/README.md), checked
+against [`evidence/schemas/playbook.schema.json`](../evidence/schemas/playbook.schema.json)
+(JSON rather than YAML, so no parser dependency). A rule's condition is
+data, `{ fact, op, value }` or `all`/`any` of those, never an expression
+evaluated as code. The engine (`src/core/playbooks/engine.ts`) works out
+the facts: the measure's `value` and `quality`, `z` and `percentile`
+against the playbook's normative group, `context.<name>`, and
+`<measure>.value` for other measures. A finding that compares with a norm
+taken on another instrument carries the playbook's E5 caveat automatically
+(EV-6). `npm test` fails a playbook whose rules cite a key that is not in
+the evidence store (EV-2).
 
 Playbooks planned for v1: `baseline`, `grip-strength`, `resting-hr-hrv`,
 `daily-readiness` (personal baseline trends), `climbing-finger-strength`,

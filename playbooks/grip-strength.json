@@ -1,0 +1,70 @@
+{
+  "id": "grip-strength",
+  "version": "1.0.0",
+  "title": "Grip strength",
+  "measure": "grip-strength",
+  "requires": { "quality": 0.8, "context": ["sex"] },
+  "norms": {
+    "cite": ["CruzJentoft2019"],
+    "instrument": "Jamar hand dynamometer",
+    "instrumentCaveat": {
+      "text": "This was measured on physio's load-cell rig, not the hand dynamometer used in the studies the cut-off comes from, and the rig has not been compared with one. Treat the comparison as approximate.",
+      "cite": ["Roberts2011"]
+    }
+  },
+  "rules": [
+    {
+      "id": "low-strength-men",
+      "when": {
+        "all": [
+          { "fact": "context.sex", "op": "==", "value": "male" },
+          { "fact": "value", "op": "<", "value": 27 }
+        ]
+      },
+      "say": "Your grip is below 27 kg, the EWGSOP2 cut-off for low muscle strength in men. In that consensus, low grip strength makes sarcopenia probable and is a reason for further assessment; it is not a diagnosis.",
+      "cite": ["CruzJentoft2019"],
+      "certainty": "screening",
+      "kind": "screening",
+      "norm": true
+    },
+    {
+      "id": "low-strength-women",
+      "when": {
+        "all": [
+          { "fact": "context.sex", "op": "==", "value": "female" },
+          { "fact": "value", "op": "<", "value": 16 }
+        ]
+      },
+      "say": "Your grip is below 16 kg, the EWGSOP2 cut-off for low muscle strength in women. In that consensus, low grip strength makes sarcopenia probable and is a reason for further assessment; it is not a diagnosis.",
+      "cite": ["CruzJentoft2019"],
+      "certainty": "screening",
+      "kind": "screening",
+      "norm": true
+    },
+    {
+      "id": "low-strength-mortality",
+      "when": {
+        "any": [
+          {
+            "all": [
+              { "fact": "context.sex", "op": "==", "value": "male" },
+              { "fact": "value", "op": "<", "value": 27 }
+            ]
+          },
+          {
+            "all": [
+              { "fact": "context.sex", "op": "==", "value": "female" },
+              { "fact": "value", "op": "<", "value": 16 }
+            ]
+          }
+        ]
+      },
+      "say": "In large cohorts, lower grip strength is associated with higher all-cause and cardiovascular mortality. This is an association: it does not show that getting stronger changes that risk.",
+      "cite": ["Leong2015", "CelisMorales2018"],
+      "certainty": "moderate",
+      "kind": "association",
+      "norm": true
+    }
+  ],
+  "remeasureAfterDays": 42
+}
