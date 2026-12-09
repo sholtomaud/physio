@@ -44,6 +44,10 @@ follow. It is the answer to "no fuzzy stuff".
   physio's own hardware inherits those numbers only once our sensor and
   algorithm have been compared with a reference and the result recorded;
   until then it can raise a hypothesis but not change a probability.
+  When the evidence leaves two candidates within a factor of 3 of each other
+  in posterior odds, the output says it cannot separate them and names the
+  test that would; a Bayes factor below 3 is "not worth more than a bare
+  mention" [Kass1995].
 
 ## 2. The evidence register
 
