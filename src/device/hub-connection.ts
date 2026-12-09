@@ -22,6 +22,8 @@ export class HubConnection extends EventTarget {
   session: SessionState = emptySession();
   connected = false;
   message = 'Not connected.';
+  /** The firmware version last installed from this app, to check on connect. */
+  installedFirmware: string | undefined;
   /** Latest calibration per channel of the connected hub. */
   calibrations = new Map<number, LoadCellCalibration>();
 
@@ -56,6 +58,12 @@ export class HubConnection extends EventTarget {
     } catch (error) {
       this.message = `Could not connect: ${(error as Error).message}`;
     }
+    this.#changed();
+  }
+
+  /** Records what was installed so the next manifest can be checked (#68). */
+  expectFirmware(version: string) {
+    this.installedFirmware = version;
     this.#changed();
   }
 

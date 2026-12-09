@@ -33,5 +33,8 @@
     "typescript": "^7.0.2",
     "vite": "^8.1.6"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "esptool-js": "0.7.1"
+  }
 }

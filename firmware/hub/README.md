@@ -46,16 +46,15 @@ docker run --rm -it -v "$PWD/firmware/hub:/project" -w /project \
 Read [§2.3 of the build guide](../../hardware/load-cell-hub/README.md#23-isolation)
 before turning `HUB_ISOLATED_USB` on: it is a statement about your wiring.
 
-## Flash
+## Install
 
-Flashing from the app over Web Serial is [#68](https://github.com/sholtomaud/physio/issues/68).
-Until then, with `esptool` on the computer the hub is plugged into:
+`make firmware` also collects what to install in `build/release/`: the four
+images, `flash_args` and `SHA256SUMS`. CI uploads the same folder as the
+`hub-firmware` artifact. Install it from the app's Hub page
+([build guide §7](../../hardware/load-cell-hub/README.md#7-install-or-recover-the-firmware)),
+or with `esptool` on the computer the hub is plugged into:
 
 ```sh
-cd firmware/hub/build
+cd firmware/hub/build/release
 python -m esptool --chip esp32s3 write-flash @flash_args
 ```
-
-Hold **BOOT** and tap **RESET** if the chip does not enter its bootloader.
-Then open the app's Hub page and connect: the manifest shows the firmware
-version (`PROJECT_VER` in `CMakeLists.txt`).

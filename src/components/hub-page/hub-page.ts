@@ -1,15 +1,24 @@
 import { BaseComponent } from '../../boba/base-component.ts';
 import type { DecodedEvent } from '../../core/protocol/codec.ts';
 import { hubConnection } from '../../device/hub-connection.ts';
+import {
+  checkBundle,
+  type BundleFile,
+  type FlashPlan,
+} from '../../core/firmware/bundle.ts';
 import type { CalibrationWizardComponent } from '../calibration-wizard/calibration-wizard.ts';
 import '../calibration-wizard/calibration-wizard.ts';
 import template from './hub-page.html?raw';
 import style from './hub-page.css?raw';
 
+const flasher = () => import('../../device/flasher.ts');
+
 export class HubPageComponent extends BaseComponent {
   static tagName = 'hub-page';
 
   #frame = 0;
+  #plan: FlashPlan | undefined;
+  #installing = false;
   #onChange = () => this.#scheduleRender();
   #onEvents = (event: Event) => {
     this.#wizard.manifest = hubConnection.session.manifest;
@@ -52,9 +61,108 @@ export class HubPageComponent extends BaseComponent {
       '[data-disconnect]',
       () => void hubConnection.disconnect()
     );
+    this.delegate('change', '[data-firmware-files]', (event) => {
+      const input = event.target as HTMLInputElement;
+      void this.#checkFiles(Array.from(input.files ?? []));
+    });
+    this.delegate('click', '[data-install]', () => void this.#install());
+    // The installer (esptool-js) loads on its own, after the page, and once
+    // loaded the service worker keeps it for offline use (PL-1).
+    if (hubConnection.supported) void flasher().then((m) => m.preloadFlasher());
     this.addEventListener('calibration', (event) =>
       hubConnection.setCalibration((event as CustomEvent).detail)
     );
+  }
+
+  async #checkFiles(chosen: File[]) {
+    this.#plan = undefined;
+    this.#renderInstall([], '');
+    if (chosen.length === 0) return;
+    const files: BundleFile[] = await Promise.all(
+      chosen.map(async (f) => ({
+        name: f.name,
+        bytes: new Uint8Array(await f.arrayBuffer()),
+      }))
+    );
+    const sha256 = async (bytes: Uint8Array) =>
+      Array.from(
+        new Uint8Array(
+          await crypto.subtle.digest(
+            'SHA-256',
+            bytes as Uint8Array<ArrayBuffer>
+          )
+        ),
+        (b) => b.toString(16).padStart(2, '0')
+      ).join('');
+    const result = await checkBundle(files, sha256);
+    if (!result.ok) {
+      this.#renderInstall(result.problems, '');
+      return;
+    }
+    this.#plan = result.plan;
+    this.#renderInstall(
+      [],
+      `Firmware ${result.plan.version} checked: ${result.plan.images.length} images match SHA256SUMS.`
+    );
+  }
+
+  #renderInstall(problems: string[], ready: string) {
+    this.#el('[data-firmware-problems]').replaceChildren(
+      ...problems.map((p) => {
+        const li = document.createElement('li');
+        li.textContent = p;
+        return li;
+      })
+    );
+    const readyEl = this.#el('[data-firmware-ready]');
+    readyEl.textContent = ready;
+    readyEl.hidden = ready === '';
+    this.#el<HTMLButtonElement>('[data-install]').disabled =
+      !this.#plan || this.#installing || !hubConnection.supported;
+  }
+
+  async #install() {
+    const plan = this.#plan;
+    if (!plan || this.#installing) return;
+    this.#installing = true;
+    this.#renderInstall(
+      [],
+      this.#el('[data-firmware-ready]').textContent ?? ''
+    );
+    const state = this.#el('[data-install-state]');
+    const progress = this.#el<HTMLProgressElement>('[data-install-progress]');
+    const log = this.#el('[data-install-log]');
+    log.textContent = '';
+    log.hidden = false;
+    progress.value = 0;
+    progress.hidden = false;
+    state.textContent = 'Connecting to the hub’s bootloader…';
+    try {
+      // The port can only be open once: let go of a USB hub connection first.
+      if (hubConnection.connected) await hubConnection.disconnect();
+      const { installFirmware } = await flasher();
+      await installFirmware(
+        plan,
+        ({ file, fraction }) => {
+          progress.value = fraction;
+          state.textContent = `Writing ${file}… ${Math.round(fraction * 100)}%`;
+        },
+        (line) => {
+          log.textContent += line.endsWith('\n') ? line : `${line}\n`;
+        }
+      );
+      progress.value = 1;
+      hubConnection.expectFirmware(plan.version);
+      state.textContent = `Installed firmware ${plan.version}, and the flash matches what was written. The hub restarted: connect it to check its version.`;
+    } catch (error) {
+      state.textContent = `Install failed: ${(error as Error).message}. Nothing is lost: put the hub in download mode (below) and try again.`;
+    } finally {
+      this.#installing = false;
+      this.#renderInstall(
+        [],
+        this.#el('[data-firmware-ready]').textContent ?? ''
+      );
+    }
   }
 
   connected() {
@@ -97,6 +205,18 @@ export class HubPageComponent extends BaseComponent {
     };
     field('hub', s.manifest?.hub ?? '');
     field('firmware', s.manifest?.firmware ?? '');
+    const expected = hubConnection.installedFirmware;
+    const check = this.#el('[data-firmware-check]');
+    check.textContent =
+      !expected || !s.manifest
+        ? ''
+        : s.manifest.firmware === expected
+          ? '(matches what was installed)'
+          : `(expected ${expected} from the install: install it again)`;
+    check.className =
+      expected && s.manifest && s.manifest.firmware !== expected
+        ? 'ml-2 text-red-700 dark:text-red-400'
+        : 'ml-2 text-teal-800 dark:text-teal-300';
     field('transport', s.transport === 'ble' ? 'Bluetooth' : 'USB');
     field(
       'isolation',

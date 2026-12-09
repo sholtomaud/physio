@@ -173,3 +173,34 @@ The procedure and its limits are in the
 Add photos of your build here (`hardware/load-cell-hub/photos/`), with the
 RATE jumper and the cell's wire colours visible, so the next builder can
 check theirs.
+
+## 7. Install or recover the firmware
+
+The app installs the [hub firmware](../../firmware/hub/README.md) over USB,
+with no Arduino IDE or command-line tools. This needs Web Serial: desktop
+Chrome or Edge. Firefox has Web Serial from version 151, but the installer
+has only been tested in Chromium; Safari cannot do it.
+
+1. Get the firmware folder: build it with `make firmware`
+   (`firmware/hub/build/release/`), or download the `hub-firmware` artifact
+   from a CI run.
+2. Plug the hub into the computer (through the USB isolator if it has one,
+   §2.3) and open the app's **Hub** page.
+3. Under **Install firmware**, choose every file in the folder. The app
+   checks each image against `SHA256SUMS`, checks that the app image is
+   physio-hub for the ESP32-S3, and shows the version. Anything that does not
+   match is refused before a byte is written.
+4. Press **Install firmware** and pick the hub's port. The app resets the
+   chip into its ROM bootloader, writes the bootloader, partition table, OTA
+   data and app, reads back each image's MD5 from flash, and restarts the
+   hub.
+5. Press **Connect a hub**. The Firmware row says whether the hub reports
+   the version that was installed.
+
+**Recovery.** If the hub will not start or the app cannot reach its
+bootloader, hold **BOOT**, press and release **RESET**, release **BOOT**,
+and install again. The ROM download mode is in the chip's mask ROM, so no
+firmware, however broken, can stop it. The Hub page repeats these steps.
+
+Installing works offline once the Hub page has been opened online: the app
+keeps the installer for later.

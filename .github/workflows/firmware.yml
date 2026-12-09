@@ -54,13 +54,7 @@ jobs:
             if [ "$a" != "$b" ]; then echo "::error::$f is not reproducible ($a vs $b)"; exit 1; fi
           done
       - name: Collect the images
-        run: |
-          mkdir -p hub-firmware
-          cd firmware/hub/build
-          cp bootloader/bootloader.bin partition_table/partition-table.bin \
-            ota_data_initial.bin physio-hub.bin ../../../hub-firmware/
-          sed 's#[a-z_]*/##' flash_args > ../../../hub-firmware/flash_args
-          cd ../../../hub-firmware && sha256sum *.bin > SHA256SUMS
+        run: sh firmware/hub/release.sh firmware/hub/build hub-firmware
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: hub-firmware

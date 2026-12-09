@@ -68,8 +68,8 @@ build: start ## Production build into dist/
 # Hub firmware (ESP-IDF), in Espressif's pinned image
 # --------------------------------------------------
 
-firmware: start ## Build the hub firmware into firmware/hub/build/ and print its SHA-256
-	$(RUN_IDF) sh -c 'idf.py build >/dev/null && sha256sum build/bootloader/bootloader.bin build/partition_table/partition-table.bin build/ota_data_initial.bin build/physio-hub.bin'
+firmware: start ## Build the hub firmware; the files to install are in firmware/hub/build/release/
+	$(RUN_IDF) sh -c 'idf.py build >/dev/null && sh release.sh build build/release && cat build/release/SHA256SUMS'
 
 firmware-test: start ## Host-test the firmware's framing against the protocol's golden vector
 	$(RUN_IDF) sh -c 'mkdir -p build-host && cc -std=c11 -Wall -Wextra -Werror -Imain main/protocol.c test/host_test.c -o build-host/host_test && build-host/host_test'
