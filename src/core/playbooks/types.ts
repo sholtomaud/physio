@@ -25,6 +25,9 @@ export interface Rule {
   cite: string[];
   certainty: Certainty;
   kind: FindingKind;
+  /** Compares with a cut-off from the norms' source (EV-6), though it names
+   * no z or percentile. */
+  norm?: boolean;
 }
 
 /** A normative group: mean and SD of the measure on the norm's instrument. */
@@ -47,7 +50,8 @@ export interface Norms {
   /** E5: shown on every finding that compares with the norm on another
    * instrument. */
   instrumentCaveat: { text: string; cite: string[] };
-  strata: Stratum[];
+  /** Mean and SD by group, for z and percentile; absent for cut-offs only. */
+  strata?: Stratum[];
 }
 
 export interface Playbook {
@@ -98,4 +102,18 @@ export interface PlaybookResult {
   withheld: string[];
   /** The facts the rules were evaluated against, for the report. */
   facts: Record<string, FactValue>;
+}
+
+/** Playbooks run together, e.g. the Baseline (ConOps S1). */
+export interface PlaybookSet {
+  id: string;
+  version: string;
+  title: string;
+  includes: string[];
+}
+
+export interface SetResult {
+  set: string;
+  version: string;
+  results: PlaybookResult[];
 }

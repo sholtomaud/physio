@@ -14,6 +14,8 @@ import type {
   Playbook,
   PlaybookInput,
   PlaybookResult,
+  PlaybookSet,
+  SetResult,
   Stratum,
 } from './types.ts';
 
@@ -40,7 +42,7 @@ export function findStratum(
 ): Stratum | undefined {
   const sex = context.sex;
   const age = context.age;
-  return norms.strata.find(
+  return (norms.strata ?? []).find(
     (s) =>
       (s.sex === undefined || s.sex === sex) &&
       (s.ageMin === undefined ||
@@ -137,7 +139,9 @@ export function runPlaybook(
   if (playbook.norms) {
     const n = playbook.norms;
     const stratum = findStratum(n, input.context);
-    if (!stratum || stratum.sd <= 0)
+    if (!n.strata) {
+      // Cut-offs only: rules marked norm compare with them.
+    } else if (!stratum || stratum.sd <= 0)
       withheld.push(
         'No normative group matches this person, so no norm comparison.'
       );
@@ -160,7 +164,9 @@ export function runPlaybook(
   const findings: Finding[] = [];
   for (const rule of playbook.rules) {
     if (!holds(rule.when, facts)) continue;
-    const usesNorm = factsNamed(rule.when).some((f) => NORM_FACTS.has(f));
+    const usesNorm =
+      rule.norm === true ||
+      factsNamed(rule.when).some((f) => NORM_FACTS.has(f));
     findings.push({
       playbook: playbook.id,
       version: playbook.version,
@@ -179,4 +185,24 @@ export function runPlaybook(
     });
   }
   return result(withheld, facts, findings);
+}
+
+/** Runs each playbook of a set, in order, on the same input. */
+export function runSet(
+  set: PlaybookSet,
+  playbooks: ReadonlyMap<string, Playbook>,
+  input: PlaybookInput
+): SetResult {
+  return {
+    set: set.id,
+    version: set.version,
+    results: set.includes.map((id) => {
+      const pb = playbooks.get(id);
+      if (!pb)
+        throw new Error(
+          `playbook set ${set.id} includes unknown playbook ${id}`
+        );
+      return runPlaybook(pb, input);
+    }),
+  };
 }

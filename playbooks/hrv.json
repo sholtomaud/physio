@@ -1,0 +1,17 @@
+{
+  "id": "hrv",
+  "version": "1.0.0",
+  "title": "Heart rate variability",
+  "measure": "hrv",
+  "requires": { "quality": 0.5 },
+  "rules": [
+    {
+      "id": "trend-not-single-value",
+      "when": { "fact": "value", "op": ">", "value": 0 },
+      "say": "A single RMSSD value is not compared with population norms, which are weak. In endurance athletes, changes in RMSSD against a personal rolling baseline track how training is being absorbed, so physio reads it as a trend over days.",
+      "cite": ["Plews2013", "Shaffer2017"],
+      "certainty": "low",
+      "kind": "association"
+    }
+  ]
+}
