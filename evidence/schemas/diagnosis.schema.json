@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "physio diagnostic knowledge base: one presentation",
+  "description": "Pre-test probabilities and test accuracies for the diagnose engine (DX-1, DX-2, E10). Every number names the population it was measured in and cites a verified reference.",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "presentation",
+    "setting",
+    "findings",
+    "candidates",
+    "accuracy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "#/definitions/id" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "presentation": { "type": "string", "minLength": 1 },
+    "setting": {
+      "description": "Where these pre-test probabilities apply, e.g. adults attending primary care.",
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/finding" }
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/candidate" }
+    },
+    "accuracy": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/accuracy" }
+    }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "keys": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*$" }
+    },
+    "grade": {
+      "enum": [
+        "high",
+        "moderate-high",
+        "moderate",
+        "low-moderate",
+        "low",
+        "very-low"
+      ]
+    },
+    "probability": { "type": "number", "minimum": 0 },
+    "finding": {
+      "type": "object",
+      "required": ["id", "measure", "definition"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "measure": {
+          "description": "The register measure that observes it.",
+          "$ref": "#/definitions/id"
+        },
+        "definition": { "type": "string", "minLength": 1 }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "required": ["id", "name", "pretest", "confirmatoryTest"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "confirmatoryTest": { "type": "string", "minLength": 1 },
+        "pretest": {
+          "type": "object",
+          "required": ["p", "cite", "population", "certainty"],
+          "additionalProperties": false,
+          "properties": {
+            "p": { "$ref": "#/definitions/probability" },
+            "cite": { "$ref": "#/definitions/keys" },
+            "population": { "type": "string", "minLength": 1 },
+            "certainty": { "$ref": "#/definitions/grade" },
+            "note": { "type": "string" }
+          }
+        }
+      }
+    },
+    "accuracy": {
+      "type": "object",
+      "required": ["finding", "candidate", "cite", "population", "certainty"],
+      "additionalProperties": false,
+      "properties": {
+        "finding": { "$ref": "#/definitions/id" },
+        "candidate": { "$ref": "#/definitions/id" },
+        "sensitivity": { "$ref": "#/definitions/probability" },
+        "specificity": { "$ref": "#/definitions/probability" },
+        "lrPositive": { "type": "number", "minimum": 0 },
+        "lrNegative": { "type": "number", "minimum": 0 },
+        "reference": {
+          "description": "The reference standard the finding was compared with.",
+          "type": "string",
+          "minLength": 1
+        },
+        "cite": { "$ref": "#/definitions/keys" },
+        "population": { "type": "string", "minLength": 1 },
+        "certainty": { "$ref": "#/definitions/grade" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}
