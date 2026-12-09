@@ -259,7 +259,7 @@ export function hrv(input: HrvInput) {
 }
 
 /** Days since 1970-01-01 for a 'YYYY-MM-DD' date (proleptic Gregorian). */
-function dayNumber(iso: string): number {
+export function dayNumber(iso: string): number {
   const [y0, m, d] = iso.split('-').map(Number);
   const y = m <= 2 ? y0 - 1 : y0;
   const era = Math.floor(y / 400);

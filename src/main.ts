@@ -15,6 +15,8 @@ router.registerRoute({
   component: 'critical-force-page',
 });
 router.registerRoute({ path: '/isometric', component: 'isometric-page' });
+router.registerRoute({ path: '/hrv', component: 'hrv-page' });
+router.registerRoute({ path: '/check-in', component: 'checkin-page' });
 router.start();
 
 // Offline support (production builds only, so it never caches dev modules).

@@ -33,10 +33,19 @@ export class HubPageComponent extends BaseComponent {
       this.#el('[data-unsupported]').hidden = false;
       this.#el<HTMLButtonElement>('[data-connect]').disabled = true;
     }
+    if (!hubConnection.bluetoothSupported) {
+      this.#el('[data-no-bluetooth]').hidden = false;
+      this.#el<HTMLButtonElement>('[data-connect-ble]').disabled = true;
+    }
     this.delegate(
       'click',
       '[data-connect]',
-      () => void hubConnection.connect()
+      () => void hubConnection.connect('usb')
+    );
+    this.delegate(
+      'click',
+      '[data-connect-ble]',
+      () => void hubConnection.connect('ble')
     );
     this.delegate(
       'click',
@@ -74,6 +83,7 @@ export class HubPageComponent extends BaseComponent {
   #render() {
     const s = hubConnection.session;
     this.#el('[data-connect]').hidden = hubConnection.connected;
+    this.#el('[data-connect-ble]').hidden = hubConnection.connected;
     this.#el('[data-disconnect]').hidden = !hubConnection.connected;
     this.#el('[data-state]').textContent = hubConnection.message;
     const hasManifest =
@@ -87,6 +97,7 @@ export class HubPageComponent extends BaseComponent {
     };
     field('hub', s.manifest?.hub ?? '');
     field('firmware', s.manifest?.firmware ?? '');
+    field('transport', s.transport === 'ble' ? 'Bluetooth' : 'USB');
     field(
       'isolation',
       s.manifest

@@ -3,7 +3,7 @@
 // local store on this.
 
 const NAME = 'physio';
-const VERSION = 2;
+const VERSION = 3;
 
 export function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -16,6 +16,9 @@ export function openDb(): Promise<IDBDatabase> {
       // Version 2: pre-participation screening records (#27).
       if (!db.objectStoreNames.contains('screening'))
         db.createObjectStore('screening', { keyPath: 'completedAt' });
+      // Version 3: daily check-ins, one per local day (#20).
+      if (!db.objectStoreNames.contains('checkins'))
+        db.createObjectStore('checkins', { keyPath: 'day' });
     };
     request.onsuccess = () => {
       // Let a newer version of the app (another tab) upgrade the schema.

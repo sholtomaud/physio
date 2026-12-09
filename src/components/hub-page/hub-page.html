@@ -12,16 +12,34 @@
       class="rounded-md border border-amber-400 bg-amber-50 dark:bg-amber-950/40 p-4"
     >
       This browser cannot reach a USB hub. Web Serial works in desktop Chrome or
-      Edge. Bluetooth hubs are not supported yet.
+      Edge.
     </p>
 
-    <div class="flex items-center gap-3">
+    <p
+      data-no-bluetooth
+      hidden
+      role="note"
+      aria-label="Web Bluetooth"
+      class="rounded-md border border-amber-400 bg-amber-50 dark:bg-amber-950/40 p-4"
+    >
+      This browser cannot reach a Bluetooth hub. Web Bluetooth works in Chrome
+      and Edge on desktop and Android.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-3">
       <button
         type="button"
         data-connect
         class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold disabled:opacity-50"
       >
         Connect a hub
+      </button>
+      <button
+        type="button"
+        data-connect-ble
+        class="px-4 py-2 rounded-md border border-teal-700 text-teal-800 dark:text-teal-300 font-semibold disabled:opacity-50"
+      >
+        Connect over Bluetooth
       </button>
       <button
         type="button"
@@ -46,6 +64,8 @@
         <dd data-field="hub"></dd>
         <dt class="font-semibold">Firmware</dt>
         <dd data-field="firmware"></dd>
+        <dt class="font-semibold">Connection</dt>
+        <dd data-field="transport"></dd>
         <dt class="font-semibold">Isolation (declared)</dt>
         <dd data-field="isolation"></dd>
       </dl>

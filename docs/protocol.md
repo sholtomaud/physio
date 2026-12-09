@@ -19,9 +19,16 @@ document is fixed in the same change.
 
 - **USB:** a CDC serial port. Baud rate is ignored by native USB, and the app
   opens at 115200 for adapters that need one.
-- **BLE:** a custom GATT service whose notify characteristic carries the same
-  bytes in chunks of up to the negotiated MTU. Frames may span notifications.
-  The service UUIDs are fixed when #19 lands.
+- **BLE:** the Nordic UART Service, a widely used GATT service for a byte
+  stream (`src/device/ble.ts`). Service
+  `6e400001-b5a3-f393-e0a9-e50e24dcca9e`; the hub notifies on TX
+  `6e400003-…` with the same bytes in chunks of up to the negotiated MTU, and
+  the app writes to RX `6e400002-…`. Frames may span notifications. Over BLE
+  the isolation guard accepts electrode channels from a hub that declares
+  `battery` or `isolated-usb` (§4).
+- **Heart-rate straps** are not hubs: the app reads the standard Heart Rate
+  service (0x180D) and its RR intervals directly
+  (`src/core/protocol/heart-rate.ts`).
 - **Host to hub:** the single ASCII byte `M` asks the hub to send its
   manifest again. A hub must answer within one second. Other bytes are
   ignored.
