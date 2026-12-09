@@ -18,7 +18,12 @@
       "src/core/evidence/match.ts",
       "src/core/evidence/schema.ts",
       "evidence/schemas/references.schema.json",
-      "evidence/schemas/register.schema.json"
+      "evidence/schemas/register.schema.json",
+      ".github/workflows/qrs-validation.yml",
+      "scripts/mitdb.ts",
+      "src/core/dsp/match.ts",
+      "src/core/io/wfdb.ts",
+      "validation/qrs-floors.json"
     ],
     "testRoots": ["src", "scripts", "e2e"],
     "testFilePatterns": [".test.ts", ".spec.js"]

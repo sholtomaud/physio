@@ -90,6 +90,7 @@ reference data.
 |---|---|---|
 | `dsp/filters` | Band-pass, notch (50/60 Hz), baseline wander removal | Standard IIR designs; unit tests with synthetic signals |
 | `dsp/qrs` | R-peak detection | Pan–Tompkins [PanTompkins1985]; CI test on MIT-BIH records [Moody2001] via PhysioNet [Goldberger2000] with sensitivity/PPV floors |
+| `dsp/match`, `io/wfdb` | Beat-by-beat scoring (150 ms window); reading WFDB headers, format-212 signals and MIT annotations | Sealed with `scripts/mitdb.ts`, `validation/qrs-floors.json` and the `QRS validation` workflow by the proof lock, so the floors can only change with the `allow-harness-change` label |
 | `dsp/ppg` | Pulse peaks, perfusion index | [Allen2007]; cross-checked with NeuroKit2 outputs [Makowski2021] as a dev-time oracle |
 | `measures/hrv` | RMSSD, SDNN, pNN50, frequency domain | [TaskForce1996, Shaffer2017]; ectopic/artefact correction rules |
 | `calibration/loadcell` | Two- or multi-point calibration with known masses; linearity, creep and drift checks; temperature note | HX711 datasheet; test masses traceable to a kitchen scale check |

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "f3b2bd85f1003781df120183245d01f2c56fa70e936b100f7e16557347d176b9",
+  "rootSha256": "d898dbaf7419be7c6f88c0c224116b22c56feada6153fafbb113c91013ffeef1",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -29,6 +29,11 @@
       "sha256": "52d0e540661aad5a111f88977114017a455216630d961d3c0b1407e2110b1b46"
     },
     {
+      "path": ".github/workflows/qrs-validation.yml",
+      "zone": "harness",
+      "sha256": "85f674f4bb014fff37897c7e89a27ffe5e43ea0dda2dbc07b920c7024eb82b60"
+    },
+    {
       "path": ".oxlintrc.json",
       "zone": "harness",
       "sha256": "002cc1ce5d6adcc2c42c6a3794d659787fb43226c51c23ef06641512d41572b9"
@@ -42,6 +47,31 @@
       "path": "e2e/base-component.spec.js",
       "zone": "tests",
       "sha256": "a220c1fa9d2a6041722c8ed725f5f7b13d80cd0571199ac2712d063af9f4dd02"
+    },
+    {
+      "path": "e2e/calibration.spec.js",
+      "zone": "tests",
+      "sha256": "5ec33e23e26cb3b8b439733e6c19044a8edf81de7ae31a31d13de7b50de7ed21"
+    },
+    {
+      "path": "e2e/critical-force.spec.js",
+      "zone": "tests",
+      "sha256": "6da52789abc271323a749e099741f1ad199a269956d41547ded31b16d65276c5"
+    },
+    {
+      "path": "e2e/grip.spec.js",
+      "zone": "tests",
+      "sha256": "1679fa5c8cb9a0376f91f5d41024035cfd5979c582fea4e2a6bf8d0602e15418"
+    },
+    {
+      "path": "e2e/hub.spec.js",
+      "zone": "tests",
+      "sha256": "bcfbd36f2279974d8f398269d32d5f73d7d87871169e05f4e05e6e303c08f743"
+    },
+    {
+      "path": "e2e/screening.spec.js",
+      "zone": "tests",
+      "sha256": "1e8cdbddbe59ff8e28f1772ee35988a6492154ff3c2463ea236106b3e245d304"
     },
     {
       "path": "e2e/script-load.spec.js",
@@ -89,6 +119,11 @@
       "sha256": "cc445c2b466de42abe6cf666c51f3f314961c5f80c41592ab1038213993af5f6"
     },
     {
+      "path": "scripts/build-guide.test.ts",
+      "zone": "tests",
+      "sha256": "1fe2d4c3beb52840e90ca8bf3de7431c107224a86852b42f0b92aae765bf7535"
+    },
+    {
       "path": "scripts/evidence-retry.test.ts",
       "zone": "tests",
       "sha256": "663b9484c5cbbeba6b4c35812c81f66473a9bde400ecdee18448cce216021b24"
@@ -104,6 +139,26 @@
       "sha256": "06f8a3bcc331dc33ab1ec523af908afcc46543a1353f5e386ae045e5b2b47f4c"
     },
     {
+      "path": "scripts/hub-sim.test.ts",
+      "zone": "tests",
+      "sha256": "7997e5fd7631b11bdebfe0cfb62a27be4d8710512e6e04c67f38d3a341298145"
+    },
+    {
+      "path": "scripts/mitdb.test.ts",
+      "zone": "tests",
+      "sha256": "a5efa46a6ae9544ccf86f1b267a47f84eb5f70d78913b3c08d4749c70459c395"
+    },
+    {
+      "path": "scripts/mitdb.ts",
+      "zone": "harness",
+      "sha256": "43e669f5d32d6ec9f2b7a0937b8c0dc8b80ee2767aa30263b081e11f9fd1855b"
+    },
+    {
+      "path": "scripts/protocol-doc.test.ts",
+      "zone": "tests",
+      "sha256": "6cd32839e391551ae0ba56717d512cf81b552229f79284ba6a4508aebfcf7cc4"
+    },
+    {
       "path": "src/boba/router/router.test.ts",
       "zone": "tests",
       "sha256": "ef262983faebae775239cc47b11dd7f167214c94894bf51ad8a61b239ff11cb4"
@@ -112,6 +167,26 @@
       "path": "src/boba/store.test.ts",
       "zone": "tests",
       "sha256": "1e58ea34b082570fd53d3de2cb7026061c31245b28fbedfa0e478c7dbe8565d1"
+    },
+    {
+      "path": "src/core/calibration/loadcell.test.ts",
+      "zone": "tests",
+      "sha256": "ddadc522441da62041341868f07c559b0de4f65560388f62a4aad710e310182c"
+    },
+    {
+      "path": "src/core/dsp/filters.test.ts",
+      "zone": "tests",
+      "sha256": "d46b0f97cd9b55dba7b2d04aec144d794fd6763902700426a87ccbb7738194b1"
+    },
+    {
+      "path": "src/core/dsp/match.ts",
+      "zone": "harness",
+      "sha256": "6deeb93412f02495db65d55987a7740e79dc95927033cc236606b33c6a46a31a"
+    },
+    {
+      "path": "src/core/dsp/qrs.test.ts",
+      "zone": "tests",
+      "sha256": "88bfd0ded071b80d6cf0f021c1fb562917257ca9e145e60fb686da2adbc167b0"
     },
     {
       "path": "src/core/evidence/integrity.test.ts",
@@ -149,6 +224,56 @@
       "sha256": "c1a75c48e048a85a9eeea4eacc5fbbff77e5d5a83f9bee01965d7f3bba5cbdad"
     },
     {
+      "path": "src/core/io/wfdb.test.ts",
+      "zone": "tests",
+      "sha256": "d185bd3f21e8b841f910c8137ee6ea3d3964c09aa4db4d2be20ce090759eb214"
+    },
+    {
+      "path": "src/core/io/wfdb.ts",
+      "zone": "harness",
+      "sha256": "c3cc1e3ed76c6121f4feb1bf6ef6392fa236bfd14ddf984431f032ea0043327f"
+    },
+    {
+      "path": "src/core/measures/critical-force.test.ts",
+      "zone": "tests",
+      "sha256": "c2fe39f90c1bff494e9ce37235063fe3280ffe9b0f7a63faf24a5c374d2535c2"
+    },
+    {
+      "path": "src/core/measures/force.test.ts",
+      "zone": "tests",
+      "sha256": "c5c06b7af2117297d57911150bcc59e86805e6a3b40640ea58e90f664d82ec51"
+    },
+    {
+      "path": "src/core/protocol/codec.test.ts",
+      "zone": "tests",
+      "sha256": "461e41d40d4e5d4a2818bb90087d755c8560310399f7c17aaca8cbaddf8fc9c1"
+    },
+    {
+      "path": "src/core/protocol/crc16.test.ts",
+      "zone": "tests",
+      "sha256": "55fcc8ebf8ab8a545ea00cac1427cae9ad2244695a45b2fd443601720b68a26d"
+    },
+    {
+      "path": "src/core/protocol/manifest.test.ts",
+      "zone": "tests",
+      "sha256": "797709c388e50e5799b5e868afc4de772e21824eea3ee6160817648e99254e8d"
+    },
+    {
+      "path": "src/core/protocol/session.test.ts",
+      "zone": "tests",
+      "sha256": "8f881b5091958b9826f87b169b29b433dfcc62097221c8e1fc800e1b105d52d5"
+    },
+    {
+      "path": "src/core/protocol/simulate.test.ts",
+      "zone": "tests",
+      "sha256": "c4ffe796a7fab81bb12488120ef4c1203b47cd54e4d06c78a5cd2b7a6c78bd4d"
+    },
+    {
+      "path": "src/core/safety/screening.test.ts",
+      "zone": "tests",
+      "sha256": "d204bf01c5e85852187ad226f8bf33656d4c83f0589a358370ada0d97ef27512"
+    },
+    {
       "path": "tsconfig.json",
       "zone": "harness",
       "sha256": "8456d14006791d7427626907ca43a6e1ca45aab55600ac77cc5e82a5e720b5e3"
@@ -156,7 +281,12 @@
     {
       "path": "uplift.config.json",
       "zone": "harness",
-      "sha256": "018763447ebad3ff04b61798adbed9d2d126e7cc471f1c5f29b8fea8ce890eeb"
+      "sha256": "6c4c8064bffa88dfbb19dda20778184fb8f6aa6892837d2f639dd8166ebdd291"
+    },
+    {
+      "path": "validation/qrs-floors.json",
+      "zone": "harness",
+      "sha256": "0b888dc6a44922929e92f266d793ba3e7bf5652cf13f08335e845c3d56346512"
     }
   ]
 }

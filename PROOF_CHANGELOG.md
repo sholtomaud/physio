@@ -31,3 +31,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** scripts/evidence.ts: Crossref lookups answered 429 or 503 are retried with exponential backoff before being reported (#45). No check is weakened: a DOI that still cannot be fetched fails as before. A new test file, scripts/evidence-retry.test.ts, covers the retry and the give-up path; it failed before the change.
 - **Previous Attestation:** `538a100d8955596be689e57d1fd39025fb10cb1a9c7fa60832e4754fa9f422c8`
 - **Attestation SHA-256:** `aecf87dc2028c1c2b15bc25ac055dd1d7a786adddcfc4c4db1ee769cb503a65b`
+
+## 2026-12-08T20:48:26Z — `13abb76` (PASS)
+
+- **Commit:** `13abb76`
+- **Timestamp:** `2026-12-08T20:48:26Z`
+- **Proof Lock Root SHA-256:** `d898dbaf7419be7c6f88c0c224116b22c56feada6153fafbb113c91013ffeef1`
+- **Verdict:** `PASS`
+- **Summary:** allow-harness-change: seals the QRS validation (#16, MS-4) as harness: scripts/mitdb.ts, validation/qrs-floors.json, src/core/dsp/match.ts, src/core/io/wfdb.ts and the QRS validation workflow, so the MIT-BIH floors (gross Se and PPV 99.5%, per record Se 95% and PPV 98%) can only change with this label. Adds harness only; no existing test or harness file is weakened.
+- **Previous Attestation:** `aecf87dc2028c1c2b15bc25ac055dd1d7a786adddcfc4c4db1ee769cb503a65b`
+- **Attestation SHA-256:** `8043c757d33bbfe8d9c0a8fe59df2e6008e2b7471ae6b53eebca1cdc6a3a29c7`
