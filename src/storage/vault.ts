@@ -11,7 +11,7 @@ import {
   type ParsedVault,
   type VaultContents,
 } from '../core/vault/vault.ts';
-import { run } from './db.ts';
+import { addValue, getAllValues, getValue } from './at-rest.ts';
 import { allRecords, putRecord } from './records.ts';
 import { loadSamples, saveSamples } from './samples.ts';
 
@@ -29,9 +29,9 @@ async function legacyRecords(): Promise<PhysioRecord[]> {
     LegacyKind,
     { store: string },
   ][]) {
-    const rows = (await run(store, 'readonly', (s) => s.getAll())) as (
+    const rows = await getAllValues<
       LoadCellCalibration | ScreeningRecord | CheckIn
-    )[];
+    >(store);
     for (const row of rows)
       out.push(
         wrapLegacy(kind, row as unknown as Record<string, unknown>, offset())
@@ -69,12 +69,12 @@ export async function importVault(parsed: ParsedVault): Promise<ImportResult> {
       const key = (r.data as Record<string, unknown>)[
         legacy.key
       ] as IDBValidKey;
-      const there = await run(legacy.store, 'readonly', (s) => s.get(key));
+      const there = await getValue(legacy.store, key);
       if (there !== undefined) {
         plan.conflicts.push(r.id);
         continue;
       }
-      await run(legacy.store, 'readwrite', (s) => s.add(r.data));
+      await addValue(legacy.store, r.data);
       added += 1;
       continue;
     }

@@ -3,6 +3,7 @@ import { Router } from './boba/router/router.ts';
 import './components/nav-page/nav-page.ts';
 import './components/app-footer/app-footer.ts';
 import './components/first-run-notice/first-run-notice.ts';
+import './components/locked-banner/locked-banner.ts';
 
 const router = Router.getInstance();
 router.notFound = 'not-found-page';

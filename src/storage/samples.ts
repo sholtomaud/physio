@@ -1,7 +1,14 @@
 // Recording samples (#25): float32, one file per recording in the origin
 // private file system (OPFS), or an IndexedDB record where OPFS is missing.
+// Sealed like everything else when encryption is on (#26).
 
-import { run } from './db.ts';
+import {
+  getValue,
+  openFileBytes,
+  putValue,
+  sealFileBytes,
+  type SampleFiles,
+} from './at-rest.ts';
 
 const DIR = 'samples';
 
@@ -16,19 +23,32 @@ async function dir(): Promise<FileSystemDirectoryHandle | undefined> {
   }
 }
 
+async function writeFile(
+  d: FileSystemDirectoryHandle,
+  name: string,
+  data: Uint8Array
+) {
+  const handle = await d.getFileHandle(name, { create: true });
+  const w = await handle.createWritable();
+  await w.write(data as Uint8Array<ArrayBuffer>);
+  await w.close();
+}
+
 export async function saveSamples(
   id: string,
   samples: Float32Array
 ): Promise<void> {
   const d = await dir();
   if (d) {
-    const handle = await d.getFileHandle(`${id}.f32`, { create: true });
-    const w = await handle.createWritable();
-    await w.write(samples as Float32Array<ArrayBuffer>);
-    await w.close();
+    const bytes = new Uint8Array(
+      samples.buffer,
+      samples.byteOffset,
+      samples.byteLength
+    );
+    await writeFile(d, `${id}.f32`, await sealFileBytes(id, bytes));
     return;
   }
-  await run('samples', 'readwrite', (s) => s.put({ id, samples }));
+  await putValue('samples', { id, samples });
 }
 
 export async function loadSamples(
@@ -36,14 +56,43 @@ export async function loadSamples(
 ): Promise<Float32Array | undefined> {
   const d = await dir();
   if (d) {
+    let raw: Uint8Array | undefined;
     try {
       const file = await (await d.getFileHandle(`${id}.f32`)).getFile();
-      return new Float32Array(await file.arrayBuffer());
+      raw = new Uint8Array(await file.arrayBuffer());
     } catch {
       // Not in OPFS: it may have been saved before OPFS was available.
     }
+    if (raw) {
+      const plain = await openFileBytes(id, raw);
+      return new Float32Array(plain.slice().buffer);
+    }
   }
-  const row = (await run('samples', 'readonly', (s) => s.get(id))) as
-    { samples: Float32Array } | undefined;
+  const row = await getValue<{ samples: Float32Array }>('samples', id);
   return row?.samples;
 }
+
+/** Every sample file in OPFS, for switching encryption on or off. */
+export const sampleFiles: SampleFiles = {
+  async list() {
+    const d = await dir();
+    if (!d) return [];
+    const out: Awaited<ReturnType<SampleFiles['list']>> = [];
+    for await (const [name, handle] of d as unknown as AsyncIterable<
+      [string, FileSystemHandle]
+    >) {
+      if (handle.kind !== 'file' || !name.endsWith('.f32')) continue;
+      out.push({
+        id: name.slice(0, -4),
+        read: async () =>
+          new Uint8Array(
+            await (
+              await (handle as FileSystemFileHandle).getFile()
+            ).arrayBuffer()
+          ),
+        write: (b) => writeFile(d, name, b),
+      });
+    }
+    return out;
+  },
+};

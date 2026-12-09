@@ -223,7 +223,16 @@ references.
 - Local-first: no backend, no account, no telemetry. Network only for a
   user-chosen LLM provider, and optionally for checking a reference.
 - Optional encryption at rest (WebCrypto, AES-GCM with a passphrase-derived
-  key) for the IndexedDB store and the vault export.
+  key) for the IndexedDB store and the vault export. As built (#26): the key
+  comes from PBKDF2-SHA-256 with 600,000 iterations and a random salt, is
+  not extractable and lives only in the tab's memory, so a reload locks the
+  data. Every value in the data stores and every OPFS sample file is sealed
+  with its own IV and bound to its store and key; only the key field (and a
+  record's kind) stays readable. A key check tells a wrong passphrase before
+  anything is touched; reads accept sealed and plain values, so an
+  interrupted switch on or off loses nothing. A vault download can be sealed
+  with a passphrase too (`.zip.sealed`). A forgotten passphrase cannot be
+  recovered.
 - Content Security Policy as in Boba; device permissions requested only on a
   user gesture (the browser requires this for Web Serial/Bluetooth anyway).
 - An outbound log: what was sent, to which provider, when, with a hash.

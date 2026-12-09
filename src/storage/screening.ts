@@ -2,15 +2,14 @@
 // device only, like all health data.
 
 import type { ScreeningRecord } from '../core/safety/screening.ts';
+import { getAllValues, putValue } from './at-rest.ts';
 import { run } from './db.ts';
 
 export const saveScreening = (record: ScreeningRecord) =>
-  run('screening', 'readwrite', (s) => s.put(record)).then(() => undefined);
+  putValue('screening', record);
 
 export async function latestScreening(): Promise<ScreeningRecord | undefined> {
-  const all = (await run('screening', 'readonly', (s) =>
-    s.getAll()
-  )) as ScreeningRecord[];
+  const all = await getAllValues<ScreeningRecord>('screening');
   return all.sort((a, b) => b.completedAt - a.completedAt)[0];
 }
 
