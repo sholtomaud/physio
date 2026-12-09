@@ -41,3 +41,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** allow-harness-change: seals the QRS validation (#16, MS-4) as harness: scripts/mitdb.ts, validation/qrs-floors.json, src/core/dsp/match.ts, src/core/io/wfdb.ts and the QRS validation workflow, so the MIT-BIH floors (gross Se and PPV 99.5%, per record Se 95% and PPV 98%) can only change with this label. Adds harness only; no existing test or harness file is weakened.
 - **Previous Attestation:** `aecf87dc2028c1c2b15bc25ac055dd1d7a786adddcfc4c4db1ee769cb503a65b`
 - **Attestation SHA-256:** `8043c757d33bbfe8d9c0a8fe59df2e6008e2b7471ae6b53eebca1cdc6a3a29c7`
+
+## 2026-12-09T12:33:32Z — `a443794` (PASS)
+
+- **Commit:** `a443794`
+- **Timestamp:** `2026-12-09T12:33:32Z`
+- **Proof Lock Root SHA-256:** `b3399e79909850eae32fcb72d5fd9d742ee38f22a015db0d5530e3d049461653`
+- **Verdict:** `PASS`
+- **Summary:** The hub firmware moved from the Arduino sketch firmware/hub/hub.ino to ESP-IDF sources in firmware/hub/main (#67). scripts/protocol-doc.test.ts, build-guide.test.ts and build-guide-ecg.test.ts now read those sources instead of hub.ino. Every assertion, needle, pin value and the STREAM_ECG guard check is unchanged; only the file they read moved.
+- **Previous Attestation:** `8043c757d33bbfe8d9c0a8fe59df2e6008e2b7471ae6b53eebca1cdc6a3a29c7`
+- **Attestation SHA-256:** `19e7d41892c78f5a94144a205be4be7b67a11f13d7f89e27c112342a411603a6`

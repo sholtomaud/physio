@@ -1,0 +1,24 @@
+menu "physio hub"
+
+config HUB_NAME
+    string "Hub name in the manifest"
+    default "hub-01"
+
+config HUB_ISOLATED_USB
+    bool "Connected through a USB isolator (ADuM3160 or ADuM4160)"
+    default y
+    help
+        The isolation the hub declares (docs/protocol.md section 4). Without an
+        isolator the ECG channel is left out of the manifest and never
+        sampled, and the app refuses electrode channels anyway (DV-6).
+        See hardware/load-cell-hub/README.md section 2.3.
+
+config HUB_HAS_ECG
+    bool "AD8232 ECG fitted"
+    default y
+
+config HUB_HAS_PPG
+    bool "MAX30102 PPG fitted"
+    default y
+
+endmenu

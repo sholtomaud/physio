@@ -231,7 +231,7 @@ read, diff and keep in git (privately) if they want.
 ## 10. Repository layout (target)
 
 ```
-firmware/hub/            ESP32-S3 Arduino sketch: manifest, framing, sensors
+firmware/hub/            ESP32-S3 ESP-IDF firmware: manifest, framing, sensors
 hardware/                wiring diagrams, rig drawings (load-cell handle, hangboard)
 evidence/                references.json, register.json (data, CI-checked)
 playbooks/               *.yaml + schema

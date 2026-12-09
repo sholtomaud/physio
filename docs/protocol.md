@@ -10,7 +10,9 @@ The reference implementations are:
 - `src/core/protocol/codec.ts`: the encoder and the decoder (pure).
 - `src/core/protocol/manifest.ts`: manifest validation (DV-2).
 - `src/core/protocol/simulate.ts` and `scripts/hub-sim.ts`: a simulated hub.
-- `firmware/hub/hub.ino`: the ESP32-S3 hub: HX711 force, AD8232 ECG, MAX30102 PPG.
+- `firmware/hub/`: the ESP32-S3 hub (ESP-IDF): HX711 force, AD8232 ECG,
+  MAX30102 PPG. `main/protocol.c` frames the bytes, and
+  `test/host_test.c` checks it against the golden vector below.
 
 If this document and the code disagree, the code's tests decide, and this
 document is fixed in the same change.
@@ -84,8 +86,8 @@ a5 5a 01 02 17 00 02 07 00 00 00 40 42 0f 00 00 00 00 00
 02 00 01 00 00 00 ff ff ff ff d3 f6
 ```
 
-`src/core/protocol/codec.test.ts` checks this vector, and the firmware must
-produce the same bytes.
+`src/core/protocol/codec.test.ts` checks this vector for the app, and
+`firmware/hub/test/host_test.c` (`make firmware-test`) for the firmware.
 
 ## 4. Manifest
 
