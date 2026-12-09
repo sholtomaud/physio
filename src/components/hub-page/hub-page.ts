@@ -2,6 +2,7 @@ import { BaseComponent } from '../../boba/base-component.ts';
 import type { DecodedEvent } from '../../core/protocol/codec.ts';
 import { hubConnection } from '../../device/hub-connection.ts';
 import {
+  appDescription,
   checkBundle,
   type BundleFile,
   type FlashPlan,
@@ -66,6 +67,7 @@ export class HubPageComponent extends BaseComponent {
       void this.#checkFiles(Array.from(input.files ?? []));
     });
     this.delegate('click', '[data-install]', () => void this.#install());
+    this.delegate('click', '[data-update]', () => void this.#update());
     // The installer (esptool-js) loads on its own, after the page, and once
     // loaded the service worker keeps it for offline use (PL-1).
     if (hubConnection.supported) void flasher().then((m) => m.preloadFlasher());
@@ -119,6 +121,20 @@ export class HubPageComponent extends BaseComponent {
     readyEl.hidden = ready === '';
     this.#el<HTMLButtonElement>('[data-install]').disabled =
       !this.#plan || this.#installing || !hubConnection.supported;
+    this.#renderUpdate();
+  }
+
+  async #update() {
+    const app = this.#plan?.images.find((i) => appDescription(i.data));
+    if (!app || !this.#plan) return;
+    const sha = new Uint8Array(
+      await crypto.subtle.digest('SHA-256', app.data as Uint8Array<ArrayBuffer>)
+    );
+    try {
+      hubConnection.updateFirmware(app.data, sha, this.#plan.version);
+    } catch (error) {
+      this.#el('[data-update-state]').textContent = (error as Error).message;
+    }
   }
 
   async #install() {
@@ -163,6 +179,29 @@ export class HubPageComponent extends BaseComponent {
         this.#el('[data-firmware-ready]').textContent ?? ''
       );
     }
+  }
+
+  #renderUpdate() {
+    const s = hubConnection.session;
+    const u = hubConnection.update;
+    const ota = s.manifest?.ota;
+    const busy = u.phase === 'sending' || u.phase === 'restarting';
+    this.#el('[data-update-section]').hidden = !ota && u.phase === 'idle';
+    this.#el('[data-ota-state]').textContent = ota
+      ? [
+          `Running ${s.manifest!.firmware} from ${ota.slot} (${ota.state}).`,
+          ota.previous ? `The other slot holds ${ota.previous}.` : '',
+          ota.rolledBack ? `${ota.rolledBack} was rolled back.` : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
+      : '';
+    this.#el<HTMLButtonElement>('[data-update]').disabled =
+      !this.#plan || !ota || !hubConnection.connected || busy;
+    const progress = this.#el<HTMLProgressElement>('[data-update-progress]');
+    progress.hidden = u.phase === 'idle';
+    progress.value = u.progress;
+    this.#el('[data-update-state]').textContent = u.message;
   }
 
   connected() {
@@ -227,6 +266,7 @@ export class HubPageComponent extends BaseComponent {
         : ''
     );
     this.#el('[data-isolation-guard]').hidden = s.blocked.length === 0;
+    this.#renderUpdate();
     this.#el('[data-problems]').replaceChildren(
       ...s.manifestProblems.map((p) => {
         const li = document.createElement('li');

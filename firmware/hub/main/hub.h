@@ -3,6 +3,7 @@
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>
+#include "ota.h"
 #include "protocol.h"
 #include "sdkconfig.h"
 
@@ -35,7 +36,17 @@ const char *manifest_json(void);
 /** Sends one frame's bytes to the host (USB Serial/JTAG). */
 void hub_write(const uint8_t *data, size_t len);
 
+/** OTA on the hub (ota_esp.c). */
+extern const ota_backend_t ESP_OTA_BACKEND;
+bool ota_pending_verify(void);
+/** Marks the running image invalid and reboots into the other slot. */
+void ota_roll_back(void);
+/** The manifest's "ota" object (docs/protocol.md §7). */
+void ota_manifest_json(char *out, size_t n);
+
 void hx711_init(void);
+/** Self-test: a conversion arrives within `timeout_ms`. */
+bool hx711_responds(int timeout_ms);
 void hx711_poll(uint64_t now_us);
 
 void ecg_init(void);

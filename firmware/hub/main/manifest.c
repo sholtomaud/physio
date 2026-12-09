@@ -25,15 +25,16 @@ static const char CHANNELS[] =
 #endif
     ;
 
-static char manifest[1024];
+static char manifest[1280];
 
+// Built on every call: the OTA state changes when an update is confirmed.
 const char *manifest_json(void) {
-  if (manifest[0] == '\0') {
-    // The firmware version is PROJECT_VER in CMakeLists.txt.
-    snprintf(manifest, sizeof manifest,
-             "{\"protocol\":1,\"hub\":\"%s\",\"firmware\":\"%s\","
-             "\"isolation\":" ISOLATION_JSON ",\"channels\":[%s]}",
-             CONFIG_HUB_NAME, esp_app_get_description()->version, CHANNELS);
-  }
+  char ota[200];
+  ota_manifest_json(ota, sizeof ota);
+  // The firmware version is PROJECT_VER in CMakeLists.txt.
+  snprintf(manifest, sizeof manifest,
+           "{\"protocol\":1,\"hub\":\"%s\",\"firmware\":\"%s\","
+           "\"isolation\":" ISOLATION_JSON ",\"channels\":[%s],\"ota\":%s}",
+           CONFIG_HUB_NAME, esp_app_get_description()->version, CHANNELS, ota);
   return manifest;
 }

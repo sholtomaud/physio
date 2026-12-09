@@ -204,3 +204,8 @@ firmware, however broken, can stop it. The Hub page repeats these steps.
 
 Installing works offline once the Hub page has been opened online: the app
 keeps the installer for later.
+
+**Later updates** go over the hub's own connection instead, into its other
+app slot, and roll back by themselves if the new firmware fails its checks:
+see [Update over the link](../../firmware/hub/README.md#update-over-the-link-ab).
+Use the install above for a first install, or when a hub cannot be reached.

@@ -12,3 +12,6 @@ CONFIG_ESP_CONSOLE_UART_DEFAULT=y
 CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
 # 1 ms ticks for the sampling loop.
 CONFIG_FREERTOS_HZ=1000
+# A/B updates (#69): a new image boots pending verification and is rolled
+# back unless it is confirmed (docs/protocol.md §7).
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y

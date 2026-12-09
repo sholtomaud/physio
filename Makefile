@@ -71,8 +71,8 @@ build: start ## Production build into dist/
 firmware: start ## Build the hub firmware; the files to install are in firmware/hub/build/release/
 	$(RUN_IDF) sh -c 'idf.py build >/dev/null && sh release.sh build build/release && cat build/release/SHA256SUMS'
 
-firmware-test: start ## Host-test the firmware's framing against the protocol's golden vector
-	$(RUN_IDF) sh -c 'mkdir -p build-host && cc -std=c11 -Wall -Wextra -Werror -Imain main/protocol.c test/host_test.c -o build-host/host_test && build-host/host_test'
+firmware-test: start ## Host-test the firmware's framing and OTA against the protocol's golden vectors
+	$(RUN_IDF) sh test/run.sh
 
 # --------------------------------------------------
 # Serve the app image

@@ -105,6 +105,41 @@
       </p>
     </section>
 
+    <section
+      aria-label="Firmware update"
+      data-update-section
+      hidden
+      class="space-y-2 rounded-md border border-slate-300 dark:border-slate-700 p-3"
+    >
+      <h2 class="text-lg font-bold">Firmware update</h2>
+      <p data-ota-state class="text-sm"></p>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        Sends the app image from the firmware files chosen below to the hub's
+        other slot over this connection. The hub switches only once the whole
+        image is written and its SHA-256 matches, then must pass its self-test
+        and be confirmed by this app, or it goes back to the firmware it runs
+        now.
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          data-update
+          disabled
+          class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold disabled:opacity-50"
+        >
+          Update firmware
+        </button>
+        <progress
+          data-update-progress
+          hidden
+          max="1"
+          value="0"
+          aria-label="Update progress"
+        ></progress>
+      </div>
+      <p data-update-state role="status" aria-live="polite" class="text-sm"></p>
+    </section>
+
     <calibration-wizard data-wizard hidden></calibration-wizard>
 
     <section

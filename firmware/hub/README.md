@@ -9,17 +9,21 @@ digest, so everyone who builds a tag gets the same bytes
 
 ## Layout
 
-| Path                     | What it is                                                         |
-| ------------------------ | ------------------------------------------------------------------ |
-| `main/protocol.c`        | Frames, CRC and sample blocks. No ESP-IDF calls, so it host-tests. |
-| `main/manifest.c`        | The capability manifest, from the build options.                   |
-| `main/hx711.c`           | Force, 80 SPS (GPIO 4, 5).                                         |
-| `main/ecg.c`             | ECG, 250 Hz on ADC1 (GPIO 1), leads-off (GPIO 6, 7).               |
-| `main/max30102.c`        | PPG red and IR, 100 Hz over I²C (GPIO 8, 9).                       |
-| `main/main.c`            | USB Serial/JTAG, the `M` command and the sampling loop.            |
-| `main/Kconfig.projbuild` | Build options: hub name, isolation, fitted modules.                |
-| `partitions.csv`         | Two 1.9 MB app slots, ready for A/B updates (#69).                 |
-| `test/host_test.c`       | Checks `protocol.c` against the golden vector.                     |
+| Path                      | What it is                                                         |
+| ------------------------- | ------------------------------------------------------------------ |
+| `main/protocol.c`         | Frames, CRC and sample blocks. No ESP-IDF calls, so it host-tests. |
+| `main/manifest.c`         | The capability manifest, from the build options.                   |
+| `main/hx711.c`            | Force, 80 SPS (GPIO 4, 5).                                         |
+| `main/ecg.c`              | ECG, 250 Hz on ADC1 (GPIO 1), leads-off (GPIO 6, 7).               |
+| `main/max30102.c`         | PPG red and IR, 100 Hz over I²C (GPIO 8, 9).                       |
+| `main/main.c`             | USB Serial/JTAG, the `M` command and the sampling loop.            |
+| `main/Kconfig.projbuild`  | Build options: hub name, isolation, fitted modules.                |
+| `main/rx.c`, `main/ota.c` | Frames from the app, and the update state machine (§7).            |
+| `main/ota_esp.c`          | ESP-IDF's OTA API behind `ota.c`, and the manifest's `ota` field.  |
+| `main/sha256.c`           | SHA-256 of an update as it arrives.                                |
+| `partitions.csv`          | Two 1.9 MB app slots for A/B updates (#69).                        |
+| `test/host_test.c`        | Checks `protocol.c` against the golden vector.                     |
+| `test/ota_test.c`         | SHA-256, `rx.c` and `ota.c` against §7's vectors and failures.     |
 
 ## Build
 
@@ -58,3 +62,26 @@ or with `esptool` on the computer the hub is plugged into:
 cd firmware/hub/build/release
 python -m esptool --chip esp32s3 write-flash @flash_args
 ```
+
+## Update over the link (A/B)
+
+Once a hub runs this firmware, later versions go over the connection it
+already uses, with no cable swap and no bootloader mode
+([protocol §7](../../docs/protocol.md#7-firmware-updates-ota)). On the Hub
+page, connect the hub, choose the new firmware files under **Install
+firmware**, and press **Update firmware**.
+
+- The image goes to the slot the hub is not running. Nothing switches until
+  every byte is there, its SHA-256 matches, and ESP-IDF accepts the image.
+  Pull the cable halfway and the hub still runs the old firmware.
+- The new image boots **pending verification**
+  (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`). It checks that its HX711 (and
+  MAX30102, if fitted) respond; if not, it rolls back at once. The app then
+  confirms it when the manifest shows the new version and samples arrive.
+  Without that confirmation within 120 s, or after a reset, the bootloader
+  goes back to the previous slot.
+- The manifest's `ota` field says which slot runs, whether it is confirmed,
+  what the other slot holds, and which version was rolled back.
+
+Anti-rollback through the secure-version eFuse is not used. Burning it is
+permanent, so it is left for the opt-in hardware mode in #70.
