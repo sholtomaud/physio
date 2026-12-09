@@ -114,6 +114,21 @@ relied on.
 | New marked one-sided weakness compared with the last session | Advise urgent assessment |
 | Exercise test stop criteria (chest pain, dizziness) | Stop the protocol |
 
+The rules live in [`src/core/safety/red-flags/`](../src/core/safety/red-flags/),
+one file per rule with its own test, all listed as harness paths in
+`uplift.config.json` so proof-lock seals them (#23). `evaluateRedFlags`
+returns the flags most urgent first, with crisis resources always first, and
+runs before any LLM call (LM-5). "On repeat" means at least two readings,
+every one at or above the quality below which the app withholds a measure
+(`QUALITY_THRESHOLD`, 0.5) and every one beyond the limit. Every flag carries
+`review: 'pending-clinician-review'` until a clinician has reviewed its
+message (SF-5).
+
+Not yet implemented, because their thresholds need a source first: the
+**blood-pressure crisis** rule (the current guideline's crisis range must be
+added to the evidence store and verified) and **new one-sided weakness**
+(no cited limit for a "marked" change between sessions yet).
+
 Before any exertion protocol (critical force, fitness test), a
 pre-participation screen runs (#27). It has two parts:
 

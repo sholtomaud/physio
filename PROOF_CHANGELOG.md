@@ -41,3 +41,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** allow-harness-change: seals the QRS validation (#16, MS-4) as harness: scripts/mitdb.ts, validation/qrs-floors.json, src/core/dsp/match.ts, src/core/io/wfdb.ts and the QRS validation workflow, so the MIT-BIH floors (gross Se and PPV 99.5%, per record Se 95% and PPV 98%) can only change with this label. Adds harness only; no existing test or harness file is weakened.
 - **Previous Attestation:** `aecf87dc2028c1c2b15bc25ac055dd1d7a786adddcfc4c4db1ee769cb503a65b`
 - **Attestation SHA-256:** `8043c757d33bbfe8d9c0a8fe59df2e6008e2b7471ae6b53eebca1cdc6a3a29c7`
+
+## 2026-12-09T13:25:12Z — `a443794` (PASS)
+
+- **Commit:** `a443794`
+- **Timestamp:** `2026-12-09T13:25:12Z`
+- **Proof Lock Root SHA-256:** `f5ed712bd62165e4aa1b05a5f2ddbce2ecc1c1ab60405cacf795577705b5d6d4`
+- **Verdict:** `PASS`
+- **Summary:** Seal the red-flag rules and their tests (#23, SF-1): adds src/core/safety/red-flags/*.ts to harnessPaths. Only new files are added; no existing test or harness file is weakened.
+- **Previous Attestation:** `8043c757d33bbfe8d9c0a8fe59df2e6008e2b7471ae6b53eebca1cdc6a3a29c7`
+- **Attestation SHA-256:** `2fbc2ecfe9c08fb8fe05e428eddf65501809150fa385a6f4042fadd62c357206`
