@@ -11,7 +11,7 @@ located and read. ◐ = not yet machine-checked. CI fails on any DOI that does
 not resolve or does not match (requirement EV-4), and a playbook may cite only
 ✓ entries.
 
-70 of 72 references are ✓.
+72 of 74 references are ✓.
 
 ## Open and low-cost medical hardware (prior art)
 
@@ -125,6 +125,8 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 |---|---|---|
 | Guyatt2008 | Guyatt GH, et al. GRADE: an emerging consensus on rating quality of evidence and strength of recommendations. *BMJ* 2008;336(7650):924–926. doi:10.1136/bmj.39489.470347.AD | ✓ |
 | Kravitz2014 | Kravitz RL, Duan N, eds. *Design and Implementation of N-of-1 Trials: A User's Guide.* AHRQ Publication No. 13(14)-EHC122-EF. Rockville, MD: Agency for Healthcare Research and Quality, February 2014. https://www.aafp.org/content/dam/AAFP/documents/patient_care/nrn/design-implementation-n1-trials.pdf | ✓ |
+| Cochrane1949 | Cochrane D, Orcutt GH. Application of least squares regression to relationships containing auto-correlated error terms. *Journal of the American Statistical Association* 1949;44(245):32–61. doi:10.1080/01621459.1949.10483290 | ✓ |
+| Solanas2010 | Solanas A, Manolov R, Sierra V. Lag-one autocorrelation in short series: estimation and hypotheses testing. *Psicológica* 2010;31:357–381. Gives the bias of the lag-one estimator as about −(1 + 3ρ)/n, after Marriott FHC, Pope A, *Biometrika* 1954;41:390–402. | ✓ |
 
 ## Regulation
 
