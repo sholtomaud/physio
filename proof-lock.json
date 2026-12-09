@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "33ffd80bcb385c682edad281430e34dc6a1a6f2ee1c8410472c26beca2eceab6",
+  "rootSha256": "afc415fe31fc8481223b2f163295b172507523505e615fb7249e21ac427632c0",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -111,7 +111,7 @@
     {
       "path": "e2e/vault.spec.js",
       "zone": "tests",
-      "sha256": "ddcf2e3c0a808f2b69413722b9d90ffe0cf513628975b01799db5d48100f5923"
+      "sha256": "32a3bed5cf3f49e1f480e3828b6b568b4a7bb6290f1944fc54a2a9c565be15da"
     },
     {
       "path": "evidence/schemas/references.schema.json",
