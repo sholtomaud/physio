@@ -29,7 +29,7 @@ async function seed(page) {
   await page.evaluate(
     async ({ REC, MEAS }) => {
       const db = await new Promise((resolve, reject) => {
-        const r = indexedDB.open('physio', 4);
+        const r = indexedDB.open('physio');
         // As src/storage/db.ts does, when the app has not opened it yet.
         r.onupgradeneeded = () => {
           const d = r.result;
