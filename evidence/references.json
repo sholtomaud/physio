@@ -687,6 +687,16 @@
       "statusNote": "grey literature; regulatory consultancy, not a regulator"
     },
     {
+      "key": "NGSP-IFCC",
+      "kind": "web",
+      "section": "Measurement standards",
+      "title": "IFCC Standardization of HbA1c",
+      "url": "https://ngsp.org/ifccngsp.asp",
+      "citation": "National Glycohemoglobin Standardization Program. IFCC Standardization of HbA1c: the master equation NGSP (%) = 0.09148 × IFCC (mmol/mol) + 2.152. https://ngsp.org/ifccngsp.asp",
+      "status": "verified",
+      "statusNote": "the standardisation programme's own page; checked 2026-12-09"
+    },
+    {
       "key": "Deeks2004",
       "kind": "article",
       "section": "Measurement standards",

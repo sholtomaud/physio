@@ -20,6 +20,7 @@ router.registerRoute({ path: '/isometric', component: 'isometric-page' });
 router.registerRoute({ path: '/hrv', component: 'hrv-page' });
 router.registerRoute({ path: '/check-in', component: 'checkin-page' });
 router.registerRoute({ path: '/data', component: 'data-page' });
+router.registerRoute({ path: '/results', component: 'results-page' });
 router.start();
 
 // Offline support (production builds only, so it never caches dev modules).

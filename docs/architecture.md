@@ -218,6 +218,15 @@ export adds a summary of red flags and findings with citations,
 `measures.csv` with algorithm versions, calibrations, algorithms and full
 references.
 
+Lab results and clinician notes (#43) are records of kind `labresult` and
+`clinicalnote`, entered on the **Results** page. A lab result keeps the
+value, unit and reference range exactly as the report prints them, with the
+date taken and its source; `src/core/labs/labs.ts` converts to SI units for
+tools (molecular-weight factors, and the NGSP–IFCC master equation for HbA1c
+[NGSP-IFCC]) and flags a value only against the report's own range, never
+one physio supplies. Like every record they stay on the device, inside the
+optional encryption.
+
 ## 8. Privacy and security
 
 - Local-first: no backend, no account, no telemetry. Network only for a

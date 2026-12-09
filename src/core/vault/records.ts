@@ -19,6 +19,8 @@ export const RECORD_KINDS = [
   'assessment',
   'checkin',
   'screening',
+  'labresult',
+  'clinicalnote',
 ] as const;
 export type RecordKind = (typeof RECORD_KINDS)[number];
 
