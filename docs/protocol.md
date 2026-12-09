@@ -201,7 +201,8 @@ itself before it is kept.
    timeout; one at the wrong offset is answered `bad-offset`. The app sends
    one data frame at a time.
 3. **end.** The hub checks the length and the SHA-256, lets ESP-IDF validate
-   the image, points `otadata` at the new slot, answers `ok`, and restarts.
+   the image (on a hub with signed apps, including its signature against the
+   running app's key; any other key is `bad-image`), points `otadata` at the new slot, answers `ok`, and restarts.
    Any failure leaves `otadata` alone: the hub keeps running the old slot.
 4. **Pending verify.** The new image boots with ESP-IDF's rollback state
    `pending-verify` (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`). It self-tests
@@ -225,7 +226,8 @@ A hub that can be updated adds `ota` to its manifest:
   "slot": "ota_1",
   "state": "pending-verify",
   "previous": "0.3.0",
-  "rolledBack": null
+  "rolledBack": null,
+  "signingKey": "2605322a5408439a2bbe4a8e6b6078a1ade5beb3a535581fa03056278b6ee0a4"
 }
 ```
 
@@ -233,6 +235,12 @@ A hub that can be updated adds `ota` to its manifest:
 - `previous`: the version in the other slot, or `null` if it holds none.
 - `rolledBack`: the version of an image the bootloader rejected or rolled
   back, or `null`. The app reports it after an update that did not hold.
+- `signingKey`: the SHA-256 of the public key that signed the running app
+  (the key field of its first Secure Boot V2 signature block, as
+  `espsecure digest-sbv2-public-key` prints it), or `null` if the app is
+  unsigned. Optional, for hubs from before #70. A hub with signed apps
+  accepts an update only if it is signed with this key, so the app compares
+  it with the bundle's key before it sends anything (ADR 0003).
 
 ### Golden vectors
 

@@ -1,3 +1,5 @@
+import { signatureSector } from './signature.ts';
+
 // A firmware bundle: the files `make firmware` writes (#67, #68). Checks
 // it before anything is written to a hub: every image is listed in
 // flash_args, present, and matches its SHA-256 in SHA256SUMS; the app
@@ -26,6 +28,8 @@ export interface FlashPlan {
   images: FlashImage[];
   /** The app's version (esp_app_desc_t), which the manifest should report. */
   version: string;
+  /** SHA-256 of the key that signed the app (#70), or null if unsigned. */
+  signingKey: string | null;
 }
 
 export type BundleCheck =
@@ -201,9 +205,27 @@ export async function checkBundle(
       `The app is built for chip ${desc.chipId}, not the ESP32-S3 (${ESP32S3_CHIP_ID}).`
     );
 
+  // A signed app (#70): the block's image digest must match the image.
+  let signingKey: string | null = null;
+  const sector = apps[0] ? signatureSector(apps[0].img.data) : undefined;
+  if (sector) {
+    const toHex = (b: Uint8Array) =>
+      Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+    if ((await sha256(sector.signed)) !== toHex(sector.imageDigest))
+      problems.push(
+        'The app’s signature block does not match the image: it was changed after signing.'
+      );
+    else signingKey = await sha256(sector.key);
+  }
+
   if (problems.length || !desc) return { ok: false, problems };
   return {
     ok: true,
-    plan: { settings: args.settings, images, version: desc.version },
+    plan: {
+      settings: args.settings,
+      images,
+      version: desc.version,
+      signingKey,
+    },
   };
 }

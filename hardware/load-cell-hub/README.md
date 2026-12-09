@@ -181,15 +181,18 @@ with no Arduino IDE or command-line tools. This needs Web Serial: desktop
 Chrome or Edge. Firefox has Web Serial from version 151, but the installer
 has only been tested in Chromium; Safari cannot do it.
 
-1. Get the firmware folder: build it with `make firmware`
-   (`firmware/hub/build/release/`), or download the `hub-firmware` artifact
-   from a CI run.
+1. Get the firmware folder: run `make firmware-key` once, then
+   `make firmware` (`firmware/hub/build/release/`). The CI artifact
+   `hub-firmware-test-key` is signed with a throwaway key that is destroyed
+   after each run, so a hub installed from it can only be updated again over
+   USB: use it for testing, not for a hub you keep.
 2. Plug the hub into the computer (through the USB isolator if it has one,
    §2.3) and open the app's **Hub** page.
 3. Under **Install firmware**, choose every file in the folder. The app
    checks each image against `SHA256SUMS`, checks that the app image is
-   physio-hub for the ESP32-S3, and shows the version. Anything that does not
-   match is refused before a byte is written.
+   physio-hub for the ESP32-S3, and shows the version and the key that
+   signed it. Anything that does not match is refused before a byte is
+   written.
 4. Press **Install firmware** and pick the hub's port. The app resets the
    chip into its ROM bootloader, writes the bootloader, partition table, OTA
    data and app, reads back each image's MD5 from flash, and restarts the
@@ -209,3 +212,6 @@ keeps the installer for later.
 app slot, and roll back by themselves if the new firmware fails its checks:
 see [Update over the link](../../firmware/hub/README.md#update-over-the-link-ab).
 Use the install above for a first install, or when a hub cannot be reached.
+Over the link, a hub takes only firmware signed with the key it was
+installed with; installing over USB is also how you move a hub to a new key
+([Signing](../../firmware/hub/README.md#signing)).

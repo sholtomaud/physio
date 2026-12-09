@@ -2,6 +2,7 @@
 // partitions.csv (#69). The protocol is in ota.c; this maps it to flash.
 #include <stdio.h>
 #include "esp_ota_ops.h"
+#include "esp_secure_boot.h"
 #include "esp_system.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -96,13 +97,33 @@ static void version_of(const esp_partition_t *p, char *out, size_t n) {
     snprintf(out, n, "null");
 }
 
+// SHA-256 of the public key that signed the running app: the key every
+// update must be signed with (#70). null if the running app is unsigned.
+static void signing_key(char *out, size_t n) {
+  esp_image_sig_public_key_digests_t digests = {0};
+  if (esp_secure_boot_get_signature_blocks_for_running_app(true, &digests) != ESP_OK ||
+      digests.num_digests == 0) {
+    snprintf(out, n, "null");
+    return;
+  }
+  size_t at = (size_t)snprintf(out, n, "\"");
+  for (int i = 0; i < 32 && at + 3 < n; i++)
+    at += (size_t)snprintf(out + at, n - at, "%02x", digests.key_digests[0][i]);
+  snprintf(out + at, n - at, "\"");
+}
+
 void ota_manifest_json(char *out, size_t n) {
   const esp_partition_t *running = esp_ota_get_running_partition();
   const esp_partition_t *other = esp_ota_get_next_update_partition(NULL);
   char previous[48];
   char rolled_back[48];
+  char key[72];
   version_of(other, previous, sizeof previous);
   version_of(esp_ota_get_last_invalid_partition(), rolled_back, sizeof rolled_back);
-  snprintf(out, n, "{\"slot\":\"%s\",\"state\":\"%s\",\"previous\":%s,\"rolledBack\":%s}",
-           running->label, ota_pending_verify() ? "pending-verify" : "valid", previous, rolled_back);
+  signing_key(key, sizeof key);
+  snprintf(out, n,
+           "{\"slot\":\"%s\",\"state\":\"%s\",\"previous\":%s,\"rolledBack\":%s,"
+           "\"signingKey\":%s}",
+           running->label, ota_pending_verify() ? "pending-verify" : "valid", previous, rolled_back,
+           key);
 }

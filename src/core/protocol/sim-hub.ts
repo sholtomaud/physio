@@ -6,6 +6,7 @@
 // confirms it in time. Pure: time, SHA-256 and the self-test are injected.
 
 import { appDescription } from '../firmware/bundle.ts';
+import { signatureSector } from '../firmware/signature.ts';
 import { FRAME_TYPE, encodeFrame, encodeSamples } from './codec.ts';
 import { OTA_CHUNK, OTA_RESULT, OTA_TYPE, encodeOtaReply } from './ota.ts';
 import { crc16 } from './crc16.ts';
@@ -14,6 +15,8 @@ type SlotState = 'empty' | 'new' | 'pending-verify' | 'valid' | 'invalid';
 interface Slot {
   image?: Uint8Array;
   version?: string;
+  /** Fingerprint of the key that signed it, or null (#70). */
+  signingKey?: string | null;
   state: SlotState;
 }
 
@@ -29,6 +32,13 @@ export interface SimHubOptions {
   confirmTimeoutUs?: number;
   /** Largest image a slot holds (the firmware's 0x1E0000). */
   slotSize?: number;
+  /** #70: the fingerprint of the key that signed the app in ota_0. A hub
+   * with one accepts only images signed with the same key, as ESP-IDF's
+   * CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT does; null or absent is
+   * a hub built without signed apps, which takes any image. Absent, the
+   * manifest leaves the field out, as hubs from before #70 do. The RSA
+   * signature itself is not checked here, only the block and its key. */
+  signingKey?: string | null;
 }
 
 const HEADER = 6;
@@ -40,7 +50,8 @@ export class SimulatedHub {
   running: 0 | 1 = 0;
   /** Set when the hub restarted: the link drops, as USB does on a reset. */
   restarted = false;
-  #opts: Required<Omit<SimHubOptions, 'hub'>> & { hub: string };
+  #opts: Required<Omit<SimHubOptions, 'hub' | 'signingKey'>> &
+    Pick<SimHubOptions, 'signingKey'> & { hub: string };
   #rx: number[] = [];
   #rolledBack: string | null = null;
   #update:
@@ -59,7 +70,11 @@ export class SimulatedHub {
       ...options,
     };
     this.slots = [
-      { version: options.version, state: 'valid' },
+      {
+        version: options.version,
+        state: 'valid',
+        signingKey: options.signingKey ?? null,
+      },
       { state: 'empty' },
     ];
   }
@@ -106,6 +121,16 @@ export class SimulatedHub {
     this.running = this.running === 0 ? 1 : 0;
   }
 
+  /** The fingerprint of the key that signed an image whose block matches
+   * it, or null. */
+  #imageKey(image: Uint8Array): string | null {
+    const sector = signatureSector(image);
+    if (!sector) return null;
+    if (!equal(this.#opts.sha256(sector.signed), sector.imageDigest))
+      return null;
+    return hex(this.#opts.sha256(sector.key));
+  }
+
   #manifest() {
     const other = this.slots[this.running === 0 ? 1 : 0];
     return {
@@ -132,6 +157,9 @@ export class SimulatedHub {
             ? (other.version ?? null)
             : null,
         rolledBack: this.#rolledBack,
+        ...(this.#opts.signingKey !== undefined
+          ? { signingKey: this.slots[this.running].signingKey ?? null }
+          : {}),
       },
     };
   }
@@ -252,7 +280,9 @@ export class SimulatedHub {
           return encodeOtaReply(type, OTA_RESULT.badHash, u.held);
         }
         const desc = appDescription(u.data);
-        if (!desc) {
+        const key = this.#imageKey(u.data);
+        const trusted = this.slots[this.running].signingKey;
+        if (!desc || (trusted && key !== trusted)) {
           this.#update = undefined;
           return encodeOtaReply(type, OTA_RESULT.badImage, u.held);
         }
@@ -260,6 +290,7 @@ export class SimulatedHub {
           image: u.data,
           version: desc.version,
           state: 'new',
+          signingKey: key,
         };
         this.#update = undefined;
         this.running = other; // otadata now points at the new slot
@@ -282,6 +313,10 @@ export class SimulatedHub {
         return undefined;
     }
   }
+}
+
+function hex(b: Uint8Array) {
+  return Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
 }
 
 function equal(a: Uint8Array, b: Uint8Array) {

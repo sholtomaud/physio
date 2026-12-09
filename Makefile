@@ -17,12 +17,14 @@ AGENTIC_UPLIFT     ?= ../agentic-uplift
 # (docs/adr/0002-firmware-toolchain.md). .github/workflows/firmware.yml pins the same.
 IDF_IMAGE          := docker.io/espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91
 RUN_IDF            := $(CONTAINER_BIN) run --rm -v $(CURDIR)/firmware/hub:/project -w /project $(IDF_IMAGE)
+# Your firmware signing key (#70), relative to firmware/hub. Never committed.
+SIGNING_KEY        ?= keys/signing-key.pem
 BUILD_ARGS         := --build-arg NODE_VERSION=$(NODE_VERSION) --build-arg PLAYWRIGHT_VERSION=$(PLAYWRIGHT_VERSION)
 RUN_DEV            := $(CONTAINER_BIN) run --rm -v $(CURDIR):$(WORKDIR) $(IMAGE_DEV)
 UPLIFT             := $(CONTAINER_BIN) run --rm -v $(CURDIR):$(WORKDIR) -v $(abspath $(AGENTIC_UPLIFT)):/uplift $(IMAGE_DEV) sh -c
 
 .DEFAULT_GOAL := help
-.PHONY: help start image image-app install dev verify test e2e build serve stop uplift-clone proof-check proof-lock firmware firmware-test clean
+.PHONY: help start image image-app install dev verify test e2e build serve stop uplift-clone proof-check proof-lock firmware firmware-key firmware-test clean
 
 help: ## List the targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-12s %s\n", $$1, $$2}'
@@ -68,8 +70,15 @@ build: start ## Production build into dist/
 # Hub firmware (ESP-IDF), in Espressif's pinned image
 # --------------------------------------------------
 
-firmware: start ## Build the hub firmware; the files to install are in firmware/hub/build/release/
-	$(RUN_IDF) sh -c 'idf.py build >/dev/null && sh release.sh build build/release && cat build/release/SHA256SUMS'
+firmware-key: start ## Generate your firmware signing key, once, in firmware/hub/keys/ (back it up)
+	@test ! -e firmware/hub/$(SIGNING_KEY) || { echo "firmware/hub/$(SIGNING_KEY) exists; not overwriting it."; exit 1; }
+	mkdir -p firmware/hub/keys
+	$(RUN_IDF) sh -c 'espsecure generate-signing-key --version 2 --scheme rsa3072 $(SIGNING_KEY) >/dev/null && espsecure digest-sbv2-public-key --keyfile $(SIGNING_KEY) --output /tmp/key.digest >/dev/null && echo "Key fingerprint: $$(od -An -tx1 -v /tmp/key.digest | tr -d " \n")"'
+	@echo "Back up firmware/hub/$(SIGNING_KEY) now: without it, hubs installed with it take no more updates over the link."
+
+firmware: start ## Build and sign the hub firmware; the files to install are in firmware/hub/build/release/
+	@test -e firmware/hub/$(SIGNING_KEY) || { echo "No signing key: run 'make firmware-key' first (firmware/hub/README.md)."; exit 1; }
+	$(RUN_IDF) sh -c 'idf.py build >/dev/null && sh release.sh build build/release $(SIGNING_KEY) && cat build/release/SHA256SUMS && echo "Signed by key $$(cat build/release/signing-key.sha256)"'
 
 firmware-test: start ## Host-test the firmware's framing and OTA against the protocol's golden vectors
 	$(RUN_IDF) sh test/run.sh

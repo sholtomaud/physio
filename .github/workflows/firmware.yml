@@ -48,10 +48,25 @@ jobs:
             echo "$a  $f"
             if [ "$a" != "$b" ]; then echo "::error::$f is not reproducible ($a vs $b)"; exit 1; fi
           done
-      - name: Collect the images
-        run: sh firmware/hub/release.sh firmware/hub/build hub-firmware
+      - name: Sign with a throwaway key and collect the images
+        # CI never holds a real key (#70). This key is made for the run and
+        # not kept, so these images are for testing: a hub installed with
+        # its owner's key refuses updates signed by it.
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-key"
+          docker run --rm -v "$PWD/firmware/hub:/project" -v "$RUNNER_TEMP/ci-key:/keys" -w /project "$IDF_IMAGE" \
+            sh -c 'espsecure generate-signing-key --version 2 --scheme rsa3072 /keys/throwaway.pem && sh release.sh build /project/ci-release /keys/throwaway.pem; s=$?; shred -u /keys/throwaway.pem; exit $s'
+          test ! -e "$RUNNER_TEMP/ci-key/throwaway.pem"
+          mkdir -p hub-firmware
+          cp -r firmware/hub/ci-release/. hub-firmware/
+      - name: No private keys in the repository
+        run: |
+          if git grep -lE 'BEGIN [A-Z ]*PRIVATE KEY-{5}' ; then
+            echo "::error::a private key is committed"
+            exit 1
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: hub-firmware
+          name: hub-firmware-test-key
           path: hub-firmware/
           if-no-files-found: error

@@ -7,6 +7,17 @@ import {
   type BundleFile,
   type FlashPlan,
 } from '../../core/firmware/bundle.ts';
+import {
+  decideUpdate,
+  keyChange,
+  signerText,
+} from '../../core/firmware/trust.ts';
+import {
+  expectHubKey,
+  expectedHubKey,
+  knownHubKey,
+  rememberHubKey,
+} from '../../storage/hub-keys.ts';
 import type { CalibrationWizardComponent } from '../calibration-wizard/calibration-wizard.ts';
 import '../calibration-wizard/calibration-wizard.ts';
 import template from './hub-page.html?raw';
@@ -68,6 +79,11 @@ export class HubPageComponent extends BaseComponent {
     });
     this.delegate('click', '[data-install]', () => void this.#install());
     this.delegate('click', '[data-update]', () => void this.#update());
+    this.delegate('click', '[data-accept-key]', () => {
+      const m = hubConnection.session.manifest;
+      if (m?.ota?.signingKey) rememberHubKey(m.hub, m.ota.signingKey);
+      this.#renderUpdate();
+    });
     // The installer (esptool-js) loads on its own, after the page, and once
     // loaded the service worker keeps it for offline use (PL-1).
     if (hubConnection.supported) void flasher().then((m) => m.preloadFlasher());
@@ -104,7 +120,7 @@ export class HubPageComponent extends BaseComponent {
     this.#plan = result.plan;
     this.#renderInstall(
       [],
-      `Firmware ${result.plan.version} checked: ${result.plan.images.length} images match SHA256SUMS.`
+      `Firmware ${result.plan.version} checked: ${result.plan.images.length} images match SHA256SUMS. ${signerText(result.plan.signingKey)}`
     );
   }
 
@@ -169,6 +185,8 @@ export class HubPageComponent extends BaseComponent {
       );
       progress.value = 1;
       hubConnection.expectFirmware(plan.version);
+      // A hub reinstalled over USB may now report another key: expected.
+      expectHubKey(plan.signingKey);
       state.textContent = `Installed firmware ${plan.version}, and the flash matches what was written. The hub restarted: connect it to check its version.`;
     } catch (error) {
       state.textContent = `Install failed: ${(error as Error).message}. Nothing is lost: put the hub in download mode (below) and try again.`;
@@ -181,10 +199,40 @@ export class HubPageComponent extends BaseComponent {
     }
   }
 
+  /** Remembers the key a hub reports the first time, or after it was
+   * reinstalled over USB with that key (trust on first use, ADR 0003). */
+  #noteHubKey(hub: string, key: string | null | undefined) {
+    if (!key) return;
+    const known = knownHubKey(hub);
+    if (known === key) return;
+    if (!known || expectedHubKey() === key) {
+      rememberHubKey(hub, key);
+      expectHubKey(null);
+    }
+  }
+
   #renderUpdate() {
     const s = hubConnection.session;
     const u = hubConnection.update;
     const ota = s.manifest?.ota;
+    if (s.manifest) this.#noteHubKey(s.manifest.hub, ota?.signingKey);
+    const known = s.manifest ? knownHubKey(s.manifest.hub) : undefined;
+    const changed = keyChange(ota?.signingKey, known);
+    const trust =
+      this.#plan && ota
+        ? decideUpdate({
+            bundleKey: this.#plan.signingKey,
+            hubKey: ota.signingKey,
+            knownKey: known,
+          })
+        : undefined;
+    const trustEl = this.#el('[data-update-trust]');
+    trustEl.textContent = changed ?? trust?.message ?? '';
+    trustEl.className =
+      changed || (trust && !trust.allowed)
+        ? 'text-sm text-red-700 dark:text-red-400'
+        : 'text-sm';
+    this.#el('[data-accept-key]').hidden = !changed;
     const busy = u.phase === 'sending' || u.phase === 'restarting';
     this.#el('[data-update-section]').hidden = !ota && u.phase === 'idle';
     this.#el('[data-ota-state]').textContent = ota
@@ -197,7 +245,11 @@ export class HubPageComponent extends BaseComponent {
           .join(' ')
       : '';
     this.#el<HTMLButtonElement>('[data-update]').disabled =
-      !this.#plan || !ota || !hubConnection.connected || busy;
+      !this.#plan ||
+      !ota ||
+      !hubConnection.connected ||
+      busy ||
+      !trust?.allowed;
     const progress = this.#el<HTMLProgressElement>('[data-update-progress]');
     progress.hidden = u.phase === 'idle';
     progress.value = u.progress;

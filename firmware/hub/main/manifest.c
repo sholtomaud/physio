@@ -25,11 +25,11 @@ static const char CHANNELS[] =
 #endif
     ;
 
-static char manifest[1280];
+static char manifest[1400];
 
 // Built on every call: the OTA state changes when an update is confirmed.
 const char *manifest_json(void) {
-  char ota[200];
+  char ota[300];
   ota_manifest_json(ota, sizeof ota);
   // The firmware version is PROJECT_VER in CMakeLists.txt.
   snprintf(manifest, sizeof manifest,

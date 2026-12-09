@@ -84,6 +84,9 @@ export interface OtaManifest {
   state: 'valid' | 'pending-verify';
   previous: string | null;
   rolledBack: string | null;
+  /** SHA-256 of the key that signed the running app, null if unsigned;
+   * absent on hubs from before #70. */
+  signingKey?: string | null;
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> =>
@@ -104,5 +107,15 @@ export function validateOta(value: unknown): string[] {
     problems.push('ota.previous: must be a string or null');
   if (!textOrNull(value.rolledBack))
     problems.push('ota.rolledBack: must be a string or null');
+  // #70: optional, so hubs from before signing still validate.
+  if (
+    value.signingKey !== undefined &&
+    value.signingKey !== null &&
+    !(
+      typeof value.signingKey === 'string' &&
+      /^[0-9a-f]{64}$/.test(value.signingKey)
+    )
+  )
+    problems.push('ota.signingKey: must be 64 lowercase hex digits or null');
   return problems;
 }
