@@ -9,8 +9,9 @@ const PASS = 'correct horse battery staple';
 const REC = '01JF0000000000000000000001';
 const OPFS = '01JF0000000000000000000002';
 
+/** Seeds the stores; resolves true when the OPFS sample file was written. */
 async function seed(page) {
-  await page.evaluate(
+  return page.evaluate(
     async ([REC, OPFS]) => {
       const db = await new Promise((resolve, reject) => {
         const r = indexedDB.open('physio');
@@ -58,15 +59,31 @@ async function seed(page) {
         createdAt: '2026-12-09T08:31:00.000+11:00',
         data: { label: 'PPG', fs: 2, unit: 'au', samples: 2 },
       });
+      // WebKit's ephemeral (test) sessions have no usable OPFS: getDirectory
+      // rejects with UnknownError. The app then keeps samples in IndexedDB
+      // (src/storage/samples.ts), so the seed does the same there.
+      let root;
+      try {
+        root = await navigator.storage.getDirectory();
+      } catch {
+        root = undefined;
+      }
+      if (!root) {
+        await put('samples', {
+          id: OPFS,
+          samples: new Float32Array([1.5, -2]),
+        });
+        db.close();
+        return false;
+      }
       db.close();
-      const dir = await (
-        await navigator.storage.getDirectory()
-      ).getDirectoryHandle('samples', { create: true });
+      const dir = await root.getDirectoryHandle('samples', { create: true });
       const w = await (
         await dir.getFileHandle(`${OPFS}.f32`, { create: true })
       ).createWritable();
       await w.write(new Float32Array([1.5, -2]));
       await w.close();
+      return true;
     },
     [REC, OPFS]
   );
@@ -116,7 +133,7 @@ test('encrypting stores nothing readable, survives a wrong passphrase, and turns
 }) => {
   test.setTimeout(60_000);
   await openData(page);
-  await seed(page);
+  const opfs = await seed(page);
   const section = page.getByRole('region', {
     name: 'Encryption on this device',
   });
@@ -151,7 +168,7 @@ test('encrypting stores nothing readable, survives a wrong passphrase, and turns
         new Uint8Array(await file.arrayBuffer()).subarray(0, 4)
       );
     }, OPFS);
-  expect(await opfsHead()).toEqual([0x50, 0x53, 0x45, 0x31]); // "PSE1"
+  if (opfs) expect(await opfsHead()).toEqual([0x50, 0x53, 0x45, 0x31]); // "PSE1"
 
   // A reload locks it; the banner says so on every page.
   await page.reload();
@@ -190,7 +207,7 @@ test('encrypting stores nothing readable, survives a wrong passphrase, and turns
   expect(plain.checkins).toContain('"rmssd":40');
   expect(plain.checkins).not.toContain('__sealed');
   expect(plain.meta).toBe('[]');
-  expect(await opfsHead()).toEqual([0, 0, 0xc0, 0x3f]); // 1.5 as float32
+  if (opfs) expect(await opfsHead()).toEqual([0, 0, 0xc0, 0x3f]); // 1.5 as float32
 });
 
 test('a vault downloaded with a passphrase imports only with it (DP-3)', async ({
