@@ -1,0 +1,185 @@
+{
+  "$schema": "schemas/hypotheses.schema.json",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "title": "Morning RMSSD drops after a hard day and recovers within days",
+      "statement": "On mornings after hard exercise, RMSSD is below the person's own 7-day baseline more often than on other mornings, and returns to baseline within a few days.",
+      "prediction": "Post-exercise mornings have lower ln RMSSD relative to the 7-day baseline than other mornings.",
+      "refutation": "The difference between post-exercise and other mornings is smaller than RMSSD's smallest detectable change, over at least the pre-registered number of post-exercise mornings.",
+      "conjecture": false,
+      "measures": [
+        "hrv"
+      ],
+      "primaryOutcome": "hrv",
+      "design": "observational",
+      "readiness": "testable-now",
+      "analysisPlan": {
+        "test": "Difference in mean ln RMSSD minus 7-day baseline, post-exercise mornings against the rest, with an AR(1)-adjusted interval",
+        "effectSize": "difference in ln RMSSD",
+        "interval": "95% t interval",
+        "alpha": null,
+        "minimumData": "10 post-exercise mornings and 20 other mornings, quality 1"
+      },
+      "status": "planned",
+      "cite": [
+        "Plews2013",
+        "TaskForce1996"
+      ]
+    },
+    {
+      "id": "H2",
+      "title": "Slow breathing practice raises next-morning RMSSD",
+      "statement": "During weeks with a daily slow-breathing session, morning RMSSD is higher than during weeks without.",
+      "prediction": "Morning RMSSD in the B phase exceeds both A phases.",
+      "refutation": "The B phase does not differ from the A phases by more than the smallest detectable change, with the pre-registered analysis.",
+      "conjecture": true,
+      "measures": [
+        "hrv"
+      ],
+      "primaryOutcome": "hrv",
+      "design": "n-of-1",
+      "readiness": "testable-now",
+      "analysisPlan": {
+        "test": "B − A by least squares with AR(1) errors (src/core/nof1/analyse.ts)",
+        "effectSize": "mean difference B − A in RMSSD, ms",
+        "interval": "95% t interval",
+        "alpha": null,
+        "minimumData": "7 mornings with a quality-1 value per phase label"
+      },
+      "status": "planned",
+      "cite": [
+        "Zaccaro2018",
+        "Lehrer2020",
+        "Kravitz2014"
+      ]
+    },
+    {
+      "id": "H3",
+      "title": "Resting heart rate falls during an aerobic training block",
+      "statement": "Morning resting heart rate is lower at the end of a block of regular aerobic training than before it, and drifts back after it.",
+      "prediction": "Morning resting heart rate in the B phase is below both A phases.",
+      "refutation": "The B phase is not lower than both A phases by more than the smallest detectable change.",
+      "conjecture": true,
+      "measures": [
+        "resting-heart-rate"
+      ],
+      "primaryOutcome": "resting-heart-rate",
+      "design": "n-of-1",
+      "readiness": "testable-now",
+      "analysisPlan": {
+        "test": "B − A by least squares with AR(1) errors (src/core/nof1/analyse.ts)",
+        "effectSize": "mean difference B − A in resting heart rate, bpm",
+        "interval": "95% t interval",
+        "alpha": null,
+        "minimumData": "7 mornings with a quality-1 value per phase label"
+      },
+      "status": "planned",
+      "cite": [
+        "Kravitz2014"
+      ]
+    },
+    {
+      "id": "H4",
+      "title": "Morning temperature and resting heart rate move together",
+      "statement": "Outside illness, a person's morning temperature and resting heart rate are positively correlated from day to day.",
+      "prediction": "A positive within-person correlation between morning temperature and resting heart rate.",
+      "refutation": "The correlation's pre-registered interval includes zero, or lies below it.",
+      "conjecture": true,
+      "measures": [
+        "body-temperature",
+        "resting-heart-rate"
+      ],
+      "primaryOutcome": "resting-heart-rate",
+      "design": "observational",
+      "readiness": "testable-now",
+      "analysisPlan": {
+        "test": "Within-person correlation of morning temperature and resting heart rate, days marked as illness excluded, interval adjusted for autocorrelation",
+        "effectSize": "Pearson r",
+        "interval": "95% interval",
+        "alpha": null,
+        "minimumData": "30 mornings with both values"
+      },
+      "status": "planned",
+      "cite": [
+        "Protsiv2020"
+      ]
+    },
+    {
+      "id": "H5",
+      "title": "Critical force is repeatable and responds to training",
+      "statement": "Two critical-force tests within a week agree within the smallest detectable change, and a block of finger training raises critical force by more than that.",
+      "prediction": "Test-retest difference inside the published repeatability; post-block rise above the smallest detectable change.",
+      "refutation": "Repeat tests differ by more than the published repeatability on our rig, or the post-block change is inside the smallest detectable change.",
+      "conjecture": false,
+      "measures": [
+        "finger-force-climbing"
+      ],
+      "primaryOutcome": "finger-force-climbing",
+      "design": "test-retest",
+      "readiness": "needs-hardware",
+      "analysisPlan": {
+        "test": "Test-retest difference, then post-block minus pre-block critical force",
+        "effectSize": "difference in critical force, N",
+        "interval": "against the published smallest detectable change",
+        "alpha": null,
+        "minimumData": "two baseline tests within 7 days and one after the block"
+      },
+      "status": "planned",
+      "cite": [
+        "Giles2021",
+        "Balas2024"
+      ]
+    },
+    {
+      "id": "H6",
+      "title": "A W′-balance model predicts failure in intermittent finger loading",
+      "statement": "A critical-force and W′ model calibrated to one 4-minute test predicts when force fails in a different intermittent protocol better than the person's average time to failure.",
+      "prediction": "Lower prediction error for time to failure than the baseline of the person's average.",
+      "refutation": "The prediction error is not smaller than the baseline's by the pre-registered margin.",
+      "conjecture": true,
+      "measures": [
+        "finger-force-climbing"
+      ],
+      "primaryOutcome": "finger-force-climbing",
+      "design": "model-comparison",
+      "readiness": "needs-model",
+      "analysisPlan": {
+        "test": "Absolute error of predicted against observed time to failure, model against baseline, prediction sealed before the second session",
+        "effectSize": "difference in absolute error, s",
+        "interval": "95% interval over repeated sessions",
+        "alpha": null,
+        "minimumData": "5 calibrate-then-predict session pairs"
+      },
+      "status": "planned",
+      "cite": [
+        "Giles2021"
+      ]
+    },
+    {
+      "id": "H7",
+      "title": "A storage model predicts tomorrow's RMSSD better than the 7-day mean",
+      "statement": "A model in which training load draws down a recovery storage that refills with a fitted time constant predicts the next morning's RMSSD better than the 7-day rolling mean.",
+      "prediction": "Lower out-of-sample one-step-ahead error than the 7-day mean.",
+      "refutation": "The model's out-of-sample error is not lower than the 7-day mean's.",
+      "conjecture": true,
+      "measures": [
+        "hrv"
+      ],
+      "primaryOutcome": "hrv",
+      "design": "model-comparison",
+      "readiness": "needs-model",
+      "analysisPlan": {
+        "test": "Rolling one-step-ahead prediction; mean squared error of the model against the 7-day mean",
+        "effectSize": "ratio of mean squared errors",
+        "interval": "95% interval by block bootstrap over weeks",
+        "alpha": null,
+        "minimumData": "60 mornings after a 28-day calibration period"
+      },
+      "status": "planned",
+      "cite": [
+        "Plews2013"
+      ]
+    }
+  ]
+}

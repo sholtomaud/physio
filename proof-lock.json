@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "d898dbaf7419be7c6f88c0c224116b22c56feada6153fafbb113c91013ffeef1",
+  "rootSha256": "3a8ee752051982a81c69d8b180344363ddeec28eb246b98104910beb68eac8ac",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -49,9 +49,19 @@
       "sha256": "a220c1fa9d2a6041722c8ed725f5f7b13d80cd0571199ac2712d063af9f4dd02"
     },
     {
+      "path": "e2e/bluetooth.spec.js",
+      "zone": "tests",
+      "sha256": "845da438ff4997521666a697beaa2d077363d4066e3375a467c9fbfd5983dc1b"
+    },
+    {
       "path": "e2e/calibration.spec.js",
       "zone": "tests",
       "sha256": "5ec33e23e26cb3b8b439733e6c19044a8edf81de7ae31a31d13de7b50de7ed21"
+    },
+    {
+      "path": "e2e/checkin.spec.js",
+      "zone": "tests",
+      "sha256": "a096af3e27a85d140cd105cf7ec4f3aacd2680f0b4001efe0c814a94abf5fd1a"
     },
     {
       "path": "e2e/critical-force.spec.js",
@@ -67,6 +77,16 @@
       "path": "e2e/hub.spec.js",
       "zone": "tests",
       "sha256": "bcfbd36f2279974d8f398269d32d5f73d7d87871169e05f4e05e6e303c08f743"
+    },
+    {
+      "path": "e2e/isolation.spec.js",
+      "zone": "tests",
+      "sha256": "0a08aaca04dc280e7d672f3a5b7b0b65363888830e0b6c3be15ce832c2031ec4"
+    },
+    {
+      "path": "e2e/isometric.spec.js",
+      "zone": "tests",
+      "sha256": "897935aaf6b23a23e5e2ca6bc70098e88e618ec241fb31efc988371d41db4c19"
     },
     {
       "path": "e2e/screening.spec.js",
@@ -119,6 +139,11 @@
       "sha256": "cc445c2b466de42abe6cf666c51f3f314961c5f80c41592ab1038213993af5f6"
     },
     {
+      "path": "scripts/build-guide-ecg.test.ts",
+      "zone": "tests",
+      "sha256": "98ef1692653b65d6a100b8d09c43cb56dd622e0fa988f1c501c153f5af9e5bf3"
+    },
+    {
       "path": "scripts/build-guide.test.ts",
       "zone": "tests",
       "sha256": "1fe2d4c3beb52840e90ca8bf3de7431c107224a86852b42f0b92aae765bf7535"
@@ -136,12 +161,22 @@
     {
       "path": "scripts/evidence.ts",
       "zone": "harness",
-      "sha256": "06f8a3bcc331dc33ab1ec523af908afcc46543a1353f5e386ae045e5b2b47f4c"
+      "sha256": "b04e340d29bf71043bc1edc040d332222053163265875027e9040ca1530afcea"
+    },
+    {
+      "path": "scripts/hub-sim-ecg.test.ts",
+      "zone": "tests",
+      "sha256": "dcb9665d0449e2e0b9768a5c5cfcc308323340a5750c650768640bb972e7657e"
     },
     {
       "path": "scripts/hub-sim.test.ts",
       "zone": "tests",
       "sha256": "7997e5fd7631b11bdebfe0cfb62a27be4d8710512e6e04c67f38d3a341298145"
+    },
+    {
+      "path": "scripts/hypotheses.test.ts",
+      "zone": "tests",
+      "sha256": "c7ba833c85e9d44fd080311dca290229c7cd35bafa8ef2df3271d43232e837dc"
     },
     {
       "path": "scripts/mitdb.test.ts",
@@ -174,6 +209,11 @@
       "sha256": "ddadc522441da62041341868f07c559b0de4f65560388f62a4aad710e310182c"
     },
     {
+      "path": "src/core/checkin/checkin.test.ts",
+      "zone": "tests",
+      "sha256": "b3ef2d43f5c22ec5f8243b767443306ed8770cbc818f517633239fc16e537cfb"
+    },
+    {
       "path": "src/core/dsp/filters.test.ts",
       "zone": "tests",
       "sha256": "d46b0f97cd9b55dba7b2d04aec144d794fd6763902700426a87ccbb7738194b1"
@@ -187,6 +227,11 @@
       "path": "src/core/dsp/qrs.test.ts",
       "zone": "tests",
       "sha256": "88bfd0ded071b80d6cf0f021c1fb562917257ca9e145e60fb686da2adbc167b0"
+    },
+    {
+      "path": "src/core/evidence/hypotheses.test.ts",
+      "zone": "tests",
+      "sha256": "90e5b9ea4e5f3b50ce5631474997c2af88c9a2863ca286aed933ff2e62f6b0b0"
     },
     {
       "path": "src/core/evidence/integrity.test.ts",
@@ -244,6 +289,21 @@
       "sha256": "c5c06b7af2117297d57911150bcc59e86805e6a3b40640ea58e90f664d82ec51"
     },
     {
+      "path": "src/core/measures/hrv.test.ts",
+      "zone": "tests",
+      "sha256": "656f2188e551548c98605264da4ae7cddffa606052dd7e6f214704ed2101112e"
+    },
+    {
+      "path": "src/core/measures/isometric.test.ts",
+      "zone": "tests",
+      "sha256": "433eb6f005ecd68f3c19b3f2816f2e5d0bebb65371601f1dc899826ddd68c148"
+    },
+    {
+      "path": "src/core/nof1/nof1.test.ts",
+      "zone": "tests",
+      "sha256": "5dd5e704b2e433b7ee629406ace70b59907d20302b3bbe0ac0f55162306bad92"
+    },
+    {
       "path": "src/core/protocol/codec.test.ts",
       "zone": "tests",
       "sha256": "461e41d40d4e5d4a2818bb90087d755c8560310399f7c17aaca8cbaddf8fc9c1"
@@ -254,9 +314,19 @@
       "sha256": "55fcc8ebf8ab8a545ea00cac1427cae9ad2244695a45b2fd443601720b68a26d"
     },
     {
+      "path": "src/core/protocol/heart-rate.test.ts",
+      "zone": "tests",
+      "sha256": "98aa0b6b304fcef3cedc6bfbb2910e4e03182503334bf1911376321d7f291b41"
+    },
+    {
       "path": "src/core/protocol/manifest.test.ts",
       "zone": "tests",
       "sha256": "797709c388e50e5799b5e868afc4de772e21824eea3ee6160817648e99254e8d"
+    },
+    {
+      "path": "src/core/protocol/session-isolation.test.ts",
+      "zone": "tests",
+      "sha256": "8ad5e16128c0e17257a9d60191dda37c62186e5b343961a6d1d3958e78669f70"
     },
     {
       "path": "src/core/protocol/session.test.ts",
@@ -267,6 +337,21 @@
       "path": "src/core/protocol/simulate.test.ts",
       "zone": "tests",
       "sha256": "c4ffe796a7fab81bb12488120ef4c1203b47cd54e4d06c78a5cd2b7a6c78bd4d"
+    },
+    {
+      "path": "src/core/quality/sqi.test.ts",
+      "zone": "tests",
+      "sha256": "b81e86230b3c583f72e468913dfe2dbe588359dd965e9a6e97f917b663242905"
+    },
+    {
+      "path": "src/core/rig/statics.test.ts",
+      "zone": "tests",
+      "sha256": "c9712328a236322f54deb94bf8b5cb58b0bc1d52529f556f7e22f8362be20ac2"
+    },
+    {
+      "path": "src/core/safety/isolation.test.ts",
+      "zone": "tests",
+      "sha256": "2ca7d6e4d0a6a268b8a8e6f430814671f2031d7ad66febd96c2778f4070c49cf"
     },
     {
       "path": "src/core/safety/screening.test.ts",
@@ -281,7 +366,7 @@
     {
       "path": "uplift.config.json",
       "zone": "harness",
-      "sha256": "6c4c8064bffa88dfbb19dda20778184fb8f6aa6892837d2f639dd8166ebdd291"
+      "sha256": "275c479fc7303c74c97dfe5705e68336d9afba00315a2291da4e014efbc75835"
     },
     {
       "path": "validation/qrs-floors.json",

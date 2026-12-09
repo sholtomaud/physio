@@ -45,6 +45,15 @@ follow. It is the answer to "no fuzzy stuff".
   algorithm have been compared with a reference and the result recorded;
   until then it can raise a hypothesis but not change a probability.
 
+- **E11. Hypotheses are pre-registered.** A hypothesis physio tests is
+  stored in `evidence/hypotheses.json` with its prediction, what would
+  refute it, its measures, design and analysis plan
+  ([generated list](hypotheses.md)). When it moves to *collecting*, the plan
+  is sealed in `evidence/plans/<id>.plan.json` under the proof lock, so it
+  can't be changed after the data is seen without the `allow-test-change`
+  label and an attestation, and a result under a changed plan is marked as
+  such. Results stay on the person's device (`private/`, ignored by git).
+
 ## 2. The evidence register
 
 The register of measures and interventions, with their citations, certainty

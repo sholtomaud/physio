@@ -41,3 +41,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** allow-harness-change: seals the QRS validation (#16, MS-4) as harness: scripts/mitdb.ts, validation/qrs-floors.json, src/core/dsp/match.ts, src/core/io/wfdb.ts and the QRS validation workflow, so the MIT-BIH floors (gross Se and PPV 99.5%, per record Se 95% and PPV 98%) can only change with this label. Adds harness only; no existing test or harness file is weakened.
 - **Previous Attestation:** `aecf87dc2028c1c2b15bc25ac055dd1d7a786adddcfc4c4db1ee769cb503a65b`
 - **Attestation SHA-256:** `8043c757d33bbfe8d9c0a8fe59df2e6008e2b7471ae6b53eebca1cdc6a3a29c7`
+
+## 2026-12-09T14:20:16Z — `92128a8` (PASS)
+
+- **Commit:** `92128a8`
+- **Timestamp:** `2026-12-09T14:20:16Z`
+- **Proof Lock Root SHA-256:** `3a8ee752051982a81c69d8b180344363ddeec28eb246b98104910beb68eac8ac`
+- **Verdict:** `PASS`
+- **Summary:** Hypothesis registry (#74): scripts/evidence.ts now also validates evidence/hypotheses.json against the register, the references and the sealed plans, and generates docs/hypotheses.md. uplift.config.json adds evidence/plans/*.plan.json as test files so a sealed analysis plan can only change with allow-test-change. No existing check is removed or weakened; evidence:check passes the same store as before plus the registry.
+- **Previous Attestation:** `8043c757d33bbfe8d9c0a8fe59df2e6008e2b7471ae6b53eebca1cdc6a3a29c7`
+- **Attestation SHA-256:** `386e6aa2573368537895f2a62a71b4d37ac6503e0c97bf5ce348149486a2f481`

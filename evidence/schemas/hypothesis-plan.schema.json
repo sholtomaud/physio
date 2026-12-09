@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "physio sealed hypothesis plan",
+  "description": "The analysis plan of one hypothesis as sealed when it moved to collecting (#74). Under the proof lock: change it only with the allow-test-change label and an attestation.",
+  "type": "object",
+  "required": ["hypothesis", "sealedAt", "analysisPlan"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "hypothesis": { "type": "string", "pattern": "^H[0-9]+$" },
+    "sealedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "analysisPlan": { "type": "object" },
+    "nof1": { "type": "object" }
+  }
+}

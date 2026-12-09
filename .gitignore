@@ -17,3 +17,6 @@ test-results/
 Thumbs.db
 *.log
 .cache/
+
+# Personal results (scripts/hypotheses.ts); never committed
+private/
