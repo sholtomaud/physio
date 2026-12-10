@@ -11,7 +11,7 @@ located and read. ◐ = not yet machine-checked. CI fails on any DOI that does
 not resolve or does not match (requirement EV-4), and a playbook may cite only
 ✓ entries.
 
-71 of 73 references are ✓.
+72 of 74 references are ✓.
 
 ## Open and low-cost medical hardware (prior art)
 
