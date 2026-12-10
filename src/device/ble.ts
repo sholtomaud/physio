@@ -62,8 +62,13 @@ async function open(service: string) {
 /** Asks a hub to send its manifest again (docs/protocol.md §1). */
 const MANIFEST_REQUEST = new Uint8Array([0x4d]);
 
+/** Bytes per write to the hub's RX characteristic: the default ATT MTU (23)
+ * less its 3-byte header, which every BLE link supports. */
+const BLE_WRITE = 20;
+
 export class BleHub {
   #device: DeviceLike | undefined;
+  #rx: CharacteristicLike | undefined;
   #onEvents: (events: DecodedEvent[]) => void;
   #onClose: (error?: Error) => void;
   #onDisconnected = () => this.#closed();
@@ -89,7 +94,28 @@ export class BleHub {
     });
     await tx.startNotifications();
     const rx = await service.getCharacteristic(HUB_RX);
+    this.#rx = rx;
     await rx.writeValue(MANIFEST_REQUEST);
+  }
+
+  #writes: Promise<void> = Promise.resolve();
+
+  /** Sends bytes to the hub's RX characteristic, in MTU-sized writes, in
+   * order: GATT allows one operation at a time. */
+  send(bytes: Uint8Array): Promise<void> {
+    const write = this.#writes.then(async () => {
+      if (!this.#rx || !this.#device)
+        throw new Error('the hub is not connected');
+      for (let at = 0; at < bytes.length; at += BLE_WRITE)
+        await this.#rx.writeValue(bytes.slice(at, at + BLE_WRITE));
+    });
+    this.#writes = write.catch(() => undefined);
+    return write;
+  }
+
+  /** Bluetooth needs the picker again after a restart. */
+  async reopen(): Promise<void> {
+    throw new Error('reconnect the hub over Bluetooth');
   }
 
   async disconnect(): Promise<void> {
@@ -101,6 +127,7 @@ export class BleHub {
     const device = this.#device;
     if (!device) return;
     this.#device = undefined;
+    this.#rx = undefined;
     device.removeEventListener('gattserverdisconnected', this.#onDisconnected);
     this.#onClose();
   }

@@ -2,8 +2,8 @@ name: Firmware
 
 # Builds the hub firmware in the pinned ESP-IDF image (docs/adr/0002), checks
 # the build is reproducible by building again in another folder and comparing
-# SHA-256s, host-tests the framing against the protocol's golden vector, and
-# keeps the images as an artifact (#67).
+# SHA-256s, host-tests the framing and OTA against the protocol's golden
+# vectors, and keeps the images as an artifact (#67, #69).
 
 on:
   pull_request:
@@ -31,13 +31,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Host test of the framing
-        run: |
-          mkdir -p firmware/hub/build-host
-          cc -std=c11 -Wall -Wextra -Werror -Ifirmware/hub/main \
-            firmware/hub/main/protocol.c firmware/hub/test/host_test.c \
-            -o firmware/hub/build-host/host_test
-          firmware/hub/build-host/host_test
+      - name: Host tests (framing, SHA-256, OTA)
+        run: sh firmware/hub/test/run.sh
       - name: Pull the ESP-IDF image
         run: docker pull "$IDF_IMAGE"
       - name: Build
@@ -53,16 +48,25 @@ jobs:
             echo "$a  $f"
             if [ "$a" != "$b" ]; then echo "::error::$f is not reproducible ($a vs $b)"; exit 1; fi
           done
-      - name: Collect the images
+      - name: Sign with a throwaway key and collect the images
+        # CI never holds a real key (#70). This key is made for the run and
+        # not kept, so these images are for testing: a hub installed with
+        # its owner's key refuses updates signed by it.
         run: |
+          mkdir -p "$RUNNER_TEMP/ci-key"
+          docker run --rm -v "$PWD/firmware/hub:/project" -v "$RUNNER_TEMP/ci-key:/keys" -w /project "$IDF_IMAGE" \
+            sh -c 'espsecure generate-signing-key --version 2 --scheme rsa3072 /keys/throwaway.pem && sh release.sh build /project/ci-release /keys/throwaway.pem; s=$?; shred -u /keys/throwaway.pem; exit $s'
+          test ! -e "$RUNNER_TEMP/ci-key/throwaway.pem"
           mkdir -p hub-firmware
-          cd firmware/hub/build
-          cp bootloader/bootloader.bin partition_table/partition-table.bin \
-            ota_data_initial.bin physio-hub.bin ../../../hub-firmware/
-          sed 's#[a-z_]*/##' flash_args > ../../../hub-firmware/flash_args
-          cd ../../../hub-firmware && sha256sum *.bin > SHA256SUMS
+          cp -r firmware/hub/ci-release/. hub-firmware/
+      - name: No private keys in the repository
+        run: |
+          if git grep -lE 'BEGIN [A-Z ]*PRIVATE KEY-{5}' ; then
+            echo "::error::a private key is committed"
+            exit 1
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: hub-firmware
+          name: hub-firmware-test-key
           path: hub-firmware/
           if-no-files-found: error

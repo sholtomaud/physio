@@ -173,3 +173,45 @@ The procedure and its limits are in the
 Add photos of your build here (`hardware/load-cell-hub/photos/`), with the
 RATE jumper and the cell's wire colours visible, so the next builder can
 check theirs.
+
+## 7. Install or recover the firmware
+
+The app installs the [hub firmware](../../firmware/hub/README.md) over USB,
+with no Arduino IDE or command-line tools. This needs Web Serial: desktop
+Chrome or Edge. Firefox has Web Serial from version 151, but the installer
+has only been tested in Chromium; Safari cannot do it.
+
+1. Get the firmware folder: run `make firmware-key` once, then
+   `make firmware` (`firmware/hub/build/release/`). The CI artifact
+   `hub-firmware-test-key` is signed with a throwaway key that is destroyed
+   after each run, so a hub installed from it can only be updated again over
+   USB: use it for testing, not for a hub you keep.
+2. Plug the hub into the computer (through the USB isolator if it has one,
+   §2.3) and open the app's **Hub** page.
+3. Under **Install firmware**, choose every file in the folder. The app
+   checks each image against `SHA256SUMS`, checks that the app image is
+   physio-hub for the ESP32-S3, and shows the version and the key that
+   signed it. Anything that does not match is refused before a byte is
+   written.
+4. Press **Install firmware** and pick the hub's port. The app resets the
+   chip into its ROM bootloader, writes the bootloader, partition table, OTA
+   data and app, reads back each image's MD5 from flash, and restarts the
+   hub.
+5. Press **Connect a hub**. The Firmware row says whether the hub reports
+   the version that was installed.
+
+**Recovery.** If the hub will not start or the app cannot reach its
+bootloader, hold **BOOT**, press and release **RESET**, release **BOOT**,
+and install again. The ROM download mode is in the chip's mask ROM, so no
+firmware, however broken, can stop it. The Hub page repeats these steps.
+
+Installing works offline once the Hub page has been opened online: the app
+keeps the installer for later.
+
+**Later updates** go over the hub's own connection instead, into its other
+app slot, and roll back by themselves if the new firmware fails its checks:
+see [Update over the link](../../firmware/hub/README.md#update-over-the-link-ab).
+Use the install above for a first install, or when a hub cannot be reached.
+Over the link, a hub takes only firmware signed with the key it was
+installed with; installing over USB is also how you move a hub to a new key
+([Signing](../../firmware/hub/README.md#signing)).

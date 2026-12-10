@@ -2,6 +2,7 @@
 #include "driver/gpio.h"
 #include "esp_rom_sys.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "hub.h"
 
 static const int PIN_DOUT = 4;
@@ -20,6 +21,14 @@ void hx711_init(void) {
   gpio_reset_pin(PIN_SCK);
   gpio_set_direction(PIN_SCK, GPIO_MODE_OUTPUT);
   gpio_set_level(PIN_SCK, 0);
+}
+
+bool hx711_responds(int timeout_ms) {
+  for (int waited = 0; waited < timeout_ms; waited++) {
+    if (gpio_get_level(PIN_DOUT) == 0) return true;
+    vTaskDelay(pdMS_TO_TICKS(1));
+  }
+  return false;
 }
 
 // Reads one conversion once DOUT is low. SCK high for over 60 us powers the
