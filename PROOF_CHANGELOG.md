@@ -61,3 +61,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Seal the red-flag rules and their tests (#23, SF-1): adds src/core/safety/red-flags/*.ts to harnessPaths. Re-sealed after merging main, which also brings the firmware and playbook tests added on main into the lock. Only new files are added; no existing test or harness file is weakened.
 - **Previous Attestation:** `19e7d41892c78f5a94144a205be4be7b67a11f13d7f89e27c112342a411603a6`
 - **Attestation SHA-256:** `9925328602547eb0db00ceae57dd34c3093fc6d41952e26658b4983cf537db8d`
+
+## 2026-12-10T12:00:12Z — `882866d` (PASS)
+
+- **Commit:** `882866d`
+- **Timestamp:** `2026-12-10T12:00:12Z`
+- **Proof Lock Root SHA-256:** `a52208325a7b7ce3569d49094052ac2aa43506b7ce6e241c98dc3511b5ce3d7a`
+- **Verdict:** `PASS`
+- **Summary:** Lands #25, #26 and #43 (PRs 84, 85, 88), which merged into stacked branches instead of main. e2e/checkin.spec.js opens IndexedDB at its current version instead of a fixed version 3, because #25 moves the schema to version 4; every assertion is unchanged (approved with allow-test-change on PR 84). New specs (vault, encryption, results) and unit tests join the lock. No existing test or harness file is weakened.
+- **Previous Attestation:** `9925328602547eb0db00ceae57dd34c3093fc6d41952e26658b4983cf537db8d`
+- **Attestation SHA-256:** `e4bcae341464a73de2e916fc18a9e866d36efdf35666b026d363eb7563e27cd8`
