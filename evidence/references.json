@@ -627,6 +627,26 @@
       "url": "https://www.aafp.org/content/dam/AAFP/documents/patient_care/nrn/design-implementation-n1-trials.pdf"
     },
     {
+      "key": "Cochrane1949",
+      "kind": "article",
+      "section": "Evidence grading",
+      "title": "Application of least squares regression to relationships containing auto-correlated error terms",
+      "year": 1949,
+      "doi": "10.1080/01621459.1949.10483290",
+      "citation": "Cochrane D, Orcutt GH. Application of least squares regression to relationships containing auto-correlated error terms. *Journal of the American Statistical Association* 1949;44(245):32–61. doi:10.1080/01621459.1949.10483290",
+      "status": "verified"
+    },
+    {
+      "key": "Solanas2010",
+      "kind": "article",
+      "section": "Evidence grading",
+      "title": "Lag-one autocorrelation in short series: estimation and hypotheses testing",
+      "year": 2010,
+      "url": "https://www.uv.es/revispsi/articulos2.10/9SOLANAS.pdf",
+      "citation": "Solanas A, Manolov R, Sierra V. Lag-one autocorrelation in short series: estimation and hypotheses testing. *Psicológica* 2010;31:357–381. Gives the bias of the lag-one estimator as about −(1 + 3ρ)/n, after Marriott FHC, Pope A, *Biometrika* 1954;41:390–402.",
+      "status": "verified"
+    },
+    {
       "key": "FDA2026",
       "kind": "guidance",
       "section": "Regulation",

@@ -100,7 +100,7 @@ reference data.
 | `measures/grip` | Best of 3 per hand, CV, asymmetry; norm lookup | [Roberts2011, Leong2015] |
 | `quality/sqi` | Signal-quality index per ECG or PPG recording (clipping, flat line, noise, baseline movement, beat plausibility); every measure carries `quality ∈ [0,1]`, and measures below 0.5 are withheld | The limits are physio's own, tuned on synthetic signals and listed in the file; no source in the evidence store yet. Validation against reference recordings is #42 |
 | `stats/sdc` | Smallest detectable change from SEM (E7) | Reliability papers per measure |
-| `stats/nof1` | A-B-A analysis, effect size with interval, autocorrelation-aware | [Kravitz2014] |
+| `nof1` | A pre-registered plan (outcome, phases, minimum values, sealed before phase A starts; a result under a changed plan is marked); B − A effect with an interval by regression with AR(1) errors; a check that text about a result claims no effect the analysis doesn't show (NF-1, NF-2) | [Kravitz2014]; iterated Cochrane–Orcutt [Cochrane1949] with the small-sample bias of ρ corrected [Solanas2010]; simulation tests with known effects and nulls (coverage 91–94% for ρ from 0 to 0.8 over 42 days) |
 | `questionnaires/*` | Scoring for WHO-5, PHQ-9, GAD-7, PSQI | Original instruments |
 | `redflags/*` | Fixed rules → fixed messages | Each rule cites its source and has tests |
 | `safety/isolation` | Refuses electrode channels (ECG, EDA) over USB unless the hub declares a USB isolator, and from any hub declaring no isolation (DV-6) | Patient isolation as in IEC 60601-1 [IEC60601]; build guide §2.3 |
