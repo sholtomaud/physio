@@ -1,0 +1,17 @@
+{
+  "id": "resting-heart-rate",
+  "version": "1.0.0",
+  "title": "Resting heart rate",
+  "measure": "resting-heart-rate",
+  "requires": { "quality": 0.5 },
+  "rules": [
+    {
+      "id": "above-80",
+      "when": { "fact": "value", "op": ">", "value": 80 },
+      "say": "Your resting heart rate is above 80 beats per minute. In a meta-analysis of population cohorts, resting rates above 80 were associated with about 45% higher all-cause mortality than the lowest rates studied (45 beats per minute). This is an association: it does not show that lowering your heart rate changes that risk.",
+      "cite": ["Zhang2016"],
+      "certainty": "moderate",
+      "kind": "association"
+    }
+  ]
+}

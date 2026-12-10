@@ -42,22 +42,22 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Previous Attestation:** `aecf87dc2028c1c2b15bc25ac055dd1d7a786adddcfc4c4db1ee769cb503a65b`
 - **Attestation SHA-256:** `8043c757d33bbfe8d9c0a8fe59df2e6008e2b7471ae6b53eebca1cdc6a3a29c7`
 
-## 2026-12-09T13:40:20Z — `8574781` (PASS)
+## 2026-12-09T12:33:32Z — `a443794` (PASS)
 
-- **Commit:** `8574781`
-- **Timestamp:** `2026-12-09T13:40:20Z`
-- **Proof Lock Root SHA-256:** `33ffd80bcb385c682edad281430e34dc6a1a6f2ee1c8410472c26beca2eceab6`
+- **Commit:** `a443794`
+- **Timestamp:** `2026-12-09T12:33:32Z`
+- **Proof Lock Root SHA-256:** `b3399e79909850eae32fcb72d5fd9d742ee38f22a015db0d5530e3d049461653`
 - **Verdict:** `PASS`
-- **Summary:** e2e/checkin.spec.js opened IndexedDB at a fixed version 3, which fails once the app's schema moves to version 4 (#25 adds the records and samples stores). It now opens the database at its current version; every assertion is unchanged.
+- **Summary:** The hub firmware moved from the Arduino sketch firmware/hub/hub.ino to ESP-IDF sources in firmware/hub/main (#67). scripts/protocol-doc.test.ts, build-guide.test.ts and build-guide-ecg.test.ts now read those sources instead of hub.ino. Every assertion, needle, pin value and the STREAM_ECG guard check is unchanged; only the file they read moved.
 - **Previous Attestation:** `8043c757d33bbfe8d9c0a8fe59df2e6008e2b7471ae6b53eebca1cdc6a3a29c7`
-- **Attestation SHA-256:** `4e763d59ea69e2bd6264a3329807aceafc605d4cffde7cff1f1a691177269765`
+- **Attestation SHA-256:** `19e7d41892c78f5a94144a205be4be7b67a11f13d7f89e27c112342a411603a6`
 
-## 2026-12-09T13:55:27Z — `57cfd70` (PASS)
+## 2026-12-10T06:37:22Z — `8c9a5b1` (PASS)
 
-- **Commit:** `57cfd70`
-- **Timestamp:** `2026-12-09T13:55:27Z`
-- **Proof Lock Root SHA-256:** `afc415fe31fc8481223b2f163295b172507523505e615fb7249e21ac427632c0`
+- **Commit:** `8c9a5b1`
+- **Timestamp:** `2026-12-10T06:37:22Z`
+- **Proof Lock Root SHA-256:** `0a1a22705ceb8568d6aed487befb3076a0cce93b75072bdbe9ecba7267079729`
 - **Verdict:** `PASS`
-- **Summary:** Re-seal after e2e/vault.spec.js (new in this PR) opens IndexedDB at its current version instead of a fixed one; its assertions are unchanged.
-- **Previous Attestation:** `4e763d59ea69e2bd6264a3329807aceafc605d4cffde7cff1f1a691177269765`
-- **Attestation SHA-256:** `9f130a434d702398018b64f216acb1aec25b5285c5ddee7ccdef4ad5fb7ba1d5`
+- **Summary:** Seal the red-flag rules and their tests (#23, SF-1): adds src/core/safety/red-flags/*.ts to harnessPaths. Re-sealed after merging main, which also brings the firmware and playbook tests added on main into the lock. Only new files are added; no existing test or harness file is weakened.
+- **Previous Attestation:** `19e7d41892c78f5a94144a205be4be7b67a11f13d7f89e27c112342a411603a6`
+- **Attestation SHA-256:** `9925328602547eb0db00ceae57dd34c3093fc6d41952e26658b4983cf537db8d`

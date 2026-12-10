@@ -25,6 +25,8 @@ const MANIFEST_REQUEST = new Uint8Array([0x4d]);
 
 export class SerialHub {
   #port: SerialPortLike | undefined;
+  /** The port last opened, to reopen after the hub restarts (#69). */
+  #lastPort: SerialPortLike | undefined;
   #reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
   #onEvents: (events: DecodedEvent[]) => void;
   #onClose: (error?: Error) => void;
@@ -45,15 +47,42 @@ export class SerialHub {
   async connect(): Promise<void> {
     const serial = serialApi();
     if (!serial) throw new Error('Web Serial is not available in this browser');
-    const port = await serial.requestPort();
+    await this.#open(await serial.requestPort());
+  }
+
+  /**
+   * Opens the port used last, with no picker: after a firmware update the
+   * hub restarts and its USB port drops and comes back (#69).
+   */
+  async reopen(): Promise<void> {
+    if (!this.#lastPort) throw new Error('no port to reopen');
+    await this.#open(this.#lastPort);
+  }
+
+  async #open(port: SerialPortLike): Promise<void> {
     await port.open({ baudRate: 115200 });
     this.#port = port;
-    const writer = port.writable?.getWriter();
-    if (writer) {
-      await writer.write(MANIFEST_REQUEST);
-      writer.releaseLock();
-    }
+    this.#lastPort = port;
+    await this.send(MANIFEST_REQUEST);
     void this.#read(port);
+  }
+
+  #writes: Promise<void> = Promise.resolve();
+
+  /** Sends bytes to the hub (docs/protocol.md §1, §7). Writes go out in
+   * order, one at a time: a reply can arrive before the last write settles. */
+  send(bytes: Uint8Array): Promise<void> {
+    const write = this.#writes.then(async () => {
+      const writer = this.#port?.writable?.getWriter();
+      if (!writer) throw new Error('the hub is not connected');
+      try {
+        await writer.write(bytes);
+      } finally {
+        writer.releaseLock();
+      }
+    });
+    this.#writes = write.catch(() => undefined);
+    return write;
   }
 
   async #read(port: SerialPortLike): Promise<void> {
