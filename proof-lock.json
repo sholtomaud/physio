@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "b3399e79909850eae32fcb72d5fd9d742ee38f22a015db0d5530e3d049461653",
+  "rootSha256": "0a1a22705ceb8568d6aed487befb3076a0cce93b75072bdbe9ecba7267079729",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -67,6 +67,21 @@
       "path": "e2e/critical-force.spec.js",
       "zone": "tests",
       "sha256": "6da52789abc271323a749e099741f1ad199a269956d41547ded31b16d65276c5"
+    },
+    {
+      "path": "e2e/firmware-install.spec.js",
+      "zone": "tests",
+      "sha256": "5707789e8b541806f69687f1310baf9199879c3a22977b7874e91c35bc584df0"
+    },
+    {
+      "path": "e2e/firmware-signing.spec.js",
+      "zone": "tests",
+      "sha256": "10c6e87d697ed3af9c88178335e33e77c8428b1c1621786ea70216f8663570f5"
+    },
+    {
+      "path": "e2e/firmware-update.spec.js",
+      "zone": "tests",
+      "sha256": "8be27831fdd3658d72e85e14189da1025f76c5466d76bcf0f4baa89ccb3014a4"
     },
     {
       "path": "e2e/grip.spec.js",
@@ -164,6 +179,16 @@
       "sha256": "06f8a3bcc331dc33ab1ec523af908afcc46543a1353f5e386ae045e5b2b47f4c"
     },
     {
+      "path": "scripts/firmware-ota.test.ts",
+      "zone": "tests",
+      "sha256": "ab0eb8488a954266781f6ba6ef1464c6a6d1c1ffdaf2a5b290b379025e10cf8b"
+    },
+    {
+      "path": "scripts/firmware-signing.test.ts",
+      "zone": "tests",
+      "sha256": "cb4227305c061ce8aa610fdbd5d2ccc8055be088768bb8d958241c2170fdbc87"
+    },
+    {
       "path": "scripts/firmware.test.ts",
       "zone": "tests",
       "sha256": "029ea02da2ab275f5dd160632f3cf4f02325fca5ac09581a592c9cf3cb8624f7"
@@ -187,6 +212,16 @@
       "path": "scripts/mitdb.ts",
       "zone": "harness",
       "sha256": "43e669f5d32d6ec9f2b7a0937b8c0dc8b80ee2767aa30263b081e11f9fd1855b"
+    },
+    {
+      "path": "scripts/playbook-rules.test.ts",
+      "zone": "tests",
+      "sha256": "6f7fac00f593e003c963f7066087eab053cce10d0f1b8ff5fcd301b0bd69a91b"
+    },
+    {
+      "path": "scripts/playbooks.test.ts",
+      "zone": "tests",
+      "sha256": "cc03282d119c64a9d8ddc8076e47ff816feabea204185015ad0b0fd5e29f3e19"
     },
     {
       "path": "scripts/protocol-doc.test.ts",
@@ -264,6 +299,26 @@
       "sha256": "c1a75c48e048a85a9eeea4eacc5fbbff77e5d5a83f9bee01965d7f3bba5cbdad"
     },
     {
+      "path": "src/core/firmware/bundle.test.ts",
+      "zone": "tests",
+      "sha256": "03bb92d6db18f49e8e807f9f404491b241520802de164bd6298d3fbbf6e3b9da"
+    },
+    {
+      "path": "src/core/firmware/md5.test.ts",
+      "zone": "tests",
+      "sha256": "48534a530b38600bf13c7e410b010a8fa9026d7344c593c90be234226b7998db"
+    },
+    {
+      "path": "src/core/firmware/signature.test.ts",
+      "zone": "tests",
+      "sha256": "adb0a77160a1a9ffb96bba4f974149c9b5501af4059291b31b5496a0fc70fcc6"
+    },
+    {
+      "path": "src/core/firmware/trust.test.ts",
+      "zone": "tests",
+      "sha256": "4c97d2d319aeb2a0ed1bb6e127d9f7b13abe7e1981237f308e927f57ecd7a6c0"
+    },
+    {
       "path": "src/core/io/wfdb.test.ts",
       "zone": "tests",
       "sha256": "d185bd3f21e8b841f910c8137ee6ea3d3964c09aa4db4d2be20ce090759eb214"
@@ -294,6 +349,11 @@
       "sha256": "433eb6f005ecd68f3c19b3f2816f2e5d0bebb65371601f1dc899826ddd68c148"
     },
     {
+      "path": "src/core/playbooks/engine.test.ts",
+      "zone": "tests",
+      "sha256": "895704896c5b972b68158de9ce2a5eff88a14379017c327f93d65520bbf97efd"
+    },
+    {
       "path": "src/core/protocol/codec.test.ts",
       "zone": "tests",
       "sha256": "461e41d40d4e5d4a2818bb90087d755c8560310399f7c17aaca8cbaddf8fc9c1"
@@ -314,6 +374,16 @@
       "sha256": "797709c388e50e5799b5e868afc4de772e21824eea3ee6160817648e99254e8d"
     },
     {
+      "path": "src/core/protocol/ota-upload.test.ts",
+      "zone": "tests",
+      "sha256": "c30c1c75bb0b71be0afb70affd6764c56018684435562472aa1f591ff29e6844"
+    },
+    {
+      "path": "src/core/protocol/ota.test.ts",
+      "zone": "tests",
+      "sha256": "1ba7b04320d97c5e9c4ab097c5acc8b1dfe09e0c8920ff24b4ab52142251aaa8"
+    },
+    {
       "path": "src/core/protocol/session-isolation.test.ts",
       "zone": "tests",
       "sha256": "8ad5e16128c0e17257a9d60191dda37c62186e5b343961a6d1d3958e78669f70"
@@ -322,6 +392,16 @@
       "path": "src/core/protocol/session.test.ts",
       "zone": "tests",
       "sha256": "8f881b5091958b9826f87b169b29b433dfcc62097221c8e1fc800e1b105d52d5"
+    },
+    {
+      "path": "src/core/protocol/sim-hub-signing.test.ts",
+      "zone": "tests",
+      "sha256": "d584341d4dbc62a6ec07cd0d6212b6cf492e72901b578607f498211abf42c9c2"
+    },
+    {
+      "path": "src/core/protocol/sim-hub.test.ts",
+      "zone": "tests",
+      "sha256": "987c3937955884b19f768a393dc9820799aad629e8b54cbe30523d526b4cd623"
     },
     {
       "path": "src/core/protocol/simulate.test.ts",
@@ -344,6 +424,81 @@
       "sha256": "2ca7d6e4d0a6a268b8a8e6f430814671f2031d7ad66febd96c2778f4070c49cf"
     },
     {
+      "path": "src/core/safety/red-flags/exertion-stop.test.ts",
+      "zone": "harness",
+      "sha256": "eca646914e9b51405e815081aca1e141757236a317e4e5218162acb24c53a196"
+    },
+    {
+      "path": "src/core/safety/red-flags/exertion-stop.ts",
+      "zone": "harness",
+      "sha256": "318e69bdb1f2059fd4e319aa1037ba4dfa25f4cf3fe92f8aa4d8c96430ae5e48"
+    },
+    {
+      "path": "src/core/safety/red-flags/index.test.ts",
+      "zone": "harness",
+      "sha256": "35272df5daeda4836f9c34da4201703929e2706b53f30f07743ba8018aa21141"
+    },
+    {
+      "path": "src/core/safety/red-flags/index.ts",
+      "zone": "harness",
+      "sha256": "ab4dd1de3af417275625aa1d62b7fecc2adb92d7ca2e5ed14eabc9f155022dfe"
+    },
+    {
+      "path": "src/core/safety/red-flags/irregular-rhythm.test.ts",
+      "zone": "harness",
+      "sha256": "2cfe44c811d0de3993ed23476316f0e6d6276b174cdd1f506dfecac2c021deba"
+    },
+    {
+      "path": "src/core/safety/red-flags/irregular-rhythm.ts",
+      "zone": "harness",
+      "sha256": "1e7e894f3ffb901df53f472749e99594dbf679beb27615e23c713ec24d068255"
+    },
+    {
+      "path": "src/core/safety/red-flags/phq9-item9.test.ts",
+      "zone": "harness",
+      "sha256": "03f3f2a2ac35d700e48bee821a376fdadf8912732e770c38c3ab9bc648e434a8"
+    },
+    {
+      "path": "src/core/safety/red-flags/phq9-item9.ts",
+      "zone": "harness",
+      "sha256": "f0d47b23fc646a89f46b474a7f8fcf21ba1fc86f1d1aa7199e8bc214f66d1b73"
+    },
+    {
+      "path": "src/core/safety/red-flags/resting-heart-rate.test.ts",
+      "zone": "harness",
+      "sha256": "18508635bfd23c1471c18bec138adefc2fcff87dcfdd7bb0dfa2eb38be90e67b"
+    },
+    {
+      "path": "src/core/safety/red-flags/resting-heart-rate.ts",
+      "zone": "harness",
+      "sha256": "a875c2995a436425e3f4a2882f8ec4730cad2b8743d3d48479e5c0d615243177"
+    },
+    {
+      "path": "src/core/safety/red-flags/spo2.test.ts",
+      "zone": "harness",
+      "sha256": "620454119527f452f472a4405d80865a7d3a6fcb8cd18f925c2c943d6376e45e"
+    },
+    {
+      "path": "src/core/safety/red-flags/spo2.ts",
+      "zone": "harness",
+      "sha256": "22f2fcc6d9d05c48311197a0d5bff89d0b45967b954ccb72801d4c31e748e4ea"
+    },
+    {
+      "path": "src/core/safety/red-flags/symptoms.test.ts",
+      "zone": "harness",
+      "sha256": "45a0736d3340f1f9e27f7239df1765b1b378e2ea288a7b7011575f300873817b"
+    },
+    {
+      "path": "src/core/safety/red-flags/symptoms.ts",
+      "zone": "harness",
+      "sha256": "690f6a27700260967a0f2df0ee28a2a19b77b0e93a307e28d2dd03698339ada0"
+    },
+    {
+      "path": "src/core/safety/red-flags/types.ts",
+      "zone": "harness",
+      "sha256": "e418d0d016ae4b9117320738a6df0675b0a265694e8f416cf6bbad3cf8cbc978"
+    },
+    {
       "path": "src/core/safety/screening.test.ts",
       "zone": "tests",
       "sha256": "d204bf01c5e85852187ad226f8bf33656d4c83f0589a358370ada0d97ef27512"
@@ -356,7 +511,7 @@
     {
       "path": "uplift.config.json",
       "zone": "harness",
-      "sha256": "6c4c8064bffa88dfbb19dda20778184fb8f6aa6892837d2f639dd8166ebdd291"
+      "sha256": "f53e8e65d6a3dd9cc2f7f98a66300361ed9ba71838982175c1a5474ed8aa8974"
     },
     {
       "path": "validation/qrs-floors.json",

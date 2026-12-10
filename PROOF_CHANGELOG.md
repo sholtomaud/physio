@@ -51,3 +51,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** The hub firmware moved from the Arduino sketch firmware/hub/hub.ino to ESP-IDF sources in firmware/hub/main (#67). scripts/protocol-doc.test.ts, build-guide.test.ts and build-guide-ecg.test.ts now read those sources instead of hub.ino. Every assertion, needle, pin value and the STREAM_ECG guard check is unchanged; only the file they read moved.
 - **Previous Attestation:** `8043c757d33bbfe8d9c0a8fe59df2e6008e2b7471ae6b53eebca1cdc6a3a29c7`
 - **Attestation SHA-256:** `19e7d41892c78f5a94144a205be4be7b67a11f13d7f89e27c112342a411603a6`
+
+## 2026-12-10T06:37:22Z — `8c9a5b1` (PASS)
+
+- **Commit:** `8c9a5b1`
+- **Timestamp:** `2026-12-10T06:37:22Z`
+- **Proof Lock Root SHA-256:** `0a1a22705ceb8568d6aed487befb3076a0cce93b75072bdbe9ecba7267079729`
+- **Verdict:** `PASS`
+- **Summary:** Seal the red-flag rules and their tests (#23, SF-1): adds src/core/safety/red-flags/*.ts to harnessPaths. Re-sealed after merging main, which also brings the firmware and playbook tests added on main into the lock. Only new files are added; no existing test or harness file is weakened.
+- **Previous Attestation:** `19e7d41892c78f5a94144a205be4be7b67a11f13d7f89e27c112342a411603a6`
+- **Attestation SHA-256:** `9925328602547eb0db00ceae57dd34c3093fc6d41952e26658b4983cf537db8d`
