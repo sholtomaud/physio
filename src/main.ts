@@ -2,6 +2,7 @@ import './styles/global.css';
 import { Router } from './boba/router/router.ts';
 import './components/nav-page/nav-page.ts';
 import './components/app-footer/app-footer.ts';
+import './components/first-run-notice/first-run-notice.ts';
 
 const router = Router.getInstance();
 router.notFound = 'not-found-page';
@@ -26,8 +27,12 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   navigator.serviceWorker.ready.then(({ active }) => {
     // This load happened before the worker could cache it; hand it the URLs.
     if (firstVisit) {
-      const loaded = performance.getEntriesByType('resource');
-      active?.postMessage(loaded.map((entry) => entry.name));
+      // Everything this page loads, now and later (the firmware installer
+      // loads after the page, #68), may have bypassed the worker, which only
+      // controls the page once it activates. Caching twice is harmless.
+      new PerformanceObserver((list) =>
+        active?.postMessage(list.getEntries().map((entry) => entry.name))
+      ).observe({ type: 'resource', buffered: true });
     }
   });
 }

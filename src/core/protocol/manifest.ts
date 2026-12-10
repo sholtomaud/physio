@@ -1,6 +1,8 @@
 // The manifest a hub sends on connect (DV-2): what it is, which channels it
 // streams, and how it is isolated from mains. docs/protocol.md §4.
 
+import { validateOta, type OtaManifest } from './ota.ts';
+
 export const PROTOCOL_VERSION = 1;
 
 export const ISOLATION_KINDS = ['battery', 'isolated-usb', 'none'] as const;
@@ -28,6 +30,8 @@ export interface Manifest {
   firmware: string;
   isolation: { kind: IsolationKind; note?: string };
   channels: ChannelSpec[];
+  /** Present when the hub can be updated over its link (§7, #69). */
+  ota?: OtaManifest;
 }
 
 export interface ManifestResult {
@@ -95,6 +99,7 @@ export function validateManifest(value: unknown): ManifestResult {
         problems.push(`${at}.calibrationId: must be a string or null`);
     });
   }
+  problems.push(...validateOta(value.ota));
   return problems.length
     ? { problems }
     : { manifest: value as unknown as Manifest, problems };
