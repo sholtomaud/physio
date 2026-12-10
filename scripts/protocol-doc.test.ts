@@ -3,6 +3,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { encodeSamples } from '../src/core/protocol/codec.ts';
 
+// The hub firmware's sources (ESP-IDF, firmware/hub/main), as one string.
+const firmwareSource = () =>
+  fs
+    .readdirSync('firmware/hub/main')
+    .filter((f) => /\.[ch]$/.test(f))
+    .sort()
+    .map((f) => fs.readFileSync(`firmware/hub/main/${f}`, 'utf8'))
+    .join('\n');
+
 const hex = (b: Uint8Array) =>
   Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
 
@@ -20,7 +29,7 @@ test('the golden vector in docs/protocol.md is what the encoder produces', () =>
 });
 
 test('the firmware uses the documented sync, version, types and CRC', () => {
-  const ino = fs.readFileSync('firmware/hub/hub.ino', 'utf8');
+  const ino = firmwareSource();
   for (const needle of [
     'SYNC0 = 0xA5',
     'SYNC1 = 0x5A',
@@ -31,5 +40,5 @@ test('the firmware uses the documented sync, version, types and CRC', () => {
     '0x1021',
     '\\"protocol\\":1',
   ])
-    assert.ok(ino.includes(needle), `firmware/hub/hub.ino has ${needle}`);
+    assert.ok(ino.includes(needle), `firmware/hub/main has ${needle}`);
 });

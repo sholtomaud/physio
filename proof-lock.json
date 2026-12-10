@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "f5ed712bd62165e4aa1b05a5f2ddbce2ecc1c1ab60405cacf795577705b5d6d4",
+  "rootSha256": "0a1a22705ceb8568d6aed487befb3076a0cce93b75072bdbe9ecba7267079729",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -67,6 +67,21 @@
       "path": "e2e/critical-force.spec.js",
       "zone": "tests",
       "sha256": "6da52789abc271323a749e099741f1ad199a269956d41547ded31b16d65276c5"
+    },
+    {
+      "path": "e2e/firmware-install.spec.js",
+      "zone": "tests",
+      "sha256": "5707789e8b541806f69687f1310baf9199879c3a22977b7874e91c35bc584df0"
+    },
+    {
+      "path": "e2e/firmware-signing.spec.js",
+      "zone": "tests",
+      "sha256": "10c6e87d697ed3af9c88178335e33e77c8428b1c1621786ea70216f8663570f5"
+    },
+    {
+      "path": "e2e/firmware-update.spec.js",
+      "zone": "tests",
+      "sha256": "8be27831fdd3658d72e85e14189da1025f76c5466d76bcf0f4baa89ccb3014a4"
     },
     {
       "path": "e2e/grip.spec.js",
@@ -141,12 +156,12 @@
     {
       "path": "scripts/build-guide-ecg.test.ts",
       "zone": "tests",
-      "sha256": "98ef1692653b65d6a100b8d09c43cb56dd622e0fa988f1c501c153f5af9e5bf3"
+      "sha256": "3265ac28be49139d01ce49769275c67ae674c2d38758a76d0b1c74ef784a73a5"
     },
     {
       "path": "scripts/build-guide.test.ts",
       "zone": "tests",
-      "sha256": "1fe2d4c3beb52840e90ca8bf3de7431c107224a86852b42f0b92aae765bf7535"
+      "sha256": "adda1a8ab7fc43c20a9469770d7b19623a927c04bdea8fc9d30aa8aa8930b230"
     },
     {
       "path": "scripts/evidence-retry.test.ts",
@@ -162,6 +177,21 @@
       "path": "scripts/evidence.ts",
       "zone": "harness",
       "sha256": "06f8a3bcc331dc33ab1ec523af908afcc46543a1353f5e386ae045e5b2b47f4c"
+    },
+    {
+      "path": "scripts/firmware-ota.test.ts",
+      "zone": "tests",
+      "sha256": "ab0eb8488a954266781f6ba6ef1464c6a6d1c1ffdaf2a5b290b379025e10cf8b"
+    },
+    {
+      "path": "scripts/firmware-signing.test.ts",
+      "zone": "tests",
+      "sha256": "cb4227305c061ce8aa610fdbd5d2ccc8055be088768bb8d958241c2170fdbc87"
+    },
+    {
+      "path": "scripts/firmware.test.ts",
+      "zone": "tests",
+      "sha256": "029ea02da2ab275f5dd160632f3cf4f02325fca5ac09581a592c9cf3cb8624f7"
     },
     {
       "path": "scripts/hub-sim-ecg.test.ts",
@@ -184,9 +214,19 @@
       "sha256": "43e669f5d32d6ec9f2b7a0937b8c0dc8b80ee2767aa30263b081e11f9fd1855b"
     },
     {
+      "path": "scripts/playbook-rules.test.ts",
+      "zone": "tests",
+      "sha256": "6f7fac00f593e003c963f7066087eab053cce10d0f1b8ff5fcd301b0bd69a91b"
+    },
+    {
+      "path": "scripts/playbooks.test.ts",
+      "zone": "tests",
+      "sha256": "cc03282d119c64a9d8ddc8076e47ff816feabea204185015ad0b0fd5e29f3e19"
+    },
+    {
       "path": "scripts/protocol-doc.test.ts",
       "zone": "tests",
-      "sha256": "6cd32839e391551ae0ba56717d512cf81b552229f79284ba6a4508aebfcf7cc4"
+      "sha256": "3181b2dcb09f6d58a679a6c05602ed73fb55981294a5300777e2f65a037efb43"
     },
     {
       "path": "src/boba/router/router.test.ts",
@@ -259,6 +299,26 @@
       "sha256": "c1a75c48e048a85a9eeea4eacc5fbbff77e5d5a83f9bee01965d7f3bba5cbdad"
     },
     {
+      "path": "src/core/firmware/bundle.test.ts",
+      "zone": "tests",
+      "sha256": "03bb92d6db18f49e8e807f9f404491b241520802de164bd6298d3fbbf6e3b9da"
+    },
+    {
+      "path": "src/core/firmware/md5.test.ts",
+      "zone": "tests",
+      "sha256": "48534a530b38600bf13c7e410b010a8fa9026d7344c593c90be234226b7998db"
+    },
+    {
+      "path": "src/core/firmware/signature.test.ts",
+      "zone": "tests",
+      "sha256": "adb0a77160a1a9ffb96bba4f974149c9b5501af4059291b31b5496a0fc70fcc6"
+    },
+    {
+      "path": "src/core/firmware/trust.test.ts",
+      "zone": "tests",
+      "sha256": "4c97d2d319aeb2a0ed1bb6e127d9f7b13abe7e1981237f308e927f57ecd7a6c0"
+    },
+    {
       "path": "src/core/io/wfdb.test.ts",
       "zone": "tests",
       "sha256": "d185bd3f21e8b841f910c8137ee6ea3d3964c09aa4db4d2be20ce090759eb214"
@@ -289,6 +349,11 @@
       "sha256": "433eb6f005ecd68f3c19b3f2816f2e5d0bebb65371601f1dc899826ddd68c148"
     },
     {
+      "path": "src/core/playbooks/engine.test.ts",
+      "zone": "tests",
+      "sha256": "895704896c5b972b68158de9ce2a5eff88a14379017c327f93d65520bbf97efd"
+    },
+    {
       "path": "src/core/protocol/codec.test.ts",
       "zone": "tests",
       "sha256": "461e41d40d4e5d4a2818bb90087d755c8560310399f7c17aaca8cbaddf8fc9c1"
@@ -309,6 +374,16 @@
       "sha256": "797709c388e50e5799b5e868afc4de772e21824eea3ee6160817648e99254e8d"
     },
     {
+      "path": "src/core/protocol/ota-upload.test.ts",
+      "zone": "tests",
+      "sha256": "c30c1c75bb0b71be0afb70affd6764c56018684435562472aa1f591ff29e6844"
+    },
+    {
+      "path": "src/core/protocol/ota.test.ts",
+      "zone": "tests",
+      "sha256": "1ba7b04320d97c5e9c4ab097c5acc8b1dfe09e0c8920ff24b4ab52142251aaa8"
+    },
+    {
       "path": "src/core/protocol/session-isolation.test.ts",
       "zone": "tests",
       "sha256": "8ad5e16128c0e17257a9d60191dda37c62186e5b343961a6d1d3958e78669f70"
@@ -317,6 +392,16 @@
       "path": "src/core/protocol/session.test.ts",
       "zone": "tests",
       "sha256": "8f881b5091958b9826f87b169b29b433dfcc62097221c8e1fc800e1b105d52d5"
+    },
+    {
+      "path": "src/core/protocol/sim-hub-signing.test.ts",
+      "zone": "tests",
+      "sha256": "d584341d4dbc62a6ec07cd0d6212b6cf492e72901b578607f498211abf42c9c2"
+    },
+    {
+      "path": "src/core/protocol/sim-hub.test.ts",
+      "zone": "tests",
+      "sha256": "987c3937955884b19f768a393dc9820799aad629e8b54cbe30523d526b4cd623"
     },
     {
       "path": "src/core/protocol/simulate.test.ts",

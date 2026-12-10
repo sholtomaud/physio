@@ -1,8 +1,8 @@
 # Build guide: sensor hub (load cell, ECG, PPG), grip handle and finger edge
 
 This guide covers the core kit's force path: an S-type load cell read by an
-HX711 at 80 samples per second, an ESP32-S3 running
-[`firmware/hub/hub.ino`](../../firmware/hub/hub.ino), and two attachments, a
+HX711 at 80 samples per second, an ESP32-S3 running the
+[hub firmware](../../firmware/hub/README.md), and two attachments, a
 grip handle and a 20 mm finger edge. §2.3 and §2.4 add the AD8232 ECG and
 MAX30102 PPG front ends, and the isolation they need. Parts and prices are in the
 [hardware BOM](../../docs/hardware-bom.md). The protocol the hub speaks is in
@@ -16,7 +16,7 @@ MAX30102 PPG front ends, and the isolation they need. Parts and prices are in th
 
 | Part                                           | Notes                                                                                                                                          |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| ESP32-S3 DevKitC-1                             | Native USB. Flash it with "USB CDC On Boot: Enabled".                                                                                          |
+| ESP32-S3 DevKitC-1                             | 4 MB flash or more. Data goes out on the native USB port; see the [firmware guide](../../firmware/hub/README.md) to build and flash it.        |
 | HX711 breakout                                 | Must run at **80 SPS**: see §2.2.                                                                                                              |
 | S-type load cell, 100 kg or 200 kg             | With M12 (or matching) eyebolts. Pick a rated capacity above the largest pull you expect, and read the cell's datasheet for its safe overload. |
 | ADuM3160 USB isolator breakout                 | Between the computer and the hub. Required for ECG over USB. See §2.3.                                                                         |
@@ -71,9 +71,9 @@ through the body between electrodes. Medical ECGs keep the patient side
 isolated from mains to the leakage limits of IEC 60601-1 [IEC60601]; hobby
 modules are not built or tested to it, so this kit breaks the path instead.
 
-The firmware's `HUB_ISOLATED_USB` sets the declaration:
+The firmware's `HUB_ISOLATED_USB` option (`idf.py menuconfig`, "physio hub") sets the declaration:
 
-- **`isolated-usb`** (`HUB_ISOLATED_USB 1`, the default): the hub is
+- **`isolated-usb`** (`HUB_ISOLATED_USB` on, the default): the hub is
   connected through an ADuM3160 or ADuM4160 USB isolator. Choose a breakout
   with its own isolated DC–DC converter for the hub side, or power the hub
   from its battery, so that no wire crosses the isolation barrier. This is
@@ -82,7 +82,7 @@ The firmware's `HUB_ISOLATED_USB` sets the declaration:
   battery hub on a plain USB cable is still wired to the computer, so the
   app refuses its ECG over USB. It is for Bluetooth, which arrives with
   [#19](https://github.com/sholtomaud/physio/issues/19).
-- **`none`** (`HUB_ISOLATED_USB 0`): anything else. The firmware then leaves
+- **`none`** (`HUB_ISOLATED_USB` off): anything else. The firmware then leaves
   the ECG channel out of the manifest and never samples it, and the app
   refuses electrode channels from such a hub on any connection. Force and
   PPG still stream.
@@ -103,7 +103,7 @@ cannot see it, so it is not a substitute for the isolator.
 | MAX30102 VIN     | ESP32 3V3            | Use a module with 3.3 V I²C pull-ups.                                                 |
 | MAX30102 SDA/SCL | ESP32 **GPIO 8 / 9** | `PIN_SDA` / `PIN_SCL`. Red and IR at 100 Hz, 18 bits, as channels 2 and 3.            |
 
-Set `HAS_ECG` or `HAS_PPG` to 0 in the firmware if a module is not fitted;
+Turn off `HUB_HAS_ECG` or `HUB_HAS_PPG` in `idf.py menuconfig` if a module is not fitted;
 its channels then leave the manifest. The hub page lists every channel and
 marks any the isolation guard refuses.
 
@@ -173,3 +173,45 @@ The procedure and its limits are in the
 Add photos of your build here (`hardware/load-cell-hub/photos/`), with the
 RATE jumper and the cell's wire colours visible, so the next builder can
 check theirs.
+
+## 7. Install or recover the firmware
+
+The app installs the [hub firmware](../../firmware/hub/README.md) over USB,
+with no Arduino IDE or command-line tools. This needs Web Serial: desktop
+Chrome or Edge. Firefox has Web Serial from version 151, but the installer
+has only been tested in Chromium; Safari cannot do it.
+
+1. Get the firmware folder: run `make firmware-key` once, then
+   `make firmware` (`firmware/hub/build/release/`). The CI artifact
+   `hub-firmware-test-key` is signed with a throwaway key that is destroyed
+   after each run, so a hub installed from it can only be updated again over
+   USB: use it for testing, not for a hub you keep.
+2. Plug the hub into the computer (through the USB isolator if it has one,
+   §2.3) and open the app's **Hub** page.
+3. Under **Install firmware**, choose every file in the folder. The app
+   checks each image against `SHA256SUMS`, checks that the app image is
+   physio-hub for the ESP32-S3, and shows the version and the key that
+   signed it. Anything that does not match is refused before a byte is
+   written.
+4. Press **Install firmware** and pick the hub's port. The app resets the
+   chip into its ROM bootloader, writes the bootloader, partition table, OTA
+   data and app, reads back each image's MD5 from flash, and restarts the
+   hub.
+5. Press **Connect a hub**. The Firmware row says whether the hub reports
+   the version that was installed.
+
+**Recovery.** If the hub will not start or the app cannot reach its
+bootloader, hold **BOOT**, press and release **RESET**, release **BOOT**,
+and install again. The ROM download mode is in the chip's mask ROM, so no
+firmware, however broken, can stop it. The Hub page repeats these steps.
+
+Installing works offline once the Hub page has been opened online: the app
+keeps the installer for later.
+
+**Later updates** go over the hub's own connection instead, into its other
+app slot, and roll back by themselves if the new firmware fails its checks:
+see [Update over the link](../../firmware/hub/README.md#update-over-the-link-ab).
+Use the install above for a first install, or when a hub cannot be reached.
+Over the link, a hub takes only firmware signed with the key it was
+installed with; installing over USB is also how you move a hub to a new key
+([Signing](../../firmware/hub/README.md#signing)).
