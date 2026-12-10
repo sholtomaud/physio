@@ -23,7 +23,22 @@
       "scripts/mitdb.ts",
       "src/core/dsp/match.ts",
       "src/core/io/wfdb.ts",
-      "validation/qrs-floors.json"
+      "validation/qrs-floors.json",
+      "src/core/safety/red-flags/exertion-stop.test.ts",
+      "src/core/safety/red-flags/exertion-stop.ts",
+      "src/core/safety/red-flags/index.test.ts",
+      "src/core/safety/red-flags/index.ts",
+      "src/core/safety/red-flags/irregular-rhythm.test.ts",
+      "src/core/safety/red-flags/irregular-rhythm.ts",
+      "src/core/safety/red-flags/phq9-item9.test.ts",
+      "src/core/safety/red-flags/phq9-item9.ts",
+      "src/core/safety/red-flags/resting-heart-rate.test.ts",
+      "src/core/safety/red-flags/resting-heart-rate.ts",
+      "src/core/safety/red-flags/spo2.test.ts",
+      "src/core/safety/red-flags/spo2.ts",
+      "src/core/safety/red-flags/symptoms.test.ts",
+      "src/core/safety/red-flags/symptoms.ts",
+      "src/core/safety/red-flags/types.ts"
     ],
     "testRoots": ["src", "scripts", "e2e", "evidence/plans"],
     "testFilePatterns": [".test.ts", ".spec.js", ".plan.json"]

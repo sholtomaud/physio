@@ -18,5 +18,17 @@ Thumbs.db
 *.log
 .cache/
 
+# Firmware build output (make firmware)
+firmware/hub/build/
+firmware/hub/build-host/
+firmware/hub/sdkconfig
+firmware/hub/sdkconfig.old
+firmware/hub/managed_components/
+
+# Firmware signing keys (#70): never committed. Back them up elsewhere.
+firmware/hub/keys/
+firmware/hub/ci-release/
+*.pem
+
 # Personal results (scripts/hypotheses.ts); never committed
 private/

@@ -10,7 +10,9 @@ The reference implementations are:
 - `src/core/protocol/codec.ts`: the encoder and the decoder (pure).
 - `src/core/protocol/manifest.ts`: manifest validation (DV-2).
 - `src/core/protocol/simulate.ts` and `scripts/hub-sim.ts`: a simulated hub.
-- `firmware/hub/hub.ino`: the ESP32-S3 hub: HX711 force, AD8232 ECG, MAX30102 PPG.
+- `firmware/hub/`: the ESP32-S3 hub (ESP-IDF): HX711 force, AD8232 ECG,
+  MAX30102 PPG. `main/protocol.c` frames the bytes, and
+  `test/host_test.c` checks it against the golden vector below.
 
 If this document and the code disagree, the code's tests decide, and this
 document is fixed in the same change.
@@ -29,9 +31,9 @@ document is fixed in the same change.
 - **Heart-rate straps** are not hubs: the app reads the standard Heart Rate
   service (0x180D) and its RR intervals directly
   (`src/core/protocol/heart-rate.ts`).
-- **Host to hub:** the single ASCII byte `M` asks the hub to send its
-  manifest again. A hub must answer within one second. Other bytes are
-  ignored.
+- **Host to hub:** the single ASCII byte `M`, between frames, asks the hub
+  to send its manifest again. A hub must answer within one second. The app
+  also sends firmware-update frames (§7); other bytes are ignored.
 
 ## 2. Frame
 
@@ -84,8 +86,8 @@ a5 5a 01 02 17 00 02 07 00 00 00 40 42 0f 00 00 00 00 00
 02 00 01 00 00 00 ff ff ff ff d3 f6
 ```
 
-`src/core/protocol/codec.test.ts` checks this vector, and the firmware must
-produce the same bytes.
+`src/core/protocol/codec.test.ts` checks this vector for the app, and
+`firmware/hub/test/host_test.c` (`make firmware-test`) for the firmware.
 
 ## 4. Manifest
 
@@ -156,3 +158,105 @@ channel (id 1, 250 Hz) carrying a plain 60-a-minute spike train for tests;
 `--isolation` sets its declaration. The HX711's signal is 8 000 counts at rest,
 then a 20 kg pull at 22 000 counts per kilogram from half-way through. These
 numbers are only test values, not a calibration.
+
+## 7. Firmware updates (OTA)
+
+A hub with two app slots (`ota_0`, `ota_1`) is updated over the link it
+already uses (#69). The app sends frames of the same layout as §2 to the
+hub; the hub answers each with an **OTA reply**. Nothing switches until the
+whole image is written and its SHA-256 matches, and a new image must prove
+itself before it is kept.
+
+### Frames
+
+| Type | Direction  | Name    | Payload                                                   |
+| ---: | ---------- | ------- | --------------------------------------------------------- |
+| `10` | app to hub | begin   | image size u32, SHA-256 of the image (32 bytes): 36 bytes |
+| `11` | app to hub | data    | offset u32, then 1 to 1024 image bytes                    |
+| `12` | app to hub | end     | none                                                      |
+| `13` | app to hub | abort   | none                                                      |
+| `14` | app to hub | confirm | none                                                      |
+| `15` | hub to app | reply   | request type u8, result u8, next offset u32: 6 bytes      |
+
+`next offset` is how many image bytes the hub holds. Results:
+
+| Result | Name        | Meaning                                                         |
+| -----: | ----------- | --------------------------------------------------------------- |
+|    `0` | ok          | done                                                            |
+|    `1` | bad-state   | not valid now (data before begin, confirm when nothing pending) |
+|    `2` | bad-offset  | data not at `next offset`; resend from there                    |
+|    `3` | too-large   | the image does not fit the free slot                            |
+|    `4` | flash-error | the slot could not be erased or written                         |
+|    `5` | bad-hash    | the written image's SHA-256 differs from begin's                |
+|    `6` | bad-image   | ESP-IDF rejected the image (header, chip, checksum, signature)  |
+|    `7` | bad-length  | end before every byte arrived                                   |
+|    `8` | malformed   | a payload of the wrong length                                   |
+
+### Flow
+
+1. **begin.** The hub erases the slot it is not running from and answers
+   `ok` with next offset 0. A begin during an update starts over.
+2. **data**, in order, each answered with the new next offset. A damaged
+   frame fails its CRC and is never answered, so the app resends after a
+   timeout; one at the wrong offset is answered `bad-offset`. The app sends
+   one data frame at a time.
+3. **end.** The hub checks the length and the SHA-256, lets ESP-IDF validate
+   the image (on a hub with signed apps, including its signature against the
+   running app's key; any other key is `bad-image`), points `otadata` at the new slot, answers `ok`, and restarts.
+   Any failure leaves `otadata` alone: the hub keeps running the old slot.
+4. **Pending verify.** The new image boots with ESP-IDF's rollback state
+   `pending-verify` (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`). It self-tests
+   its sensors (§4 channels); a failure rolls back at once. It then streams
+   as usual, and the app sends **confirm** when the manifest validates, the
+   firmware version is the one it sent, and samples arrive. The hub marks
+   the image valid and sends its manifest again. With no confirm within
+   120 s, or if the hub resets first, the bootloader goes back to the old
+   slot.
+5. **abort** drops a partial update; the hub answers `ok`.
+
+The hub answers `M` (§1) at any time, including during an update. While the
+app updates a hub, it ignores sample frames for timing but still logs them.
+
+### Manifest
+
+A hub that can be updated adds `ota` to its manifest:
+
+```json
+"ota": {
+  "slot": "ota_1",
+  "state": "pending-verify",
+  "previous": "0.3.0",
+  "rolledBack": null,
+  "signingKey": "2605322a5408439a2bbe4a8e6b6078a1ade5beb3a535581fa03056278b6ee0a4"
+}
+```
+
+- `slot`: the running slot. `state`: `valid` or `pending-verify`.
+- `previous`: the version in the other slot, or `null` if it holds none.
+- `rolledBack`: the version of an image the bootloader rejected or rolled
+  back, or `null`. The app reports it after an update that did not hold.
+- `signingKey`: the SHA-256 of the public key that signed the running app
+  (the key field of its first Secure Boot V2 signature block, as
+  `espsecure digest-sbv2-public-key` prints it), or `null` if the app is
+  unsigned. Optional, for hubs from before #70. A hub with signed apps
+  accepts an update only if it is signed with this key, so the app compares
+  it with the bundle's key before it sends anything (ADR 0003).
+
+### Golden vectors
+
+A begin for a 4-byte image `de ad be ef` (SHA-256
+`5f78c33274e43fa9de5659265c1d917e25c03722dcb0b8d27db8d5feaa813953`):
+
+```
+a5 5a 01 10 24 00 04 00 00 00 5f 78 c3 32 74 e4 3f a9 de 56 59 26 5c 1d 91
+7e 25 c0 37 22 dc b0 b8 d2 7d b8 d5 fe aa 81 39 53 b5 31
+```
+
+The hub's reply to its data frame at offset 0, which took all 4 bytes:
+
+```
+a5 5a 01 15 06 00 11 00 04 00 00 00 50 bf
+```
+
+`src/core/protocol/ota.test.ts` and `firmware/hub/test/host_test.c` check
+both.

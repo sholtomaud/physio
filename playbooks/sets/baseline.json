@@ -1,0 +1,6 @@
+{
+  "id": "baseline",
+  "version": "1.0.0",
+  "title": "Baseline",
+  "includes": ["grip-strength", "resting-heart-rate", "hrv"]
+}

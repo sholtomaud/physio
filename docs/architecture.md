@@ -107,12 +107,24 @@ reference data.
 
 ## 5. Playbooks
 
-A playbook (YAML or JSON, schema-validated) maps measures to statements. It
+A playbook maps measures to statements. It
 is the LLM's "script" for interpretation (example in
 [evidence standard §3](evidence-standard.md#3-how-a-playbook-uses-it)). The
 engine is deterministic: given measures and a playbook version, it returns
 the same **findings**, each with `{ statement, cite[], certainty, kind:
 association|causal|screening, caveats[] }`.
+
+Playbooks are JSON files in [`playbooks/`](../playbooks/README.md), checked
+against [`evidence/schemas/playbook.schema.json`](../evidence/schemas/playbook.schema.json)
+(JSON rather than YAML, so no parser dependency). A rule's condition is
+data, `{ fact, op, value }` or `all`/`any` of those, never an expression
+evaluated as code. The engine (`src/core/playbooks/engine.ts`) works out
+the facts: the measure's `value` and `quality`, `z` and `percentile`
+against the playbook's normative group, `context.<name>`, and
+`<measure>.value` for other measures. A finding that compares with a norm
+taken on another instrument carries the playbook's E5 caveat automatically
+(EV-6). `npm test` fails a playbook whose rules cite a key that is not in
+the evidence store (EV-2).
 
 Playbooks planned for v1: `baseline`, `grip-strength`, `resting-hr-hrv`,
 `daily-readiness` (personal baseline trends), `climbing-finger-strength`,
@@ -203,6 +215,16 @@ Trial (n-of-1) id, interventionId, design(ABA), outcomeKey, phases[], preregiste
 The vault folder is the unit of backup and sharing: plain files a person can
 read, diff and keep in git (privately) if they want.
 
+Measures also export as observations for GSSK Studio (#75,
+`src/core/export/gssk.ts`): a CSV with model time in the first column (days
+from a stated origin, or seconds) and one column per measure, headed by the
+measure id so the studio can match it to a node; empty cells for missing days,
+never filled in; quality-1 values only unless asked, then with a quality
+column per series. A sidecar JSON gives each column's unit, algorithm ids and
+versions, recording and calibration ids (MS-3). The check-in page exports
+resting heart rate and RMSSD; other pages join as their measures become
+records.
+
 ## 8. Privacy and security
 
 - Local-first: no backend, no account, no telemetry. Network only for a
@@ -231,7 +253,7 @@ read, diff and keep in git (privately) if they want.
 ## 10. Repository layout (target)
 
 ```
-firmware/hub/            ESP32-S3 Arduino sketch: manifest, framing, sensors
+firmware/hub/            ESP32-S3 ESP-IDF firmware: manifest, framing, sensors
 hardware/                wiring diagrams, rig drawings (load-cell handle, hangboard)
 evidence/                references.json, register.json (data, CI-checked)
 playbooks/               *.yaml + schema

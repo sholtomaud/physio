@@ -86,6 +86,9 @@ export function applyEvents(
     } else if (event.kind === 'quality') {
       const { kind: _kind, ...rest } = event;
       record(rest);
+    } else if (event.kind === 'ota') {
+      // Firmware-update replies are the updater's (hub-connection.ts).
+      continue;
     } else if (!next.manifest) {
       record({
         type: 'no-manifest',

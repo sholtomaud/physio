@@ -17,6 +17,8 @@ export const FRAME_TYPE = {
   manifest: 0x01,
   samples: 0x02,
   status: 0x03,
+  /** The hub's answer to a firmware-update frame (§7, ota.ts). */
+  otaReply: 0x15,
 } as const;
 
 export interface SampleBlock {
@@ -48,6 +50,7 @@ export type DecodedEvent =
       samples: Int32Array;
     }
   | { kind: 'status'; message: string }
+  | { kind: 'ota'; request: number; result: number; next: number }
   | { kind: 'quality'; type: QualityType; channel?: number; detail: string };
 
 /** Wraps a payload in a frame: sync, version, type, length, payload, CRC. */
@@ -156,6 +159,23 @@ export function createDecoder(): Decoder {
 
   function payloadEvents(type: number, payload: Uint8Array): DecodedEvent[] {
     if (type === FRAME_TYPE.samples) return samples(payload);
+    if (type === FRAME_TYPE.otaReply) {
+      if (payload.length !== 6)
+        return [quality('malformed', `OTA reply of ${payload.length} bytes`)];
+      const view = new DataView(
+        payload.buffer,
+        payload.byteOffset,
+        payload.byteLength
+      );
+      return [
+        {
+          kind: 'ota',
+          request: payload[0],
+          result: payload[1],
+          next: view.getUint32(2, true),
+        },
+      ];
+    }
     if (type === FRAME_TYPE.manifest || type === FRAME_TYPE.status) {
       let body: string;
       try {

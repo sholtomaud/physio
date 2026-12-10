@@ -63,7 +63,10 @@
         <dt class="font-semibold">Name</dt>
         <dd data-field="hub"></dd>
         <dt class="font-semibold">Firmware</dt>
-        <dd data-field="firmware"></dd>
+        <dd>
+          <span data-field="firmware"></span>
+          <span data-firmware-check class="ml-2"></span>
+        </dd>
         <dt class="font-semibold">Connection</dt>
         <dd data-field="transport"></dd>
         <dt class="font-semibold">Isolation (declared)</dt>
@@ -102,6 +105,50 @@
       </p>
     </section>
 
+    <section
+      aria-label="Firmware update"
+      data-update-section
+      hidden
+      class="space-y-2 rounded-md border border-slate-300 dark:border-slate-700 p-3"
+    >
+      <h2 class="text-lg font-bold">Firmware update</h2>
+      <p data-ota-state class="text-sm"></p>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        Sends the app image from the firmware files chosen below to the hub's
+        other slot over this connection. The hub switches only once the whole
+        image is written and its SHA-256 matches, then must pass its self-test
+        and be confirmed by this app, or it goes back to the firmware it runs
+        now.
+      </p>
+      <p data-update-trust class="text-sm"></p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          data-accept-key
+          hidden
+          class="px-4 py-2 rounded-md border border-red-600 font-semibold"
+        >
+          Accept new key
+        </button>
+        <button
+          type="button"
+          data-update
+          disabled
+          class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold disabled:opacity-50"
+        >
+          Update firmware
+        </button>
+        <progress
+          data-update-progress
+          hidden
+          max="1"
+          value="0"
+          aria-label="Update progress"
+        ></progress>
+      </div>
+      <p data-update-state role="status" aria-live="polite" class="text-sm"></p>
+    </section>
+
     <calibration-wizard data-wizard hidden></calibration-wizard>
 
     <section
@@ -117,6 +164,84 @@
         Lost or damaged data is listed here and is never filled in.
       </p>
       <ol data-quality class="text-sm font-mono space-y-0.5"></ol>
+    </section>
+
+    <section aria-label="Install firmware" class="space-y-3">
+      <h2 class="text-lg font-bold">Install firmware</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        Puts new firmware on a hub over USB, or recovers one that will not
+        start. Choose every file in the folder that
+        <code>make firmware</code> wrote
+        (<code>firmware/hub/build/release</code>), or in a downloaded release.
+        The app checks each image against <code>SHA256SUMS</code> and refuses to
+        write anything that does not match. Desktop Chrome or Edge only.
+      </p>
+      <label class="block text-sm font-semibold">
+        Firmware files
+        <input
+          type="file"
+          multiple
+          data-firmware-files
+          class="block mt-1 text-sm font-normal"
+        />
+      </label>
+      <ul
+        data-firmware-problems
+        class="list-disc pl-5 text-sm text-red-700 dark:text-red-400"
+      ></ul>
+      <p data-firmware-ready hidden class="text-sm" aria-live="polite"></p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          data-install
+          disabled
+          class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold disabled:opacity-50"
+        >
+          Install firmware
+        </button>
+        <progress
+          data-install-progress
+          hidden
+          max="1"
+          value="0"
+          aria-label="Install progress"
+        ></progress>
+        <span
+          data-install-state
+          class="text-sm"
+          aria-live="polite"
+          role="status"
+        ></span>
+      </div>
+      <details class="text-sm">
+        <summary class="cursor-pointer font-semibold">
+          If the hub will not start or connect
+        </summary>
+        <ol class="list-decimal pl-5 mt-2 space-y-1">
+          <li>
+            Unplug the hub, then plug it into this computer's USB port (through
+            the isolator, if it has one).
+          </li>
+          <li>
+            Hold the <strong>BOOT</strong> button, press and release
+            <strong>RESET</strong>, then release <strong>BOOT</strong>. The chip
+            is now in its ROM download mode, which a broken app cannot stop.
+          </li>
+          <li>
+            Choose the firmware files and press
+            <strong>Install firmware</strong>, then pick the hub's port.
+          </li>
+          <li>
+            When it finishes, press <strong>RESET</strong> if the hub does not
+            restart by itself, and connect it above.
+          </li>
+        </ol>
+      </details>
+      <pre
+        data-install-log
+        hidden
+        class="max-h-48 overflow-auto text-xs bg-slate-100 dark:bg-slate-900 p-2 rounded"
+      ></pre>
     </section>
 
     <template data-channel-row>

@@ -717,6 +717,16 @@
       "status": "verified"
     },
     {
+      "key": "Kass1995",
+      "kind": "article",
+      "section": "Measurement standards",
+      "title": "Bayes factors",
+      "year": 1995,
+      "doi": "10.1080/01621459.1995.10476572",
+      "citation": "Kass RE, Raftery AE. Bayes factors. *Journal of the American Statistical Association* 1995;90(430):773–795. doi:10.1080/01621459.1995.10476572",
+      "status": "verified"
+    },
+    {
       "key": "Warburton2011",
       "kind": "article",
       "section": "Safety and screening",

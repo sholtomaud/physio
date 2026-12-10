@@ -44,6 +44,16 @@ follow. It is the answer to "no fuzzy stuff".
   physio's own hardware inherits those numbers only once our sensor and
   algorithm have been compared with a reference and the result recorded;
   until then it can raise a hypothesis but not change a probability.
+  When the evidence leaves two candidates within a factor of 3 of each other
+  in posterior odds, the output says it cannot separate them and names the
+  test that would; a Bayes factor below 3 is "not worth more than a bare
+  mention" [Kass1995].
+  The pre-test probabilities and accuracies live in `evidence/diagnosis/`,
+  one file per presentation (schema `evidence/schemas/diagnosis.schema.json`).
+  Every number names its population and cites a verified reference, and CI
+  rejects a file that doesn't. The first is low mood: PHQ-9 of 10 or more,
+  sensitivity and specificity 88% against a structured interview, in primary
+  care patients with a 7% prevalence of major depression [Kroenke2001].
 
 - **E11. Hypotheses are pre-registered.** A hypothesis physio tests is
   stored in `evidence/hypotheses.json` with its prediction, what would
