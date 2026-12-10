@@ -32,6 +32,19 @@
           Download vault (.zip)
         </button>
       </div>
+      <label class="flex flex-col gap-1 text-sm max-w-sm">
+        Passphrase for the download or import (optional)
+        <input
+          type="password"
+          data-vault-passphrase
+          autocomplete="new-password"
+          class="border rounded px-2 py-1 bg-transparent"
+        />
+        <span class="text-xs text-slate-500">
+          With a passphrase, the download is encrypted (AES-GCM) and can only be
+          imported with it. An encrypted vault asks for it on import.
+        </span>
+      </label>
       <div class="flex flex-wrap gap-6 text-sm">
         <label class="flex flex-col gap-1">
           Import a vault (.zip)
@@ -41,6 +54,83 @@
           Import a vault folder
           <input type="file" webkitdirectory multiple data-import-folder />
         </label>
+      </div>
+    </section>
+
+    <section aria-label="Encryption on this device" class="space-y-3">
+      <h2 class="text-xl font-bold">Encryption on this device</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        Optional. Encrypts everything physio stores on this device with a key
+        made from your passphrase (AES-GCM, in the browser). The key is kept
+        only while this tab is open: after a reload, enter the passphrase again.
+        <strong>There is no way to recover a forgotten passphrase</strong>, so
+        export a vault first.
+      </p>
+      <p data-enc-state class="text-sm font-semibold"></p>
+      <div data-enc-off hidden class="flex flex-wrap items-end gap-3 text-sm">
+        <label class="flex flex-col gap-1"
+          >Passphrase (at least 12 characters)
+          <input
+            type="password"
+            data-enc-new
+            autocomplete="new-password"
+            class="border rounded px-2 py-1 bg-transparent"
+          />
+        </label>
+        <label class="flex flex-col gap-1"
+          >Again
+          <input
+            type="password"
+            data-enc-confirm
+            autocomplete="new-password"
+            class="border rounded px-2 py-1 bg-transparent"
+          />
+        </label>
+        <button
+          type="button"
+          data-enc-enable
+          class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold"
+        >
+          Encrypt my data
+        </button>
+      </div>
+      <div
+        data-enc-locked
+        hidden
+        class="flex flex-wrap items-end gap-3 text-sm"
+      >
+        <label class="flex flex-col gap-1"
+          >Passphrase
+          <input
+            type="password"
+            data-enc-passphrase
+            autocomplete="current-password"
+            class="border rounded px-2 py-1 bg-transparent"
+          />
+        </label>
+        <button
+          type="button"
+          data-enc-unlock
+          class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold"
+        >
+          Unlock
+        </button>
+      </div>
+      <div data-enc-unlocked hidden class="flex flex-wrap gap-3 text-sm">
+        <button
+          type="button"
+          data-enc-lock
+          class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold"
+        >
+          Lock now
+        </button>
+        <button
+          type="button"
+          data-enc-disable
+          class="px-4 py-2 rounded-md border border-slate-400 font-semibold"
+        >
+          Turn encryption off
+        </button>
       </div>
     </section>
 

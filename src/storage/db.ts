@@ -2,7 +2,7 @@
 // earlier step, so existing data upgrades in place.
 
 const NAME = 'physio';
-const VERSION = 4;
+const VERSION = 5;
 
 export function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -27,6 +27,9 @@ export function openDb(): Promise<IDBDatabase> {
         );
       if (!db.objectStoreNames.contains('samples'))
         db.createObjectStore('samples', { keyPath: 'id' });
+      // Version 5: settings such as the encryption parameters (#26).
+      if (!db.objectStoreNames.contains('meta'))
+        db.createObjectStore('meta', { keyPath: 'name' });
     };
     request.onsuccess = () => {
       // Let a newer version of the app (another tab) upgrade the schema.

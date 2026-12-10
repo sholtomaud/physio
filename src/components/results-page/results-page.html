@@ -1,0 +1,174 @@
+<div
+  class="min-h-[calc(100vh-8rem)] bg-[var(--boba-bg)] text-slate-900 dark:text-slate-100 py-16 px-4 sm:px-6"
+>
+  <div class="max-w-3xl mx-auto space-y-8">
+    <h1 class="text-3xl font-extrabold tracking-tight">
+      Lab and clinician results
+    </h1>
+    <p class="text-slate-700 dark:text-slate-300">
+      Copy results from a lab report or a clinician's letter. Enter the value,
+      unit and reference range exactly as the report prints them; physio
+      converts to SI units for its own use but never replaces the report's range
+      with one of its own. Everything stays on this device.
+    </p>
+
+    <form
+      data-lab
+      aria-label="Add a lab result"
+      class="space-y-3 text-sm"
+      novalidate
+    >
+      <h2 class="text-xl font-bold">Add a lab result</h2>
+      <div class="flex flex-wrap gap-4">
+        <label class="flex flex-col"
+          >Test
+          <select
+            name="analyte"
+            class="border rounded px-2 py-1 bg-transparent"
+          ></select
+        ></label>
+        <label class="flex flex-col"
+          >Value
+          <input
+            type="number"
+            name="value"
+            min="0"
+            step="any"
+            class="border rounded px-2 py-1 bg-transparent w-28"
+        /></label>
+        <label class="flex flex-col"
+          >Unit
+          <select
+            name="unit"
+            class="border rounded px-2 py-1 bg-transparent"
+          ></select
+        ></label>
+        <label class="flex flex-col"
+          >Date taken
+          <input
+            type="date"
+            name="takenOn"
+            class="border rounded px-2 py-1 bg-transparent"
+        /></label>
+      </div>
+      <fieldset class="flex flex-wrap gap-4">
+        <legend class="font-semibold">
+          Reference range on the report (optional, same unit)
+        </legend>
+        <label class="flex flex-col"
+          >Range low
+          <input
+            type="number"
+            name="refLow"
+            min="0"
+            step="any"
+            class="border rounded px-2 py-1 bg-transparent w-28"
+        /></label>
+        <label class="flex flex-col"
+          >Range high
+          <input
+            type="number"
+            name="refHigh"
+            min="0"
+            step="any"
+            class="border rounded px-2 py-1 bg-transparent w-28"
+        /></label>
+      </fieldset>
+      <div class="flex flex-wrap gap-4 items-end">
+        <label class="flex flex-col"
+          >From
+          <select name="source" class="border rounded px-2 py-1 bg-transparent">
+            <option value="lab">A lab report</option>
+            <option value="clinician">A clinician</option>
+          </select>
+        </label>
+        <label class="flex flex-col"
+          >Laboratory
+          <input
+            type="text"
+            name="sourceName"
+            class="border rounded px-2 py-1 bg-transparent"
+        /></label>
+        <label><input type="checkbox" name="fasting" /> Fasting sample</label>
+      </div>
+      <button
+        type="submit"
+        class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold"
+      >
+        Save result
+      </button>
+      <p data-lab-error role="alert" class="text-red-700 dark:text-red-400"></p>
+    </form>
+
+    <table aria-label="Lab results" class="w-full text-sm">
+      <thead>
+        <tr class="text-left">
+          <th>Date</th>
+          <th>Test</th>
+          <th>As reported</th>
+          <th>In SI units</th>
+          <th>Range</th>
+        </tr>
+      </thead>
+      <tbody data-lab-rows></tbody>
+    </table>
+
+    <form
+      data-note
+      aria-label="Add a clinician’s note"
+      class="space-y-3 text-sm"
+      novalidate
+    >
+      <h2 class="text-xl font-bold">Add a clinician's note</h2>
+      <div class="flex flex-wrap gap-4">
+        <label class="flex flex-col"
+          >Kind
+          <select name="type" class="border rounded px-2 py-1 bg-transparent">
+            <option value="diagnosis">Diagnosis</option>
+            <option value="imaging">Imaging report</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label class="flex flex-col"
+          >Date
+          <input
+            type="date"
+            name="madeOn"
+            class="border rounded px-2 py-1 bg-transparent"
+        /></label>
+        <label class="flex flex-col"
+          >Clinician
+          <input
+            type="text"
+            name="clinician"
+            class="border rounded px-2 py-1 bg-transparent"
+        /></label>
+      </div>
+      <label class="flex flex-col"
+        >What they said
+        <textarea
+          name="text"
+          rows="3"
+          class="border rounded px-2 py-1 bg-transparent"
+        ></textarea>
+      </label>
+      <button
+        type="submit"
+        class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold"
+      >
+        Save note
+      </button>
+      <p
+        data-note-error
+        role="alert"
+        class="text-red-700 dark:text-red-400"
+      ></p>
+    </form>
+
+    <ul
+      data-notes
+      aria-label="Clinician notes"
+      class="list-disc pl-6 text-sm space-y-1"
+    ></ul>
+  </div>
+</div>

@@ -4,13 +4,11 @@
 import type { PhysioRecord, RecordKind } from '../core/vault/records.ts';
 import { ulid } from '../core/vault/ulid.ts';
 import { isoWithOffset, SCHEMA_VERSION } from '../core/vault/records.ts';
-import { run } from './db.ts';
+import { getAllValues, putValue } from './at-rest.ts';
 
-export const putRecord = (r: PhysioRecord) =>
-  run('records', 'readwrite', (s) => s.put(r)).then(() => undefined);
+export const putRecord = (r: PhysioRecord) => putValue('records', r);
 
-export const allRecords = () =>
-  run('records', 'readonly', (s) => s.getAll()) as Promise<PhysioRecord[]>;
+export const allRecords = () => getAllValues<PhysioRecord>('records');
 
 /** A new record of `kind` made now, with a fresh ULID. */
 export function newRecord<D extends Record<string, unknown>>(
