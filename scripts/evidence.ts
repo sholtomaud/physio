@@ -17,8 +17,19 @@ import {
   type CrossrefWork,
 } from '../src/core/evidence/match.ts';
 import type { Reference, Register } from '../src/core/evidence/types.ts';
+import {
+  checkHypotheses,
+  renderHypotheses,
+  type Registry,
+  type SealedHypothesisPlan,
+} from '../src/core/evidence/hypotheses.ts';
 
-const GENERATED = ['docs/references.md', 'docs/evidence-register.md'];
+const GENERATED = [
+  'docs/references.md',
+  'docs/evidence-register.md',
+  'docs/hypotheses.md',
+];
+const PLANS = 'evidence/plans';
 
 const readJson = (root: string, file: string) =>
   JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
@@ -26,13 +37,28 @@ const readJson = (root: string, file: string) =>
 export interface Store {
   references: Reference[];
   register: Register;
+  hypotheses: Registry;
 }
 
 export function loadStore(root: string): Store {
   return {
     references: readJson(root, 'evidence/references.json').references,
     register: readJson(root, 'evidence/register.json'),
+    hypotheses: fs.existsSync(path.join(root, 'evidence/hypotheses.json'))
+      ? readJson(root, 'evidence/hypotheses.json')
+      : { hypotheses: [] },
   };
+}
+
+/** Sealed plan files in evidence/plans/, by file name. */
+function planFiles(root: string): string[] {
+  const dir = path.join(root, PLANS);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.plan.json'))
+    .sort()
+    .map((f) => `${PLANS}/${f}`);
 }
 
 function markdownFiles(root: string, dir: string): string[] {
@@ -49,6 +75,7 @@ export function generatedDocs(store: Store): Record<string, string> {
   return {
     'docs/references.md': renderReferences(store.references),
     'docs/evidence-register.md': renderRegister(store.register),
+    'docs/hypotheses.md': renderHypotheses(store.hypotheses),
   };
 }
 
@@ -78,6 +105,28 @@ export function checkStore(root: string): string[] {
       docs[file] = fs.readFileSync(path.join(root, file), 'utf8');
   }
   problems.push(...checkIntegrity(store.references, store.register, docs));
+
+  const planSchema = readJson(
+    root,
+    'evidence/schemas/hypothesis-plan.schema.json'
+  ) as Schema;
+  const sealed = new Map<string, SealedHypothesisPlan>();
+  for (const file of planFiles(root)) {
+    const plan = readJson(root, file) as SealedHypothesisPlan;
+    const errors = validate(planSchema, plan);
+    for (const e of errors) problems.push(`${file} ${e}`);
+    if (errors.length) continue;
+    if (path.basename(file) !== `${plan.hypothesis}.plan.json`)
+      problems.push(`${file} must be named ${plan.hypothesis}.plan.json`);
+    sealed.set(plan.hypothesis, plan);
+  }
+  for (const p of checkHypotheses(store.hypotheses, {
+    schema: readJson(root, 'evidence/schemas/hypotheses.schema.json') as Schema,
+    measures: new Set(store.register.measures.map((m) => m.id)),
+    references: new Set(store.references.map((r) => r.key)),
+    sealed,
+  }))
+    problems.push(`evidence/hypotheses.json ${p}`);
 
   for (const [file, content] of Object.entries(generatedDocs(store))) {
     const target = path.join(root, file);

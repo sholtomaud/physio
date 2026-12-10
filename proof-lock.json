@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "0a1a22705ceb8568d6aed487befb3076a0cce93b75072bdbe9ecba7267079729",
+  "rootSha256": "f0d108aba8b2521f73769d219ef402fcea0e45eec86e5092b642800b585b4f90",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -89,6 +89,11 @@
       "sha256": "1679fa5c8cb9a0376f91f5d41024035cfd5979c582fea4e2a6bf8d0602e15418"
     },
     {
+      "path": "e2e/gssk-export.spec.js",
+      "zone": "tests",
+      "sha256": "49069ebf9d2181930f6ffb54455eac81f5b9fb92dfc066889f6b2cebc199ff4a"
+    },
+    {
       "path": "e2e/hub.spec.js",
       "zone": "tests",
       "sha256": "bcfbd36f2279974d8f398269d32d5f73d7d87871169e05f4e05e6e303c08f743"
@@ -102,6 +107,11 @@
       "path": "e2e/isometric.spec.js",
       "zone": "tests",
       "sha256": "897935aaf6b23a23e5e2ca6bc70098e88e618ec241fb31efc988371d41db4c19"
+    },
+    {
+      "path": "e2e/notice.spec.js",
+      "zone": "tests",
+      "sha256": "8dde22554fe2dd46fb3f2ff30170e77b1ce4f12346e5e7c17f535cfe1ae3e9fd"
     },
     {
       "path": "e2e/screening.spec.js",
@@ -164,6 +174,11 @@
       "sha256": "adda1a8ab7fc43c20a9469770d7b19623a927c04bdea8fc9d30aa8aa8930b230"
     },
     {
+      "path": "scripts/diagnosis-kb.test.ts",
+      "zone": "tests",
+      "sha256": "f44942c4195e4653be8d1505641201e0c3e8ae65047339d8361b1d4212524fb9"
+    },
+    {
       "path": "scripts/evidence-retry.test.ts",
       "zone": "tests",
       "sha256": "663b9484c5cbbeba6b4c35812c81f66473a9bde400ecdee18448cce216021b24"
@@ -176,7 +191,7 @@
     {
       "path": "scripts/evidence.ts",
       "zone": "harness",
-      "sha256": "06f8a3bcc331dc33ab1ec523af908afcc46543a1353f5e386ae045e5b2b47f4c"
+      "sha256": "b04e340d29bf71043bc1edc040d332222053163265875027e9040ca1530afcea"
     },
     {
       "path": "scripts/firmware-ota.test.ts",
@@ -204,6 +219,11 @@
       "sha256": "7997e5fd7631b11bdebfe0cfb62a27be4d8710512e6e04c67f38d3a341298145"
     },
     {
+      "path": "scripts/hypotheses.test.ts",
+      "zone": "tests",
+      "sha256": "c7ba833c85e9d44fd080311dca290229c7cd35bafa8ef2df3271d43232e837dc"
+    },
+    {
       "path": "scripts/mitdb.test.ts",
       "zone": "tests",
       "sha256": "a5efa46a6ae9544ccf86f1b267a47f84eb5f70d78913b3c08d4749c70459c395"
@@ -212,6 +232,11 @@
       "path": "scripts/mitdb.ts",
       "zone": "harness",
       "sha256": "43e669f5d32d6ec9f2b7a0937b8c0dc8b80ee2767aa30263b081e11f9fd1855b"
+    },
+    {
+      "path": "scripts/output-lint.test.ts",
+      "zone": "tests",
+      "sha256": "5ef83394af835b490709cd7e24e1a3674c5e86bd6eee90be9a161f8b22350a77"
     },
     {
       "path": "scripts/playbook-rules.test.ts",
@@ -249,6 +274,16 @@
       "sha256": "b3ef2d43f5c22ec5f8243b767443306ed8770cbc818f517633239fc16e537cfb"
     },
     {
+      "path": "src/core/diagnose/diagnose.test.ts",
+      "zone": "tests",
+      "sha256": "5ab168ca69cda41680c2a2fb2679fa991751863eeff5901f4860be33253311b6"
+    },
+    {
+      "path": "src/core/diagnose/knowledge.test.ts",
+      "zone": "tests",
+      "sha256": "a4bd5a4dbabd647f65776c61cb54414e0185cc841cc7435bed3e9a7871b4494c"
+    },
+    {
       "path": "src/core/dsp/filters.test.ts",
       "zone": "tests",
       "sha256": "d46b0f97cd9b55dba7b2d04aec144d794fd6763902700426a87ccbb7738194b1"
@@ -262,6 +297,11 @@
       "path": "src/core/dsp/qrs.test.ts",
       "zone": "tests",
       "sha256": "88bfd0ded071b80d6cf0f021c1fb562917257ca9e145e60fb686da2adbc167b0"
+    },
+    {
+      "path": "src/core/evidence/hypotheses.test.ts",
+      "zone": "tests",
+      "sha256": "90e5b9ea4e5f3b50ce5631474997c2af88c9a2863ca286aed933ff2e62f6b0b0"
     },
     {
       "path": "src/core/evidence/integrity.test.ts",
@@ -297,6 +337,11 @@
       "path": "src/core/evidence/schema.ts",
       "zone": "harness",
       "sha256": "c1a75c48e048a85a9eeea4eacc5fbbff77e5d5a83f9bee01965d7f3bba5cbdad"
+    },
+    {
+      "path": "src/core/export/gssk.test.ts",
+      "zone": "tests",
+      "sha256": "a7c573b3b6e6a922774948845728be7571827266adb3a29209eb08e34c630178"
     },
     {
       "path": "src/core/firmware/bundle.test.ts",
@@ -347,6 +392,11 @@
       "path": "src/core/measures/isometric.test.ts",
       "zone": "tests",
       "sha256": "433eb6f005ecd68f3c19b3f2816f2e5d0bebb65371601f1dc899826ddd68c148"
+    },
+    {
+      "path": "src/core/nof1/nof1.test.ts",
+      "zone": "tests",
+      "sha256": "5dd5e704b2e433b7ee629406ace70b59907d20302b3bbe0ac0f55162306bad92"
     },
     {
       "path": "src/core/playbooks/engine.test.ts",
@@ -422,6 +472,16 @@
       "path": "src/core/safety/isolation.test.ts",
       "zone": "tests",
       "sha256": "2ca7d6e4d0a6a268b8a8e6f430814671f2031d7ad66febd96c2778f4070c49cf"
+    },
+    {
+      "path": "src/core/safety/notice.test.ts",
+      "zone": "tests",
+      "sha256": "abb407464ff332e6d2276471cb3b0e6adbca51af9a88cfd37e4ba95f6340b523"
+    },
+    {
+      "path": "src/core/safety/output-lint.test.ts",
+      "zone": "tests",
+      "sha256": "45e1ee2ccfbe042abd899e2fd85d7e61b9f77f9250242954486c00af361f803d"
     },
     {
       "path": "src/core/safety/red-flags/exertion-stop.test.ts",
@@ -511,7 +571,7 @@
     {
       "path": "uplift.config.json",
       "zone": "harness",
-      "sha256": "f53e8e65d6a3dd9cc2f7f98a66300361ed9ba71838982175c1a5474ed8aa8974"
+      "sha256": "3581d9a653e2c3e283e736d274f4332af4b4750899f23ba202b2e712f94ed298"
     },
     {
       "path": "validation/qrs-floors.json",

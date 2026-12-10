@@ -29,3 +29,6 @@ firmware/hub/managed_components/
 firmware/hub/keys/
 firmware/hub/ci-release/
 *.pem
+
+# Personal results (scripts/hypotheses.ts); never committed
+private/

@@ -61,3 +61,13 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** Seal the red-flag rules and their tests (#23, SF-1): adds src/core/safety/red-flags/*.ts to harnessPaths. Re-sealed after merging main, which also brings the firmware and playbook tests added on main into the lock. Only new files are added; no existing test or harness file is weakened.
 - **Previous Attestation:** `19e7d41892c78f5a94144a205be4be7b67a11f13d7f89e27c112342a411603a6`
 - **Attestation SHA-256:** `9925328602547eb0db00ceae57dd34c3093fc6d41952e26658b4983cf537db8d`
+
+## 2026-12-10T18:56:24Z — `c2c8f48` (PASS)
+
+- **Commit:** `c2c8f48`
+- **Timestamp:** `2026-12-10T18:56:24Z`
+- **Proof Lock Root SHA-256:** `f0d108aba8b2521f73769d219ef402fcea0e45eec86e5092b642800b585b4f90`
+- **Verdict:** `PASS`
+- **Summary:** Hypothesis registry (#74): scripts/evidence.ts now also validates evidence/hypotheses.json against the register, the references and the sealed plans, and generates docs/hypotheses.md. uplift.config.json adds evidence/plans/*.plan.json as test files so a sealed analysis plan can only change with allow-test-change. Re-sealed after merging main. No existing check is removed or weakened.
+- **Previous Attestation:** `9925328602547eb0db00ceae57dd34c3093fc6d41952e26658b4983cf537db8d`
+- **Attestation SHA-256:** `d9c2c946e3bf754ee22e9400a09023a452ffd62d9d42a5ce597142976e11f557`

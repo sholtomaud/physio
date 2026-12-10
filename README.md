@@ -54,6 +54,7 @@ The design docs:
 | [Safety and regulation](docs/safety-and-regulatory.md) | Diagnostic purpose, regulatory position, red flags, ethics |
 | [Theory](docs/theory.md) | The body as an energy system: the thesis and the hypotheses that could refute it |
 | [What the LLM needs](docs/llm-needs.md) | Inputs, tools, playbooks and evidence the LLM needs to diagnose well, and what is missing |
+| [Hypotheses](docs/hypotheses.md) | The hypothesis registry, generated from `evidence/hypotheses.json`, with each pre-registered analysis plan |
 | [References](docs/references.md) | Every cited source, with verification status |
 
 ## License

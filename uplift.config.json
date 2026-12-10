@@ -40,8 +40,8 @@
       "src/core/safety/red-flags/symptoms.ts",
       "src/core/safety/red-flags/types.ts"
     ],
-    "testRoots": ["src", "scripts", "e2e"],
-    "testFilePatterns": [".test.ts", ".spec.js"]
+    "testRoots": ["src", "scripts", "e2e", "evidence/plans"],
+    "testFilePatterns": [".test.ts", ".spec.js", ".plan.json"]
   },
   "limits": {
     "securityDays": 7,
