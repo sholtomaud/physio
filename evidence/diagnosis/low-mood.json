@@ -1,0 +1,41 @@
+{
+  "$schema": "../schemas/diagnosis.schema.json",
+  "id": "low-mood",
+  "version": "1.0.0",
+  "presentation": "Low mood or loss of interest",
+  "setting": "Adults attending US general internal medicine and family practice clinics",
+  "findings": [
+    {
+      "id": "phq9-10-or-more",
+      "measure": "questionnaires",
+      "definition": "PHQ-9 total score of 10 or more"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "major-depression",
+      "name": "Major depressive disorder",
+      "confirmatoryTest": "structured diagnostic interview by a clinician (DSM criteria)",
+      "pretest": {
+        "p": 0.0707,
+        "cite": ["Kroenke2001"],
+        "population": "580 primary care patients interviewed by a mental health professional; 41 had major depression (Kroenke2001)",
+        "certainty": "moderate",
+        "note": "41/580. Prevalence varies by setting; this applies to primary care, not to people who sought help for low mood."
+      }
+    }
+  ],
+  "accuracy": [
+    {
+      "finding": "phq9-10-or-more",
+      "candidate": "major-depression",
+      "sensitivity": 0.88,
+      "specificity": 0.88,
+      "reference": "structured psychiatric interview by a mental health professional, DSM-IV",
+      "cite": ["Kroenke2001"],
+      "population": "580 primary care patients (Kroenke2001, Table 3)",
+      "certainty": "moderate",
+      "note": "One validation study; the published LR+ is 7.1."
+    }
+  ]
+}
