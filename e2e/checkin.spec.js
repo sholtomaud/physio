@@ -34,7 +34,7 @@ async function seedHistory(page, days) {
   await page.evaluate(
     (rows) =>
       new Promise((resolve, reject) => {
-        const open = indexedDB.open('physio', 3);
+        const open = indexedDB.open('physio');
         open.onupgradeneeded = () => {
           for (const [name, keyPath] of [
             ['calibrations', 'id'],
@@ -116,7 +116,7 @@ test('a check-in records context and 5 minutes of RR, saves it, and compares it 
   const saved = await page.evaluate(
     () =>
       new Promise((resolve) => {
-        const open = indexedDB.open('physio', 3);
+        const open = indexedDB.open('physio');
         open.onsuccess = () => {
           const get = open.result
             .transaction('checkins')

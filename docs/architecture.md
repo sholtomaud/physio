@@ -215,6 +215,30 @@ Trial (n-of-1) id, interventionId, design(ABA), outcomeKey, phases[], preregiste
 The vault folder is the unit of backup and sharing: plain files a person can
 read, diff and keep in git (privately) if they want.
 
+As built (#25): records are `{ schemaVersion, id, kind, createdAt, data }`
+in IndexedDB (`src/storage/records.ts`), and samples are float32 files in
+OPFS (IndexedDB where OPFS is missing). Calibrations, screening and
+check-ins keep their earlier stores and are exported as records with a ULID
+derived from their own time and content, so re-importing them changes
+nothing. The **Data** page downloads the vault as a zip, writes it to a
+folder with the File System Access API where available, and imports a zip
+or a folder; importing adds new records and never overwrites one that
+differs. The vault (`src/core/vault/vault.ts`) has a README with the
+uncertified-tool notice, `manifest.json`, `records/<kind>/<id>.json`, and
+`signals/<id>.csv` and `.edf` (EDF+C, checked with EDFlib). The clinician
+export adds a summary of red flags and findings with citations,
+`measures.csv` with algorithm versions, calibrations, algorithms and full
+references.
+
+Lab results and clinician notes (#43) are records of kind `labresult` and
+`clinicalnote`, entered on the **Results** page. A lab result keeps the
+value, unit and reference range exactly as the report prints them, with the
+date taken and its source; `src/core/labs/labs.ts` converts to SI units for
+tools (molecular-weight factors, and the NGSP–IFCC master equation for HbA1c
+[NGSP-IFCC]) and flags a value only against the report's own range, never
+one physio supplies. Like every record they stay on the device, inside the
+optional encryption.
+
 Measures also export as observations for GSSK Studio (#75,
 `src/core/export/gssk.ts`): a CSV with model time in the first column (days
 from a stated origin, or seconds) and one column per measure, headed by the
@@ -230,7 +254,16 @@ records.
 - Local-first: no backend, no account, no telemetry. Network only for a
   user-chosen LLM provider, and optionally for checking a reference.
 - Optional encryption at rest (WebCrypto, AES-GCM with a passphrase-derived
-  key) for the IndexedDB store and the vault export.
+  key) for the IndexedDB store and the vault export. As built (#26): the key
+  comes from PBKDF2-SHA-256 with 600,000 iterations and a random salt, is
+  not extractable and lives only in the tab's memory, so a reload locks the
+  data. Every value in the data stores and every OPFS sample file is sealed
+  with its own IV and bound to its store and key; only the key field (and a
+  record's kind) stays readable. A key check tells a wrong passphrase before
+  anything is touched; reads accept sealed and plain values, so an
+  interrupted switch on or off loses nothing. A vault download can be sealed
+  with a passphrase too (`.zip.sealed`). A forgotten passphrase cannot be
+  recovered.
 - Content Security Policy as in Boba; device permissions requested only on a
   user gesture (the browser requires this for Web Serial/Bluetooth anyway).
 - An outbound log: what was sent, to which provider, when, with a hash.

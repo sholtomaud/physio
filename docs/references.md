@@ -11,7 +11,7 @@ located and read. ◐ = not yet machine-checked. CI fails on any DOI that does
 not resolve or does not match (requirement EV-4), and a playbook may cite only
 ✓ entries.
 
-71 of 73 references are ✓.
+72 of 74 references are ✓.
 
 ## Open and low-cost medical hardware (prior art)
 
@@ -56,6 +56,7 @@ not resolve or does not match (requirement EV-4), and a playbook may cite only
 | Roberts2011 | Roberts HC, et al. A review of the measurement of grip strength in clinical and epidemiological studies: towards a standardised approach. *Age Ageing* 2011;40(4):423–429. doi:10.1093/ageing/afr051 | ✓ |
 | Freeman2011 | Freeman R, et al. Consensus statement on the definition of orthostatic hypotension, neurally mediated syncope and the postural tachycardia syndrome. *Clin Auton Res* 2011;21(2):69–72. doi:10.1007/s10286-011-0119-5 | ✓ |
 | Sjoding2020 | Sjoding MW, Dickson RP, Iwashyna TJ, Gay SE, Valley TS. Racial bias in pulse oximetry measurement. *N Engl J Med* 2020;383:2477–2478. doi:10.1056/NEJMc2029240 | ✓ |
+| NGSP-IFCC | National Glycohemoglobin Standardization Program. IFCC Standardization of HbA1c: the master equation NGSP (%) = 0.09148 × IFCC (mmol/mol) + 2.152. https://ngsp.org/ifccngsp.asp | ✓ (the standardisation programme's own page; checked 2026-12-09) |
 | Deeks2004 | Deeks JJ, Altman DG. Diagnostic tests 4: likelihood ratios. *BMJ* 2004;329(7458):168–169. doi:10.1136/bmj.329.7458.168 | ✓ |
 | Kass1995 | Kass RE, Raftery AE. Bayes factors. *Journal of the American Statistical Association* 1995;90(430):773–795. doi:10.1080/01621459.1995.10476572 | ✓ |
 

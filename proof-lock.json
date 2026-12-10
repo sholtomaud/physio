@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rootSha256": "0a1a22705ceb8568d6aed487befb3076a0cce93b75072bdbe9ecba7267079729",
+  "rootSha256": "a52208325a7b7ce3569d49094052ac2aa43506b7ce6e241c98dc3511b5ce3d7a",
   "metricFloors": {
     "minUnitTests": 0,
     "minPropertyTests": 0,
@@ -61,12 +61,17 @@
     {
       "path": "e2e/checkin.spec.js",
       "zone": "tests",
-      "sha256": "a096af3e27a85d140cd105cf7ec4f3aacd2680f0b4001efe0c814a94abf5fd1a"
+      "sha256": "0d49ad2fb9cf8895f7c69c83091987b88865c4756e46a4a273ff1e0ded71d8ed"
     },
     {
       "path": "e2e/critical-force.spec.js",
       "zone": "tests",
       "sha256": "6da52789abc271323a749e099741f1ad199a269956d41547ded31b16d65276c5"
+    },
+    {
+      "path": "e2e/encryption.spec.js",
+      "zone": "tests",
+      "sha256": "4331dd8df92fe7d566fbe92784a23f9019ef1555cda5f4507a046c8fe0dc19a5"
     },
     {
       "path": "e2e/firmware-install.spec.js",
@@ -104,6 +109,16 @@
       "sha256": "897935aaf6b23a23e5e2ca6bc70098e88e618ec241fb31efc988371d41db4c19"
     },
     {
+      "path": "e2e/notice.spec.js",
+      "zone": "tests",
+      "sha256": "8dde22554fe2dd46fb3f2ff30170e77b1ce4f12346e5e7c17f535cfe1ae3e9fd"
+    },
+    {
+      "path": "e2e/results.spec.js",
+      "zone": "tests",
+      "sha256": "8304afc59870cb30fcf48c93ffe22d61c61370337b9362c2071a42beb765d71b"
+    },
+    {
       "path": "e2e/screening.spec.js",
       "zone": "tests",
       "sha256": "1e8cdbddbe59ff8e28f1772ee35988a6492154ff3c2463ea236106b3e245d304"
@@ -117,6 +132,11 @@
       "path": "e2e/subpath.spec.js",
       "zone": "tests",
       "sha256": "6dbced5a9a1a6615fce5429902195186b1d3135a9e191c45ca1767d4c1ad8436"
+    },
+    {
+      "path": "e2e/vault.spec.js",
+      "zone": "tests",
+      "sha256": "32a3bed5cf3f49e1f480e3828b6b568b4a7bb6290f1944fc54a2a9c565be15da"
     },
     {
       "path": "evidence/schemas/references.schema.json",
@@ -214,6 +234,11 @@
       "sha256": "43e669f5d32d6ec9f2b7a0937b8c0dc8b80ee2767aa30263b081e11f9fd1855b"
     },
     {
+      "path": "scripts/output-lint.test.ts",
+      "zone": "tests",
+      "sha256": "5ef83394af835b490709cd7e24e1a3674c5e86bd6eee90be9a161f8b22350a77"
+    },
+    {
       "path": "scripts/playbook-rules.test.ts",
       "zone": "tests",
       "sha256": "6f7fac00f593e003c963f7066087eab053cce10d0f1b8ff5fcd301b0bd69a91b"
@@ -247,6 +272,11 @@
       "path": "src/core/checkin/checkin.test.ts",
       "zone": "tests",
       "sha256": "b3ef2d43f5c22ec5f8243b767443306ed8770cbc818f517633239fc16e537cfb"
+    },
+    {
+      "path": "src/core/crypto/sealed.test.ts",
+      "zone": "tests",
+      "sha256": "237c0ea4a1b3c35a86fd7e36fd1118f62c2cbebae847f131cc387862b023feca"
     },
     {
       "path": "src/core/dsp/filters.test.ts",
@@ -327,6 +357,11 @@
       "path": "src/core/io/wfdb.ts",
       "zone": "harness",
       "sha256": "c3cc1e3ed76c6121f4feb1bf6ef6392fa236bfd14ddf984431f032ea0043327f"
+    },
+    {
+      "path": "src/core/labs/labs.test.ts",
+      "zone": "tests",
+      "sha256": "3de0f638371ecdb1e4792968801b83d5fc83bf643aaae74253b4b4a7f2c31571"
     },
     {
       "path": "src/core/measures/critical-force.test.ts",
@@ -424,6 +459,16 @@
       "sha256": "2ca7d6e4d0a6a268b8a8e6f430814671f2031d7ad66febd96c2778f4070c49cf"
     },
     {
+      "path": "src/core/safety/notice.test.ts",
+      "zone": "tests",
+      "sha256": "abb407464ff332e6d2276471cb3b0e6adbca51af9a88cfd37e4ba95f6340b523"
+    },
+    {
+      "path": "src/core/safety/output-lint.test.ts",
+      "zone": "tests",
+      "sha256": "45e1ee2ccfbe042abd899e2fd85d7e61b9f77f9250242954486c00af361f803d"
+    },
+    {
       "path": "src/core/safety/red-flags/exertion-stop.test.ts",
       "zone": "harness",
       "sha256": "eca646914e9b51405e815081aca1e141757236a317e4e5218162acb24c53a196"
@@ -502,6 +547,26 @@
       "path": "src/core/safety/screening.test.ts",
       "zone": "tests",
       "sha256": "d204bf01c5e85852187ad226f8bf33656d4c83f0589a358370ada0d97ef27512"
+    },
+    {
+      "path": "src/core/vault/formats.test.ts",
+      "zone": "tests",
+      "sha256": "8f18fac399cb4e819a4e79caedd716260e4313c49736401f52edbad84d314e5c"
+    },
+    {
+      "path": "src/core/vault/records.test.ts",
+      "zone": "tests",
+      "sha256": "e0ae5951687ac42c57bbf8dd16f7fc72e20f3023a20cc1fae01f244d35953c47"
+    },
+    {
+      "path": "src/core/vault/ulid.test.ts",
+      "zone": "tests",
+      "sha256": "1b78ba8936247414f522a0263379e4e678d1f1bbeeed2dbcb38fc8c6b291b02d"
+    },
+    {
+      "path": "src/core/vault/vault.test.ts",
+      "zone": "tests",
+      "sha256": "dcdcfd63e7716def60d6b5382e57ac16891b31a8bc3abacc1bfba255a882e752"
     },
     {
       "path": "tsconfig.json",
