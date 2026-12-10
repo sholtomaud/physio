@@ -215,6 +215,16 @@ Trial (n-of-1) id, interventionId, design(ABA), outcomeKey, phases[], preregiste
 The vault folder is the unit of backup and sharing: plain files a person can
 read, diff and keep in git (privately) if they want.
 
+Measures also export as observations for GSSK Studio (#75,
+`src/core/export/gssk.ts`): a CSV with model time in the first column (days
+from a stated origin, or seconds) and one column per measure, headed by the
+measure id so the studio can match it to a node; empty cells for missing days,
+never filled in; quality-1 values only unless asked, then with a quality
+column per series. A sidecar JSON gives each column's unit, algorithm ids and
+versions, recording and calibration ids (MS-3). The check-in page exports
+resting heart rate and RMSSD; other pages join as their measures become
+records.
+
 ## 8. Privacy and security
 
 - Local-first: no backend, no account, no telemetry. Network only for a

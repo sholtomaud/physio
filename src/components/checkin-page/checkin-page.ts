@@ -12,6 +12,7 @@ import {
 } from '../../core/checkin/checkin.ts';
 import { bluetoothSupported, heartRateStrap } from '../../device/ble.ts';
 import { allCheckIns, saveCheckIn } from '../../storage/checkins.ts';
+import { checkInSeries, gsskExport } from '../../core/export/gssk.ts';
 import template from './checkin-page.html?raw';
 import style from './checkin-page.css?raw';
 
@@ -41,6 +42,16 @@ export class CheckinPageComponent extends BaseComponent {
   init() {
     this.delegate('click', '[data-strap]', () => void this.#connect());
     this.delegate('click', '[data-record]', () => this.#start());
+    this.delegate('click', '[data-export-csv]', () => void this.#export('csv'));
+    this.delegate(
+      'click',
+      '[data-export-json]',
+      () => void this.#export('json')
+    );
+    const to = new Date();
+    const from = new Date(to.getTime() - 89 * 86_400_000);
+    this.#input('exportFrom').value = localDay(from);
+    this.#input('exportTo').value = localDay(to);
     this.delegate('click', '[data-cancel]', () => {
       this.#recording = undefined;
       this.#message = 'Check-in cancelled. Nothing was saved.';
@@ -168,6 +179,40 @@ export class CheckinPageComponent extends BaseComponent {
     this.#el('[data-notes]').textContent = notes.join('. ');
     this.#el('[data-results]').hidden = false;
     this.#render();
+  }
+
+  #input(name: string): HTMLInputElement {
+    return this.querySelector<HTMLInputElement>(`input[name="${name}"]`)!;
+  }
+
+  /** Check-ins as GSSK Studio observations (#75); read only when asked. */
+  async #export(kind: 'csv' | 'json') {
+    const status = this.#el('[data-export-status]');
+    const from = this.#input('exportFrom').value;
+    const to = this.#input('exportTo').value;
+    try {
+      const { csv, sidecar } = gsskExport(checkInSeries(await allCheckIns()), {
+        series: ['resting-heart-rate', 'rmssd'],
+        from,
+        to,
+        time: { unit: 'days', origin: from },
+        includeAll: this.#input('exportAll').checked,
+      });
+      const blob =
+        kind === 'csv'
+          ? new Blob([csv], { type: 'text/csv' })
+          : new Blob([JSON.stringify(sidecar, null, 2)], {
+              type: 'application/json',
+            });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `physio-checkins-${from}-to-${to}${kind === 'csv' ? '.csv' : '.provenance.json'}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 0);
+      status.textContent = `${sidecar.series.map((s) => `${s.column}: ${s.count} days`).join(', ')}.`;
+    } catch (e) {
+      status.textContent = `Not exported: ${e instanceof Error ? e.message : String(e)}`;
+    }
   }
 
   #render() {
