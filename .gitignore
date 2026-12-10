@@ -24,3 +24,5 @@ firmware/hub/build-host/
 firmware/hub/sdkconfig
 firmware/hub/sdkconfig.old
 firmware/hub/managed_components/
+# Firmware signing keys never leave the maker's machine (#70)
+firmware/hub/keys/
