@@ -203,6 +203,21 @@ Trial (n-of-1) id, interventionId, design(ABA), outcomeKey, phases[], preregiste
 The vault folder is the unit of backup and sharing: plain files a person can
 read, diff and keep in git (privately) if they want.
 
+As built (#25): records are `{ schemaVersion, id, kind, createdAt, data }`
+in IndexedDB (`src/storage/records.ts`), and samples are float32 files in
+OPFS (IndexedDB where OPFS is missing). Calibrations, screening and
+check-ins keep their earlier stores and are exported as records with a ULID
+derived from their own time and content, so re-importing them changes
+nothing. The **Data** page downloads the vault as a zip, writes it to a
+folder with the File System Access API where available, and imports a zip
+or a folder; importing adds new records and never overwrites one that
+differs. The vault (`src/core/vault/vault.ts`) has a README with the
+uncertified-tool notice, `manifest.json`, `records/<kind>/<id>.json`, and
+`signals/<id>.csv` and `.edf` (EDF+C, checked with EDFlib). The clinician
+export adds a summary of red flags and findings with citations,
+`measures.csv` with algorithm versions, calibrations, algorithms and full
+references.
+
 ## 8. Privacy and security
 
 - Local-first: no backend, no account, no telemetry. Network only for a

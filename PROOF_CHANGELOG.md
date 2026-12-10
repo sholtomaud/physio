@@ -41,3 +41,23 @@ Append-only cryptographic proof ledger. Each entry chains its `attestationSha256
 - **Summary:** allow-harness-change: seals the QRS validation (#16, MS-4) as harness: scripts/mitdb.ts, validation/qrs-floors.json, src/core/dsp/match.ts, src/core/io/wfdb.ts and the QRS validation workflow, so the MIT-BIH floors (gross Se and PPV 99.5%, per record Se 95% and PPV 98%) can only change with this label. Adds harness only; no existing test or harness file is weakened.
 - **Previous Attestation:** `aecf87dc2028c1c2b15bc25ac055dd1d7a786adddcfc4c4db1ee769cb503a65b`
 - **Attestation SHA-256:** `8043c757d33bbfe8d9c0a8fe59df2e6008e2b7471ae6b53eebca1cdc6a3a29c7`
+
+## 2026-12-09T13:40:20Z — `8574781` (PASS)
+
+- **Commit:** `8574781`
+- **Timestamp:** `2026-12-09T13:40:20Z`
+- **Proof Lock Root SHA-256:** `33ffd80bcb385c682edad281430e34dc6a1a6f2ee1c8410472c26beca2eceab6`
+- **Verdict:** `PASS`
+- **Summary:** e2e/checkin.spec.js opened IndexedDB at a fixed version 3, which fails once the app's schema moves to version 4 (#25 adds the records and samples stores). It now opens the database at its current version; every assertion is unchanged.
+- **Previous Attestation:** `8043c757d33bbfe8d9c0a8fe59df2e6008e2b7471ae6b53eebca1cdc6a3a29c7`
+- **Attestation SHA-256:** `4e763d59ea69e2bd6264a3329807aceafc605d4cffde7cff1f1a691177269765`
+
+## 2026-12-09T13:55:27Z — `57cfd70` (PASS)
+
+- **Commit:** `57cfd70`
+- **Timestamp:** `2026-12-09T13:55:27Z`
+- **Proof Lock Root SHA-256:** `afc415fe31fc8481223b2f163295b172507523505e615fb7249e21ac427632c0`
+- **Verdict:** `PASS`
+- **Summary:** Re-seal after e2e/vault.spec.js (new in this PR) opens IndexedDB at its current version instead of a fixed one; its assertions are unchanged.
+- **Previous Attestation:** `4e763d59ea69e2bd6264a3329807aceafc605d4cffde7cff1f1a691177269765`
+- **Attestation SHA-256:** `9f130a434d702398018b64f216acb1aec25b5285c5ddee7ccdef4ad5fb7ba1d5`

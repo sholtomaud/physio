@@ -1,0 +1,70 @@
+<div
+  class="min-h-[calc(100vh-8rem)] bg-[var(--boba-bg)] text-slate-900 dark:text-slate-100 py-16 px-4 sm:px-6"
+>
+  <div class="max-w-3xl mx-auto space-y-8">
+    <h1 class="text-3xl font-extrabold tracking-tight">Your data</h1>
+    <p class="text-slate-700 dark:text-slate-300">
+      Everything physio records stays on this device. Export it as a vault
+      folder to back it up or move it to another device, or as a bundle for a
+      clinician. Nothing here is sent anywhere.
+    </p>
+
+    <section aria-label="Vault" class="space-y-3">
+      <h2 class="text-xl font-bold">Vault</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        Plain files: every record as JSON, every recording as CSV and EDF+.
+        Importing adds what is new and never overwrites a record that differs.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <button
+          type="button"
+          data-export-folder
+          hidden
+          class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold"
+        >
+          Export vault to a folder
+        </button>
+        <button
+          type="button"
+          data-export-zip
+          class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold"
+        >
+          Download vault (.zip)
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-6 text-sm">
+        <label class="flex flex-col gap-1">
+          Import a vault (.zip)
+          <input type="file" accept=".zip,application/zip" data-import-zip />
+        </label>
+        <label class="flex flex-col gap-1">
+          Import a vault folder
+          <input type="file" webkitdirectory multiple data-import-folder />
+        </label>
+      </div>
+    </section>
+
+    <section aria-label="Clinician export" class="space-y-3">
+      <h2 class="text-xl font-bold">For a clinician</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        A bundle a clinician can open without physio: a summary of red flags and
+        findings with their citations, every measure with the algorithm and
+        version that made it, calibrations, full references and the raw
+        recordings.
+      </p>
+      <button
+        type="button"
+        data-export-clinician
+        class="px-4 py-2 rounded-md bg-teal-700 text-white font-semibold"
+      >
+        Download clinician export (.zip)
+      </button>
+    </section>
+
+    <p data-data-status role="status" aria-live="polite" class="text-sm"></p>
+    <ul
+      data-data-problems
+      class="list-disc pl-5 text-sm text-red-700 dark:text-red-400"
+    ></ul>
+  </div>
+</div>
